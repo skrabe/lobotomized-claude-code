@@ -3,7 +3,7 @@ name: 'Data: Tool use concepts'
 description: >-
   claude-api skill reference file (Tool use concepts) inlined as <doc> or
   extracted for the model to Read when the skill's Reading Guide points to it.
-ccVersion: 2.1.326
+ccVersion: 2.1.334
 -->
 # Tool Use Concepts
 
@@ -289,7 +289,7 @@ For full documentation, fetch:
 
 ## Mid-conversation tool changes (Beta)
 
-**Beta header \`inline-tools-2026-09-15\` (by value or by reference) or \`mid-conversation-tool-changes-2026-07-01\` (by reference; the only one on Bedrock and Vertex); {{PREV_OPUS_NAME}}, {{OPUS_NAME}}, Claude Opus 4.8, Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, {{SONNET_NAME}}, and {{HAIKU_NAME}} - not {{PREV_SONNET_NAME}}; not available on Microsoft Foundry (availability: \`shared/platform-availability.md\`).** Normally \`tools\` is fixed for a conversation's lifetime - editing it changes the very front of the prompt prefix and invalidates the entire cache (see \`prompt-caching.md\` § Invalidation hierarchy). This feature lets you add and remove tools between turns while the cached prefix survives.
+**Beta header \`inline-tools-2026-09-15\` (by value or by reference) or \`mid-conversation-tool-changes-2026-07-01\` (by reference; the only one on Bedrock Mantle and Vertex); {{PREV_OPUS_NAME}}, {{OPUS_NAME}}, Claude Opus 4.8, Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, {{SONNET_NAME}}, and {{HAIKU_NAME}} - not {{PREV_SONNET_NAME}}; not available on Microsoft Foundry (availability: \`shared/platform-availability.md\`).** Normally \`tools\` is fixed for a conversation's lifetime - editing it changes the very front of the prompt prefix and invalidates the entire cache (see \`prompt-caching.md\` § Invalidation hierarchy). This feature lets you add and remove tools between turns while the cached prefix survives.
 
 Both operations are content blocks on a \`{"role": "system", ...}\` message appended to \`messages[]\`. On the Claude API, Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed), \`inline-tools-2026-09-15\` covers these changes too, and a \`tool_addition\` can carry a full definition instead (below). These examples name a tool with a \`tool_reference\`:
 
@@ -317,7 +317,7 @@ tools = [
 ]
 \`\`\`
 
-**To change a tool's definition**, under \`inline-tools-2026-09-15\` (Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed)) send a \`tool_addition\` whose \`tool\` is \`{"type": "tool_definition", "definition": {...}}\`: it replaces the earlier definition of that name from there on, and \`tools[]\` stays as first sent (\`shared/preserved-thinking-migration/causes.md\`). Without that beta, no block can change a tool under the same name: keep each tool's text frozen for the conversation and roll new text out in a new conversation. Editing the entry in \`tools[]\` restarts the cache and invalidates earlier thinking blocks: sending them back returns a 400 on every account on {{FABLE_NAME}} and {{MYTHOS_NAME}}, and on other models that run the check, depending on the account (\`shared/error-codes.md\`).
+**To change a tool's definition**, under \`inline-tools-2026-09-15\` (Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed)) send a \`tool_addition\` whose \`tool\` is \`{"type": "tool_definition", "definition": {...}}\`: it replaces the earlier definition of that name from there on, and \`tools[]\` stays as first sent (\`shared/preserved-thinking-migration/causes.md\`). During the beta, the computer use and browser use tools can't be defined this way: declare those in \`tools\` and add them by reference. Without that beta, no block can change a tool under the same name: keep each tool's text frozen for the conversation and roll new text out in a new conversation. Editing the entry in \`tools[]\` restarts the cache and invalidates earlier thinking blocks: sending them back returns a 400 on every account on {{FABLE_NAME}} and {{MYTHOS_NAME}}, and on other models that run the check, depending on the account (\`shared/error-codes.md\`).
 
 > Warning: Earlier previews used a different beta header and different block shapes; both are deprecated. Use \`inline-tools-2026-09-15\` or \`mid-conversation-tool-changes-2026-07-01\` with \`tool_addition\` / \`tool_removal\`.
 

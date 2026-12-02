@@ -2,7 +2,7 @@
 name: 'Stored login held back: sign in again to session org'
 description: >-
   Shared sentence in stored-login-held-back errors telling how to sign in again
-  to the session's original organization.
-ccVersion: 2.1.332
+  to the session's original organization and resume
+ccVersion: 2.1.334
 -->
-To continue here, sign in again to the organization this session began on. Run /login in an interactive session, choose Anthropic Console account, then Sign in with your Console account. If another tool made this sign-in, use that tool.
+To continue, exit, then sign in again to the organization this session began on, the same way you signed in before. Then, in this folder, rerun the command that started this session, with --resume and no prompt.

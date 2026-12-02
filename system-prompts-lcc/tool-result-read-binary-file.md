@@ -1,10 +1,11 @@
 <!--
 name: 'Tool Result: Read binary file'
 description: >-
-  Read tool validation error saying binary files cannot be read and suggesting a
-  skill or shell command for the format
-ccVersion: 2.1.291
+  Read tool validateInput refusal for binary files, naming the detected
+  extension, followed by format-specific advice.
+ccVersion: 2.1.334
 variables:
   - TOOL_RESULT_READ_BINARY_FILE_VAR_0
+  - TOOL_RESULT_READ_BINARY_FILE_VAR_1
 -->
-This tool cannot read binary files. The file appears to be a binary ${TOOL_RESULT_READ_BINARY_FILE_VAR_0} file. Use a skill for this file type if one is available, or a shell command or script that can read the format.
+This tool cannot read binary files. The file appears to be a binary ${TOOL_RESULT_READ_BINARY_FILE_VAR_0} file. ${TOOL_RESULT_READ_BINARY_FILE_VAR_1}

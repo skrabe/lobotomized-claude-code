@@ -1,13 +1,12 @@
 <!--
-name: 'Send to Project: Recent commits section'
-description: >-
-  Recent commits section (heading and list) in the /send-to-project folder
-  facts.
-ccVersion: 2.1.314
+name: 'Data: Send to project recent commits'
+description: Lists recent commits touching the folder in the send-to-project brief
+ccVersion: 2.1.334
 variables:
   - DATA_SEND_TO_PROJECT_RECENT_COMMITS_VAR_0
   - DATA_SEND_TO_PROJECT_RECENT_COMMITS_VAR_1
+  - DATA_SEND_TO_PROJECT_RECENT_COMMITS_VAR_2
 -->
 ## Recent commits (newest first, up to ${DATA_SEND_TO_PROJECT_RECENT_COMMITS_VAR_0})
 ${DATA_SEND_TO_PROJECT_RECENT_COMMITS_VAR_1.commits.length>0?DATA_SEND_TO_PROJECT_RECENT_COMMITS_VAR_1.commits.join(`
-`):"(none)"}
+`):DATA_SEND_TO_PROJECT_RECENT_COMMITS_VAR_2}

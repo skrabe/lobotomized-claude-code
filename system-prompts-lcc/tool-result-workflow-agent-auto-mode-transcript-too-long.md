@@ -1,8 +1,8 @@
 <!--
-name: 'Tool Result: Workflow agent blocked, transcript too long for auto mode'
+name: 'Tool Result: Workflow agent auto-mode transcript too long'
 description: >-
-  Workflow agent was not started because auto mode could not check the prompt
-  over a too-long conversation
-ccVersion: 2.1.322
+  Tells Claude auto mode could not check the agent prompt because it and the
+  conversation are too long, so the agent was not started
+ccVersion: 2.1.334
 -->
-auto mode could not check this prompt because the conversation is too long for the check, so this agent was not started; it can run once the conversation is shorter
+auto mode could not check this prompt because it and the conversation are too long for the check, so this agent was not started; it can run once they are shorter

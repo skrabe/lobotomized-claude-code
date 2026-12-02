@@ -1,9 +1,8 @@
 <!--
-name: 'Tool Result: Permission Prompt Tool Disconnected'
+name: 'Tool result: permission prompt tool disconnected'
 description: >-
-  Deny message from the --permission-prompt-tool canUseTool wrapper when that
-  MCP server is no longer connected; it becomes the blocked tool_result the
-  model reads.
-ccVersion: 2.1.246
+  Deny message returned as the tool result when the configured permission prompt
+  tool's MCP server is not connected in this session
+ccVersion: 2.1.334
 -->
-The permission prompt tool is no longer available — its MCP server is not connected in this session.
+The permission prompt tool is no longer available: Its MCP server is not connected in this session.

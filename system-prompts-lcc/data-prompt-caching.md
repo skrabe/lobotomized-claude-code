@@ -3,7 +3,7 @@ name: 'Data: prompt-caching'
 description: >-
   claude-api skill reference file (prompt-caching) inlined as <doc> or extracted
   for the model to Read when the skill's Reading Guide points to it.
-ccVersion: 2.1.326
+ccVersion: 2.1.334
 -->
 # Prompt Caching - Design & Optimization
 
@@ -178,7 +178,7 @@ Automatic is the right default for multi-turn conversations - the multi-turn pla
 | Sections change at different frequencies (tools never, context daily, conversation per-turn) | Automatic places exactly one breakpoint; multiple stability boundaries need explicit markers. |
 | One block should be 1-hour TTL and another 5-minute | Per-block TTL requires explicit markers - and entries with the longer TTL must appear before shorter ones (a 1-hour entry must appear before any 5-minute entries). |
 | A single turn appends more than 20 positions (consecutive tool_use runs, and tool_result runs, each collapse to one position) | The lookback can miss the previous entry - § 20-block lookback window. |
-| A platform or integration without automatic caching (check \`shared/platform-availability.md\`) | The top-level field is rejected there - use explicit markers only. |
+| A model or platform without automatic caching (check \`shared/platform-availability.md\`) | The top-level field is rejected there - use explicit markers only. |
 
 **The robust combination for agent loops:** one explicit breakpoint on the last block of the static system prefix - the expensive shared part gets a guaranteed read point that survives whatever happens later in \`messages\` - plus top-level automatic caching for the growing conversation tail (where automatic caching is available - \`shared/platform-availability.md\`). If § Choosing the TTL puts you on the 1-hour TTL, set \`ttl: "1h"\` on the explicit marker as well as on the top-level field. Both default to 5 minutes, and a 1-hour automatic entry after a 5-minute marker breaks the ordering rule above: longer TTLs must come first. The reverse, a 1-hour marker with a 5-minute tail, is allowed.
 
@@ -240,7 +240,7 @@ Implication: you can change \`tool_choice\` per-request without losing the tools
 | System prompt content | A \`{"role": "system", "content": "..."}\` message - see § Mid-conversation system messages above | {{PREV_OPUS_NAME}}, {{OPUS_NAME}}, Claude Opus 4.8, Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, {{SONNET_NAME}}, {{HAIKU_NAME}}, no beta header |
 | Per-turn reminder (inject, then delete next request) | A turn-scoped \`clear_at: "next_user_message"\` system message, left in the transcript - see § Mid-conversation system messages above (without the beta: a text block after the \`tool_result\` blocks, earlier copies kept) | Same models as mid-conversation system messages, behind \`mid-conversation-system-clear-at-2026-08-21\` |
 | \`effort\` change | A \`{"role": "system", "content": [], "output_config": {"effort": ...}}\` message - see \`shared/model-migration.md\` -> Migrating to {{PREV_FABLE_NAME}} from Claude Fable 5 | {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, {{PREV_MYTHOS_NAME}}, {{OPUS_NAME}}, {{PREV_OPUS_NAME}}, {{SONNET_NAME}} and {{HAIKU_NAME}} (thinking on only), behind \`mid-conversation-output-config-2026-07-01\` |
-| Dropped thinking blocks (a {{FABLE_NAME}} / {{MYTHOS_NAME}} / {{PREV_FABLE_NAME}} / {{PREV_MYTHOS_NAME}} / {{OPUS_NAME}} / {{SONNET_NAME}} / {{HAIKU_NAME}} block replayed to a model that can't read it - no model released earlier reads {{FABLE_NAME}}'s or {{MYTHOS_NAME}}'s, and \`shared/model-migration.md\` says who reads the others' - or a history-editing-check \`drop_block\`) | None - the API drops the block on that request and the messages cache changes from its position onward; tools and system caches are intact. Blocks the receiving model can read, passed back unchanged, keep the cache intact | - |
+| Dropped thinking blocks (any block the API drops on that request: for example one replayed to a model that can't read it - no model released earlier reads {{FABLE_NAME}}'s or {{MYTHOS_NAME}}'s, and \`shared/model-migration.md\` says who reads the others' - or a history-editing-check \`drop_block\`) | None - the API drops the block on that request and the messages cache changes from its position onward; tools and system caches are intact. Blocks the receiving model can read, passed back unchanged, keep the cache intact | - |
 
 Model switch has no escape hatch: caches are model-scoped. Keep the main loop on one model and spawn a subagent for cheaper sub-tasks (see \`agent-design.md\` § Caching for Agents).
 

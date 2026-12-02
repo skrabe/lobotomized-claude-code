@@ -1,13 +1,14 @@
 <!--
-name: Edit all-occurrences replaced result
+name: 'Tool Result: Edit all occurrences replaced'
 description: >-
-  Edit tool_result content sent to the model confirming the file was updated and
-  all occurrences were successfully replaced; model-facing.
-ccVersion: 2.1.276
+  Edit tool result when replace_all was used, confirming all occurrences were
+  replaced.
+ccVersion: 2.1.334
 variables:
   - TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_0
   - TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_1
   - TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_2
   - TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_3
+  - TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_4
 -->
-The file ${TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_0} has been updated${TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_1}. All occurrences were successfully replaced.${TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_2}${TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_3}
+The file ${TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_0} has been updated${TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_1}. All occurrences were successfully replaced.${TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_2}${TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_3}${TOOL_RESULT_EDIT_ALL_OCCURRENCES_REPLACED_VAR_4}

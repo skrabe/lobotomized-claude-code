@@ -1,9 +1,10 @@
 <!--
-name: 'Tool result: ListAgents Claude Desktop title label'
-description: Row label giving a local session's Claude Desktop title.
-ccVersion: 2.1.328
+name: 'Tool result: ListAgents desktop title label'
+description: ListAgents row label giving the session's Claude Desktop title
+ccVersion: 2.1.334
 variables:
   - TOOL_RESULT_LISTAGENTS_DESKTOP_TITLE_LABEL_VAR_0
   - TOOL_RESULT_LISTAGENTS_DESKTOP_TITLE_LABEL_VAR_1
+  - TOOL_RESULT_LISTAGENTS_DESKTOP_TITLE_LABEL_VAR_2
 -->
-titled "${TOOL_RESULT_LISTAGENTS_DESKTOP_TITLE_LABEL_VAR_0(TOOL_RESULT_LISTAGENTS_DESKTOP_TITLE_LABEL_VAR_1.title,void 0).printed.replaceAll('"',"'")}" in Claude Desktop
+titled "${TOOL_RESULT_LISTAGENTS_DESKTOP_TITLE_LABEL_VAR_0(TOOL_RESULT_LISTAGENTS_DESKTOP_TITLE_LABEL_VAR_1(TOOL_RESULT_LISTAGENTS_DESKTOP_TITLE_LABEL_VAR_2.title,void 0).printed)}" in Claude Desktop

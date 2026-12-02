@@ -3,7 +3,7 @@ name: 'Data: kit-modules.js'
 description: >-
   Plugin-test kit modules loaded into a vm for plugin tests, whose describe/test
   errors reach results the model reads.
-ccVersion: 2.1.331
+ccVersion: 2.1.334
 -->
 //// collector/collector.js
 import { createCollector } from './create-collector';
@@ -1236,14 +1236,34 @@ export function mockStore(on, entries = {}) {
         throw new TypeError('mock.store(on, entries): an object of values');
     }
     const held = new Map(Object.entries(entries));
-    on('store.get', ($, e) => ({ value: held.get(e.key) }));
-    on('store.set', ($, e) => {
-        held.set(e.key, e.value);
-        return { value: undefined };
+    const versions = new Map([...held.keys()].map((key, at) => [key, at + 1]));
+    const stood = (key) => versions.get(key) ?? 0;
+    let last = versions.size;
+    on('store.get', ($, e) => ({
+        value: held.get(e.key),
+        ...(e.isVersioned && { version: stood(e.key) }),
+    }));
+    on('store.set', ($, { key, value, ifVersion }) => {
+        const isSet = ifVersion === undefined || ifVersion === stood(key);
+        if (isSet) {
+            held.set(key, value);
+            versions.set(key, ++last);
+        }
+        return {
+            value: ifVersion === undefined ? undefined : { isSet, version: stood(key) },
+        };
     });
-    on('store.delete', ($, e) => {
-        held.delete(e.key);
-        return { value: undefined };
+    on('store.delete', ($, { key, ifVersion }) => {
+        const isDeleted = ifVersion === undefined || ifVersion === stood(key);
+        if (isDeleted) {
+            held.delete(key);
+            versions.delete(key);
+        }
+        return {
+            value: ifVersion === undefined
+                ? undefined
+                : { isDeleted, version: stood(key) },
+        };
     });
     on('store.keys', () => ({ value: [...held.keys()] }));
 }

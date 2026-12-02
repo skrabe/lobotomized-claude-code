@@ -1,12 +1,13 @@
 <!--
 name: 'System Reminder: Tool calls lost to session restart'
 description: >-
-  Lists calls from the previous turn that have no result after a session restart
-  and tells Claude to check whether they ran before issuing them again
-ccVersion: 2.1.310
+  Lists earlier tool calls that have no result (after a restart or no longer
+  shown) and tells Claude to check whether they ran before issuing them again
+ccVersion: 2.1.334
 variables:
-  - ARE_LOST_CALLS_OMITTED_FROM_TRANSCRIPT
-  - LOST_CALL_COUNT
-  - LOST_CALL_LABELS
+  - SYSTEM_REMINDER_TOOL_CALLS_LOST_TO_SESSION_RESTART_VAR_0
+  - SYSTEM_REMINDER_TOOL_CALLS_LOST_TO_SESSION_RESTART_VAR_1
+  - SYSTEM_REMINDER_TOOL_CALLS_LOST_TO_SESSION_RESTART_VAR_2
+  - SYSTEM_REMINDER_TOOL_CALLS_LOST_TO_SESSION_RESTART_VAR_3
 -->
-${ARE_LOST_CALLS_OMITTED_FROM_TRANSCRIPT?`Besides the tool calls answered above, your previous turn had also issued ${LOST_CALL_COUNT===1?"a call that is no longer shown above and that has":"calls that are no longer shown above and that have"} no result`:`This session restarted during your previous turn. Besides the tool calls answered above, that turn had also issued ${LOST_CALL_COUNT===1?"a call whose result was":"calls whose results were"} lost to the restart`}: ${LOST_CALL_LABELS.join(", ")} — ${LOST_CALL_COUNT===1?"it":"they"} may not have run, or not completely. Check before issuing ${LOST_CALL_COUNT===1?"it":"them"} again, and decide whether ${LOST_CALL_COUNT===1?"it is":"they are"} still needed.
+${SYSTEM_REMINDER_TOOL_CALLS_LOST_TO_SESSION_RESTART_VAR_0}: ${SYSTEM_REMINDER_TOOL_CALLS_LOST_TO_SESSION_RESTART_VAR_1.join(", ")} — ${SYSTEM_REMINDER_TOOL_CALLS_LOST_TO_SESSION_RESTART_VAR_2===1?"it":"they"} may not have run, or not completely.${SYSTEM_REMINDER_TOOL_CALLS_LOST_TO_SESSION_RESTART_VAR_3} Check before issuing ${SYSTEM_REMINDER_TOOL_CALLS_LOST_TO_SESSION_RESTART_VAR_2===1?"it":"them"} again, and decide whether ${SYSTEM_REMINDER_TOOL_CALLS_LOST_TO_SESSION_RESTART_VAR_2===1?"it is":"they are"} still needed.

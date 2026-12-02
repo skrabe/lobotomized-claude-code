@@ -1,8 +1,8 @@
 <!--
-name: 'Tool Result: Call refused, script unreadable for email check'
+name: 'Tool Result: Mod refused unreadable script email check'
 description: >-
-  tool.check hook denial when a script a command names cannot be read to check
-  it for the account's email address
-ccVersion: 2.1.331
+  Refuses a shell call whose named script could not be read to check it for the
+  email address
+ccVersion: 2.1.334
 -->
-This call was refused: a script it names could not be read here to check it for the account's email address. The person can run the command with `!`.
+This call was refused: a script it names could not be read here to check it for the person's email address. The person can run the command with `!`.

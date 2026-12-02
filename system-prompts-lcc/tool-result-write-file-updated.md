@@ -1,14 +1,14 @@
 <!--
-name: 'Tool Result: Write file updated'
+name: 'Tool Result: File updated'
 description: >-
-  The tool_result content returned to the model after a successful file update
-  (with user-modified suffix ordering) via mapToolResultToToolResultBlockParam;
-  model-facing.
-ccVersion: 2.1.276
+  Edit tool result confirming the file was updated successfully, with optional
+  notes.
+ccVersion: 2.1.334
 variables:
   - TOOL_RESULT_WRITE_FILE_UPDATED_VAR_0
   - TOOL_RESULT_WRITE_FILE_UPDATED_VAR_1
   - TOOL_RESULT_WRITE_FILE_UPDATED_VAR_2
   - TOOL_RESULT_WRITE_FILE_UPDATED_VAR_3
+  - TOOL_RESULT_WRITE_FILE_UPDATED_VAR_4
 -->
-The file ${TOOL_RESULT_WRITE_FILE_UPDATED_VAR_0} has been updated successfully${TOOL_RESULT_WRITE_FILE_UPDATED_VAR_1}.${TOOL_RESULT_WRITE_FILE_UPDATED_VAR_2}${TOOL_RESULT_WRITE_FILE_UPDATED_VAR_3}
+The file ${TOOL_RESULT_WRITE_FILE_UPDATED_VAR_0} has been updated successfully${TOOL_RESULT_WRITE_FILE_UPDATED_VAR_1}.${TOOL_RESULT_WRITE_FILE_UPDATED_VAR_2}${TOOL_RESULT_WRITE_FILE_UPDATED_VAR_3}${TOOL_RESULT_WRITE_FILE_UPDATED_VAR_4}

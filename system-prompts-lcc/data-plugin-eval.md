@@ -3,7 +3,7 @@ name: 'Data: plugin-eval'
 description: >-
   claude-code-docs skill reference file (plugin-eval) under references/, read by
   the model on demand.
-ccVersion: 2.1.328
+ccVersion: 2.1.334
 -->
 # Plugin eval (\`claude plugin eval\`) and \`/skill-doctor\`
 
@@ -319,7 +319,7 @@ Environment that affects a run from the **operator's** shell: the provider selec
 | Code | Meaning |
 |---|---|
 | 0 | Every case scored >= \`--threshold\`, no case file failed to load, every run started, and no run ended on an API error. |
-| 1 | Any case below threshold; a case file failed to load or parse; no cases found; a run the harness itself could not start (sandbox provisioning, credential mint or case planning failed - the run is recorded as a score-0 row with its error, a stderr notice names the count, and the exit is non-zero even if every case cleared the threshold); a run that ended on an API error (also recorded as a score-0 row with its error, with a stderr notice naming the count and a non-zero exit even if every case cleared the threshold); invalid option values (\`--runs\`, \`--concurrency\`, \`--threshold\`, \`--json\` path, \`--max-cost-usd\`, contradictory publish flags, ambiguous plugin name); a requested \`--json\` document could not be written; the kill switch is on; an unexpected error. |
+| 1 | Any case below threshold; a case file failed to load or parse; no cases found; managed settings turn off the name of a plugin a case loads (that case is skipped), or block the installed plugin you named or its marketplace; a run the harness itself could not start (sandbox provisioning, credential mint or case planning failed - the run is recorded as a score-0 row with its error, a stderr notice names the count, and the exit is non-zero even if every case cleared the threshold); a run that ended on an API error (also recorded as a score-0 row with its error, with a stderr notice naming the count and a non-zero exit even if every case cleared the threshold); invalid option values (\`--runs\`, \`--concurrency\`, \`--threshold\`, \`--json\` path, \`--max-cost-usd\`, contradictory publish flags, ambiguous plugin name); a requested \`--json\` document could not be written; the kill switch is on; an unexpected error. |
 | 2 | Partial run: \`--max-cost-usd\` ceiling hit (results and \`aggregate-result.json\` are still written, \`partialReason: "cost_ceiling"\`), or the credential was rejected - at the first run (partial results written) or by the preflight before any run (nothing to write; \`--json\` still emits the document with \`partialReason: "auth_failed"\`). |
 | 130 | Interrupted (Ctrl-C): in-flight run killed, partial results written. |
 | 143 | Terminated (SIGTERM - CI timeout, \`docker stop\`). |

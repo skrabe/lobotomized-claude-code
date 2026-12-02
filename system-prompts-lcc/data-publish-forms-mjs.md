@@ -3,7 +3,7 @@ name: 'Data: publish-forms.mjs'
 description: >-
   design-sync artifact-road lib/publish-forms.mjs normalising the two tool sets'
   listings and call forms, extracted with the skill for the model.
-ccVersion: 2.1.330
+ccVersion: 2.1.334
 -->
 // A session reaches an artifact through one of two sets of tools, and they differ in two things a script meets: how a
 // listing of the artifact's files reads, and which arguments a publish call takes. This module reads either listing
@@ -18,9 +18,10 @@ import { CALL_LIMITS, INDEX, Need, readListing, RECORD, slugIn, Told } from './p
 // One publish call in each form. In the 'text' form the tool takes 255 entries, removals among them, and counts the
 // file that is named apart from the map a second time.
 export const LIMITS = { json: CALL_LIMITS, text: { ...CALL_LIMITS, paths: 254 } };
-// The most rows the tool's listing shows. A publish may remove a file only if the session has seen it listed or has read it,
-// so an artifact that holds more can't be synced with this tool.
+// The most rows the tool's listing shows. A publish removes a file past them only if the session read it or the call names it in overwrite_unread.
 export const TEXT_ROWS_SHOWN = 1024;
+// The most files the tool can list at all, the type's own among them.
+export const TEXT_ROWS_LISTED = 4096;
 
 const QUOTED = '"(?:[^"\\\\\\\\]|\\\\\\\\.)*"';
 const SHARED_WITH = new Map([['your organization', 'org'], ['specific users', 'users'], ['anyone with the link', 'public']]);
@@ -49,7 +50,7 @@ function unquoted(text) {
 // two things: the line that opens the tool's listing, and the service's own list of the version's files,
 // { ver, files: { path: { sha256 } } }, which the tool saves as a file (list: its text, or null if it was not saved).
 // Throws Need if either is not that, the line is of another artifact or the list of another version, the line does not
-// say who can open the artifact, or the list leaves files out; Told where the artifact was made from no type, or holds more files than the tool shows.
+// say who can open the artifact, or the list leaves files out; Told where the artifact was made from no type.
 function readTextListing(text, list, slug) {
   const head = HEAD.exec(text)?.groups;
   if (!head) throw new Need('notAListing');
@@ -87,8 +88,6 @@ function readTextListing(text, list, slug) {
   }
   // The service says so where it leaves files out of the list: what the caller may not see, or another artifact's files.
   if (listed.narrowed === true) throw new Need('rowsMissing');
-  const holds = listing.files.size + listing.typeFiles.size;
-  if (holds > TEXT_ROWS_SHOWN) throw new Told('LISTING_CUT', { data: { holds, shown: TEXT_ROWS_SHOWN } });
   return listing;
 }
 
@@ -133,7 +132,7 @@ function textCall(call) {
 
 // The arguments of one publish call, as the text of a file. call: { files: [{ as, path }], remove: [path] } and, for
 // 'json', slug, base_version, sharedWith, stateTitle (left out unless it is a string); for 'text', url and replaces, the
-// paths of this call that the artifact already holds (left out if empty).
+// paths of this call to name in overwrite_unread (left out if empty).
 export function callText(form, call) {
   return form === 'text' ? textCall(call) : jsonCall(call);
 }

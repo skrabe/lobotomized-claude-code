@@ -5,7 +5,7 @@ description: >-
   mobile apps: building theme colors with makeColors, anchors and roles, moving
   scenes and still backdrops, what good looks like, and what fails without an
   error
-ccVersion: 2.1.332
+ccVersion: 2.1.334
 -->
 # A look
 
@@ -80,9 +80,14 @@ on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
 })
 \`\`\`
 
-Give the Svg a \`viewBox\` and \`preserveAspectRatio="xMidYMid slice"\` so it fills any screen, keep it under 131,072 characters, and animate with CSS inside its own \`<style>\`. Keep it pure vector, with no embedded pictures or fonts, or the engine refuses it and says what to take out. Keep comments plain: \`<!-- sky -->\` between tags, with no \`<\` or \`--\` in it, and \`/* sky */\` in a style. The engine reads their words too, so a word such as \`href\` in one is still refused, as are a bare \`&\` in a CSS one and CDATA. Keep a CSS comment to plain words, since one that holds \`word(\` or \`@word\` can leave the scene still or undrawn. To use a picture, redraw it as SVG. Keep motion slow: a scene that flashes stutters and is then held still, as it is on surfaces with no gate or no GPU, and one that is too heavy is held still after a few seconds. On \`desktop\` a scene can read the mode with \`@media (prefers-color-scheme: dark)\` or \`light-dark()\` and still move, and it gets the mode the app shows, a look's own included, whatever \`color-scheme\` it sets for itself. \`glass\` is \`{ blur, tint, opacity }\`, a raw-colored veil over it, or \`false\`.
+Give the Svg a \`viewBox\` and \`preserveAspectRatio="xMidYMid slice"\` so it fills any screen, keep it well under the engine's 131,072 characters (see Length below), and animate with CSS inside its own \`<style>\`. Keep it pure vector, with no embedded pictures or fonts, or the engine refuses it and says what to take out. Keep comments plain: \`<!-- sky -->\` between tags, with no \`<\` or \`--\` in it, and \`/* sky */\` in a style. The engine reads their words too, so a word such as \`href\` in one is still refused, as are a bare \`&\` in a CSS one and CDATA. Keep a CSS comment to plain words, since one that holds \`word(\` or \`@word\` can leave the scene still or undrawn. To use a picture, redraw it as SVG. Keep motion slow: a scene that flashes stutters and is then held still, as it is on surfaces with no gate or no GPU, and one that is too heavy is held still after a few seconds. On \`desktop\` a scene can read the mode with \`@media (prefers-color-scheme: dark)\` or \`light-dark()\` and still move, and it gets the mode the app shows, a look's own included, whatever \`color-scheme\` it sets for itself. \`glass\` is \`{ blur, tint, opacity }\`, a raw-colored veil over it, or \`false\`.
 
 For a person who asked for reduced motion, \`desktop\` draws the scene with its animation taken out, so make it look finished that way: give each moving part a resting place and opacity in the plain markup. A scene redrawn on a timer holds still for them too, until the redraws stop for five seconds.
+
+\`desktop\` can leave blank a scene that the engine accepts. Check these first:
+
+- **Length.** Wherever a scene shows still, \`desktop\` writes its markup out again and leaves it out if that passes 131,072 characters. The rewrite spells out tags (\`<rect/>\` becomes \`<rect></rect>\`) and CSS (\`#f00\` becomes \`rgb(255, 0, 0)\`). Long paths with plain attributes such as \`fill="#f00"\` fit up to about 110,000. Many short tags or much CSS can about double in length, so keep such a scene under about 55,000.
+- **Structure.** A scene isn't drawn, moving or still, past 128 levels of tags, 512 \`fe\` filter tags, or 256 patterns, masks, clip paths and markers together. Tag depth times links can't pass 4,096, where links are those four plus \`<use>\` tags, or the ids if there are fewer. Brackets can't nest past 128, and their depth times the number of custom properties can't pass 2,048. Quote every attribute value, or a flat scene can count as deeply nested.
 
 ### A scene that answers the pointer
 

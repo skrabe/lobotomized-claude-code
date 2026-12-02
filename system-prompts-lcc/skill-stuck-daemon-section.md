@@ -6,10 +6,11 @@ description: >-
   debugging stuck background sessions. Functional live data display (kept; not
   bloat). Portably overridable after the extractor fix populated its
   identifierMap.
-ccVersion: 2.1.141
+ccVersion: 2.1.334
 variables:
   - SKILL_STUCK_DAEMON_SECTION_VAR_0
   - SKILL_STUCK_DAEMON_SECTION_VAR_1
+  - SKILL_STUCK_DAEMON_SECTION_VAR_7
   - SKILL_STUCK_DAEMON_SECTION_VAR_2
   - SKILL_STUCK_DAEMON_SECTION_VAR_3
   - SKILL_STUCK_DAEMON_SECTION_VAR_4
@@ -20,14 +21,10 @@ variables:
 The background daemon manages \`& <prompt>\` jobs and \`claude agents\`. If the issue involves background sessions, look here.
 
 ### daemon.lock
-\`\`\`json
-${SKILL_STUCK_DAEMON_SECTION_VAR_0??"(missing)"}
-\`\`\`
+${SKILL_STUCK_DAEMON_SECTION_VAR_0(SKILL_STUCK_DAEMON_SECTION_VAR_1??"(missing)","json")}
 
 ### daemon.status.json
-\`\`\`json
-${SKILL_STUCK_DAEMON_SECTION_VAR_1??"(missing)"}
-\`\`\`
+${SKILL_STUCK_DAEMON_SECTION_VAR_0(SKILL_STUCK_DAEMON_SECTION_VAR_7??"(missing)","json")}
 
 ### Daemon log (\`${SKILL_STUCK_DAEMON_SECTION_VAR_2}\`)
 ${SKILL_STUCK_DAEMON_SECTION_VAR_3}

@@ -1,11 +1,12 @@
 <!--
-name: Artifact write_db str_replace Requires field/old_str/new_str
-description: >-
-  validateInput error listing the missing field, old_str, and/or new_str
-  required for db_op str_replace.
-ccVersion: 2.1.265
+name: 'Tool Result: Artifact write_db str_replace requires field/old/new'
+description: Validation error listing missing str_replace fields.
+ccVersion: 2.1.334
 variables:
   - TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_0
   - TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_1
+  - TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_2
+  - TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_3
+  - TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_4
 -->
-db_op "str_replace" requires ${TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_0.map((TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_1)=>`\`${TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_1}\``).join(", ")} — the top-level string field to edit, the exact text to replace (it must occur exactly once in that field), and its replacement (\`new_str\` may be "" to delete it).
+db_op "str_replace" requires ${[TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_0===void 0&&"field",TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_1===void 0&&"old_str",TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_2===void 0&&"new_str"].filter(TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_3).map((TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_4)=>`\`${TOOL_RESULT_ARTIFACT_WRITE_DB_STR_REPLACE_REQUIRES_FIELD_OLD_NEW_VAR_4}\``).join(", ")} — the top-level string field to edit, the exact text to replace (it must occur exactly once in that field), and its replacement (\`new_str\` may be "" to delete it).

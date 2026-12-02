@@ -1,0 +1,15 @@
+<!--
+name: 'Data: Artifact auto-reply typed-input receipt clause'
+description: >-
+  Receipt clause explaining that on hosts passing typed input through, the
+  user's typed message lifts the paused artifact auto-reply
+ccVersion: 2.1.334
+variables:
+  - DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_0
+  - DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_1
+  - DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_2
+  - DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_3
+  - DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_4
+  - DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_5
+-->
+this receipt reaches you with a later turn. On hosts that pass typed input through as the user's, the user's typed message resumes ${DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_0}: if that turn is one, the pause has already lifted${DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_1}; if not, the next one lifts it${DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_2}. On those hosts a publish of ${DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_3} the user asks for also resumes ${DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_0}${DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_4?"":", as does resume_replies if the user asks"}; ${DATA_TASK_NOTIFICATION_ARTIFACT_AUTO_REPLY_TYPED_INPUT_RECEIPT_VAR_5}

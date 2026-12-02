@@ -1,8 +1,11 @@
 <!--
-name: Subagent Spawn Hook Cwd Worktree
+name: 'Tool Result: Spawn hook cwd with worktree'
 description: >-
-  Agent-tool error when a plugin agent.spawn hook sets cwd on a
-  worktree-isolated spawn.
-ccVersion: 2.1.261
+  Tells Claude a plugin set cwd on a worktree-isolated spawn, which are mutually
+  exclusive
+ccVersion: 2.1.334
+variables:
+  - TOOL_RESULT_SUBAGENT_SPAWN_HOOK_CWD_WORKTREE_VAR_0
+  - TOOL_RESULT_SUBAGENT_SPAWN_HOOK_CWD_WORKTREE_VAR_1
 -->
-A plugin's agent.spawn hook set cwd on a spawn isolated in a worktree; cwd and isolation: "worktree" are mutually exclusive.
+A plugin${TOOL_RESULT_SUBAGENT_SPAWN_HOOK_CWD_WORKTREE_VAR_0===TOOL_RESULT_SUBAGENT_SPAWN_HOOK_CWD_WORKTREE_VAR_1?"":"'s agent.spawn hook"} set cwd on a spawn isolated in a worktree; cwd and isolation: "worktree" are mutually exclusive.

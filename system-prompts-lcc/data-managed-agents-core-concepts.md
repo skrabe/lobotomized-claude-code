@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Managed Agents core concepts) inlined as
   <doc> or extracted for the model to Read when the skill's Reading Guide points
   to it.
-ccVersion: 2.1.314
+ccVersion: 2.1.334
 -->
 # Managed Agents - Core Concepts
 
@@ -185,7 +185,7 @@ An outcome-driven session is therefore a single call - pass one \`user.define_ou
 | Field         | Type     | Required | Description                                    |
 | ------------- | -------- | -------- | ---------------------------------------------- |
 | \`name\`        | string   | **Yes**  | Human-readable name (1-256 chars)              |
-| \`model\`       | string or object | **Yes** | Claude model ID (bare string, or an object taking \`id\`, \`speed\`, \`effort\`, and \`inference_geo\`). All Claude 4.5+ models supported. See § Effort on the agent model and § Pinning inference geography below. |
+| \`model\`       | string or object | **Yes** | Claude model ID (bare string, or an object taking \`id\`, \`speed\`, \`effort\`, and \`inference_geo\`). See § Effort on the agent model and § Pinning inference geography below. |
 | \`system\`      | string   | No       | System prompt - defines the agent's behavior (up to 100K chars) |
 | \`tools\`       | array    | No       | Encompasses three kinds: (1) pre-built Claude Agent tools (\`agent_toolset_20260401\`), (2) MCP tools (\`mcp_toolset\`), and (3) custom client-side tools. Max 256. |
 | \`mcp_servers\` | array    | No       | MCP server connections - standardized third-party capabilities (e.g. GitHub, Asana). Max 20, unique names. See \`shared/managed-agents-tools.md\` -> MCP Servers. |

@@ -1,8 +1,8 @@
 <!--
-name: 'Tool Result: Trusted device just enrolled, not accepted yet'
+name: 'Trusted device just enrolled, not accepted'
 description: >-
-  Refusal when this computer was just enrolled as a trusted device but the
-  server has not accepted it yet, advising retry or /login
-ccVersion: 2.1.304
+  Reason that the computer was just enrolled as a trusted device but the server
+  has not accepted it yet.
+ccVersion: 2.1.334
 -->
-this computer was just enrolled as a trusted device, but the server has not accepted it yet. Try again in a few minutes. If it keeps failing, sign in again with /login, then retry
+this computer was just enrolled as a trusted device, but the server has not accepted it yet

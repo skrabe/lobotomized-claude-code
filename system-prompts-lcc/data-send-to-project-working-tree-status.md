@@ -1,10 +1,12 @@
 <!--
-name: 'Send to Project: Working tree status'
+name: 'Data: Send to project working tree status'
 description: >-
-  Line in the /send-to-project folder facts reporting uncommitted, untracked and
-  unpushed state of the repository.
-ccVersion: 2.1.314
+  Reports uncommitted, untracked and unpushed state of the whole repository in
+  the send-to-project brief
+ccVersion: 2.1.334
 variables:
   - DATA_SEND_TO_PROJECT_WORKING_TREE_STATUS_VAR_0
+  - DATA_SEND_TO_PROJECT_WORKING_TREE_STATUS_VAR_1
+  - DATA_SEND_TO_PROJECT_WORKING_TREE_STATUS_VAR_2
 -->
-Working tree (whole repository): ${DATA_SEND_TO_PROJECT_WORKING_TREE_STATUS_VAR_0.uncommittedFileCount} uncommitted, ${DATA_SEND_TO_PROJECT_WORKING_TREE_STATUS_VAR_0.untrackedFileCount} untracked file(s)${DATA_SEND_TO_PROJECT_WORKING_TREE_STATUS_VAR_0.hasUnpushedCommits?", unpushed commits present":""}.
+Working tree (whole repository): ${DATA_SEND_TO_PROJECT_WORKING_TREE_STATUS_VAR_0}${DATA_SEND_TO_PROJECT_WORKING_TREE_STATUS_VAR_1.hasUnpushedCommits?DATA_SEND_TO_PROJECT_WORKING_TREE_STATUS_VAR_2:""}.

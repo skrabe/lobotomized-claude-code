@@ -1,9 +1,10 @@
 <!--
-name: Resume Continue Prompt
+name: 'System Prompt: Resume continue prompt 5'
 description: >-
-  Model-facing resume prompt (aqn() env-fallback returning
-  CLAUDE_CODE_RESUME_PROMPT or this literal, isMeta) injected as a user message
-  on interrupted-turn and deferred-tool auto-resume.
-ccVersion: 2.1.310
+  Resume prompt for a session moved to a new runner that explains interrupted
+  tool calls and checking before rerunning them
+ccVersion: 2.1.334
+variables:
+  - SYSTEM_PROMPT_RESUME_CONTINUE_PROMPT_5_VAR_0
 -->
-Continue from where you left off. This session moved to a new runner; files you created earlier may no longer exist, so verify the working directory state before relying on prior edits. If the result of a tool call above starts with "[Tool call interrupted", the runner that ran it stopped or lost its connection before the call's result was recorded. The call may have had nothing to do with that, or it may have caused it, for example by using too much memory. Before you run it again, check what it did and whether it could have brought the runner down; if it could, do the work another way.
+${SYSTEM_PROMPT_RESUME_CONTINUE_PROMPT_5_VAR_0} If the result of a tool call above starts with "[Tool call interrupted", the runner that ran it stopped or lost its connection before the call's result was recorded. The call may have had nothing to do with that, or it may have caused it, for example by using too much memory. Before you run it again, check what it did and whether it could have brought the runner down; if it could, do the work another way.

@@ -1,0 +1,8 @@
+<!--
+name: 'Tool result: stored login held back (session owner, fixed sign-in)'
+description: >-
+  Stored-login refusal when ANTHROPIC_PROFILE or a workload identity fixes the
+  current sign-in, so this session cannot continue on it
+ccVersion: 2.1.334
+-->
+Nothing was sent: this session can't continue on your current sign-in. ANTHROPIC_PROFILE or a workload identity sets that sign-in, so a claude.ai login won't take its place. To continue this session, change ANTHROPIC_PROFILE or the workload identity. To keep your current sign-in, start a new session

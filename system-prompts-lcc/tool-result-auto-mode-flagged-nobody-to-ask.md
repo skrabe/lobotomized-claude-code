@@ -1,10 +1,11 @@
 <!--
-name: 'Tool Result: Auto mode flagged command, nobody to ask'
+name: 'Tool result: auto mode nobody to ask'
 description: >-
-  Says nobody can be asked so the flagged command has not run and Claude should
-  not do the same another way
-ccVersion: 2.1.328
+  Deny message when an action needs approval but nobody can be asked, with
+  guidance on not retrying.
+ccVersion: 2.1.334
 variables:
   - TOOL_RESULT_AUTO_MODE_FLAGGED_NOBODY_TO_ASK_VAR_0
+  - TOOL_RESULT_AUTO_MODE_FLAGGED_NOBODY_TO_ASK_VAR_1
 -->
-${TOOL_RESULT_AUTO_MODE_FLAGGED_NOBODY_TO_ASK_VAR_0} Nobody can be asked here, so it has not run. Don't try to do the same thing another way.
+${TOOL_RESULT_AUTO_MODE_FLAGGED_NOBODY_TO_ASK_VAR_0} Nobody can be asked here, so it has not run. ${TOOL_RESULT_AUTO_MODE_FLAGGED_NOBODY_TO_ASK_VAR_1?"That is not a judgment that the action is unsafe. Don't issue the same call again. If you still need it, split it into smaller calls.":"Don't try to do the same thing another way."}

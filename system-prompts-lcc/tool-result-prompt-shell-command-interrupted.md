@@ -1,8 +1,9 @@
 <!--
 name: 'Tool Result: Prompt Shell Command Interrupted'
-description: Error when a shell substitution in a skill or command prompt is interrupted.
-ccVersion: 2.1.296
-variables:
-  - TOOL_RESULT_PROMPT_SHELL_COMMAND_INTERRUPTED_VAR_0
+description: >-
+  Label N2i.interrupted that ott composes into the skill/command shell
+  substitution error "Shell command interrupted for pattern \"<p>\": [Command
+  interrupted]".
+ccVersion: 2.1.334
 -->
-Shell command interrupted for pattern "${TOOL_RESULT_PROMPT_SHELL_COMMAND_INTERRUPTED_VAR_0}": [Command interrupted]
+Shell command interrupted

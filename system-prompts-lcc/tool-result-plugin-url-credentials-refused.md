@@ -1,9 +1,9 @@
 <!--
 name: 'Plugin URL refused: credentials in URL'
-description: Error thrown to plugin code when a URL argument carries username/password.
-ccVersion: 2.1.328
-variables:
-  - TOOL_RESULT_PLUGIN_URL_CREDENTIALS_REFUSED_VAR_0
-  - TOOL_RESULT_PLUGIN_URL_CREDENTIALS_REFUSED_VAR_1
+description: >-
+  Refusal reason C5e returns when a plugin URL argument carries a
+  username/password; Mbe throws it to plugin code as "<plugin>: <api>: refused:
+  credentials in the URL".
+ccVersion: 2.1.334
 -->
-${TOOL_RESULT_PLUGIN_URL_CREDENTIALS_REFUSED_VAR_0}: ${TOOL_RESULT_PLUGIN_URL_CREDENTIALS_REFUSED_VAR_1}: refused: credentials in the URL
+credentials in the URL

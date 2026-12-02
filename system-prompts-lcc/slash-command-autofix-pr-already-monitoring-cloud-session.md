@@ -1,14 +1,14 @@
 <!--
-name: 'Autofix PR: already monitoring in cloud session'
+name: 'Slash command: /autofix-pr already monitoring cloud session'
 description: >-
-  Reports that this PR is already being monitored in an existing cloud autofix
-  session, with a link to it
-ccVersion: 2.1.326
+  Says a cloud autofix session is already running on the PR and how to archive
+  it
+ccVersion: 2.1.334
 variables:
   - SLASH_COMMAND_AUTOFIX_PR_ALREADY_MONITORING_CLOUD_SESSION_VAR_0
   - SLASH_COMMAND_AUTOFIX_PR_ALREADY_MONITORING_CLOUD_SESSION_VAR_1
   - SLASH_COMMAND_AUTOFIX_PR_ALREADY_MONITORING_CLOUD_SESSION_VAR_2
   - SLASH_COMMAND_AUTOFIX_PR_ALREADY_MONITORING_CLOUD_SESSION_VAR_3
 -->
-A cloud autofix session is already running on ${SLASH_COMMAND_AUTOFIX_PR_ALREADY_MONITORING_CLOUD_SESSION_VAR_0}. To start a new one, stop this one first:
+A cloud autofix session is already running on ${SLASH_COMMAND_AUTOFIX_PR_ALREADY_MONITORING_CLOUD_SESSION_VAR_0}. To start a new one, archive this one first:
   ${SLASH_COMMAND_AUTOFIX_PR_ALREADY_MONITORING_CLOUD_SESSION_VAR_1.arrowRight} ${SLASH_COMMAND_AUTOFIX_PR_ALREADY_MONITORING_CLOUD_SESSION_VAR_2(SLASH_COMMAND_AUTOFIX_PR_ALREADY_MONITORING_CLOUD_SESSION_VAR_3,void 0,{from:"cli"})}

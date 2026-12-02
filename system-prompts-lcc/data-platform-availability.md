@@ -3,13 +3,15 @@ name: 'Data: platform-availability'
 description: >-
   claude-api skill reference file (platform-availability) inlined as <doc> or
   extracted for the model to Read when the skill's Reading Guide points to it.
-ccVersion: 2.1.326
+ccVersion: 2.1.334
 -->
 # Platform Availability
 
 Which features work on which provider platform. **This table is the single source of truth in this skill** - per-feature sections elsewhere point here instead of restating availability. When writing code for a third-party platform (Bedrock, Vertex, Foundry) or Claude Platform on AWS, check this table first; a feature not supported there means use the first-party Claude API surface or a different approach.
 
 Columns: **1P** = first-party Claude API, **P-AWS** = Claude Platform on AWS (Anthropic-operated, same-day parity), **Bedrock** = Amazon Bedrock, **Vertex** = Google Cloud Vertex AI, **Foundry** = Microsoft Foundry. Yes = GA, beta = beta, No = not supported, unconfirmed = not verified either way when this was written.
+
+**{{FABLE_NAME}} and {{MYTHOS_NAME}} on Amazon Bedrock:** Bedrock serves them on \`bedrock-runtime\` only, so the Bedrock column doesn't settle what they support: that endpoint's page (\`shared/live-sources.md\`) lists what it lacks, except that automatic caching follows the table below. The docs list neither model on Bedrock for on-demand, background or keep-tail compaction, the tool runner compaction helper, fallback credit, mid-conversation tool changes, or the SDK classes that connect browser or computer use to your own browser or desktop, so don't count on these. Token counting is unconfirmed too.
 
 **Claude Models on Google Cloud (Anthropic managed)** has no column: see the section after the table. The docs call Claude on Vertex AI "Claude Models on Google Cloud (Google managed)".
 
@@ -21,7 +23,7 @@ Columns: **1P** = first-party Claude API, **P-AWS** = Claude Platform on AWS (An
 | Adaptive thinking / effort | Yes | Yes | Yes | Yes | Yes | |
 | Extended thinking | Yes | Yes | Yes | Yes | Yes | |
 | Prompt caching (5m, 1h) | Yes | Yes | Yes | Yes | Yes | |
-| Automatic prompt caching | Yes | Yes | Yes | Yes | Yes | The legacy Bedrock integration (Opus 4.6 and earlier) rejects top-level \`cache_control\` with a 400 - explicit breakpoints only there |
+| Automatic prompt caching | Yes | Yes | Yes | Yes | Yes | On Bedrock's \`bedrock-runtime\` endpoint, older models may reject top-level \`cache_control\` with a 400: Claude Opus 4.5 and Claude Sonnet 4.5 did on 2026-11-11. If you get that 400, use explicit breakpoints |
 | Token counting | Yes | Yes | Yes | Yes | Yes | |
 | Citations | Yes | Yes | Yes | Yes | Yes | |
 | Search results content blocks | Yes | Yes | Yes | Yes | Yes | |
@@ -53,7 +55,7 @@ Columns: **1P** = first-party Claude API, **P-AWS** = Claude Platform on AWS (An
 | &nbsp;&nbsp;Files API | Yes | Yes | No | No | Yes | Foundry: Hosted on Anthropic deployments only - Hosted on Azure returns a 400 |
 | &nbsp;&nbsp;Models API | Yes | Yes | No | No | No | |
 | **Other** | | | | | | |
-| &nbsp;&nbsp;Mid-conversation system messages | Yes | Yes | Yes | Yes | No | {{PREV_OPUS_NAME}}, {{OPUS_NAME}}, Claude Opus 4.8, Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, {{SONNET_NAME}}, {{HAIKU_NAME}}; not {{PREV_SONNET_NAME}}. Bedrock's InvokeModel API takes them on fewer models: no ARN-versioned models, no older Mythos models, and {{FABLE_NAME}} and {{MYTHOS_NAME}} only where offered |
+| &nbsp;&nbsp;Mid-conversation system messages | Yes | Yes | Yes | Yes | No | {{PREV_OPUS_NAME}}, {{OPUS_NAME}}, Claude Opus 4.8, Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, {{SONNET_NAME}}, {{HAIKU_NAME}}; not {{PREV_SONNET_NAME}}. Bedrock's InvokeModel API takes them on fewer models: no ARN-versioned models and no older Mythos models |
 | &nbsp;&nbsp;Mid-conversation tool changes | beta | beta | beta | beta | No | Same models as mid-conversation system messages. By reference: beta \`mid-conversation-tool-changes-2026-07-01\`. By value or by reference, on the Claude API, Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed): beta \`inline-tools-2026-09-15\`. Bedrock: not through the InvokeModel API, per the docs |
 | &nbsp;&nbsp;Turn-scoped (\`clear_at\`) system messages | beta | beta | beta | beta | No | Same models as mid-conversation system messages; beta \`mid-conversation-system-clear-at-2026-08-21\` (on Bedrock/Vertex pass the value as a beta) |
 | &nbsp;&nbsp;Per-message \`effort\` (system message \`output_config\`) | beta | beta | beta | beta | beta | {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, {{PREV_MYTHOS_NAME}}, {{PREV_OPUS_NAME}}, {{OPUS_NAME}}, {{SONNET_NAME}} and {{HAIKU_NAME}} (thinking on only - a 400 with \`between_tools\` on the first, \`disabled\` on the second); beta \`mid-conversation-output-config-2026-07-01\`; on the Claude API and Google Cloud ({{FABLE_NAME}} and {{MYTHOS_NAME}} where offered), open to any organization that sends the header. Claude Platform on AWS: not the Mythos models. Claude in Amazon Bedrock: {{PREV_FABLE_NAME}}, {{PREV_MYTHOS_NAME}} and {{OPUS_NAME}}; through the Bedrock InvokeModel API, {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}} and {{OPUS_NAME}}, with the value in the request body's \`anthropic_beta\` array. Foundry: all the models above, with the Fable and Mythos models on Hosted on Anthropic deployments only |
@@ -178,7 +180,9 @@ azureAi->Foundry; *Beta suffix->beta; prop absent->No). Per-row citations:
   Context editing          ov:96
   Message threads          the Message Threads docs page's feature data, read 2026-10-29 before the live page existed;
                            that data and the guide's "Limitations" both list Claude Models on Google Cloud (Anthropic managed), so that platform's 1P reading holds
-  Automatic caching        ov:97
+  Automatic caching        ov:97; the Bedrock note differs from the docs, which say the whole endpoint rejects it:
+                           nightly model validation (real requests, \`us.\` profile) of 2026-11-11, and Opus 4.6
+                           going from the 400 on 2026-11-09 to accepting it on 2026-11-10
   Prompt caching 5m/1h     ov:98,99
   Token counting           ov:100
   Files API                ov:108; build-with-claude/files.mdx:17

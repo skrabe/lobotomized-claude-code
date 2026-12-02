@@ -4,7 +4,7 @@ description: >-
   design-sync artifact-road script artifact-publish.mjs that plans and checks a
   publish; the artifact SKILL.md tells the model to run node
   <skill-base-dir>/artifact-publish.mjs.
-ccVersion: 2.1.330
+ccVersion: 2.1.334
 -->
 #!/usr/bin/env node
 // Plans and checks the publish of a finished ds-bundle/ to the artifact that .design-sync/artifact.json names.
@@ -24,7 +24,7 @@ import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { quoted, shown } from './lib/layout-css.mjs';
 import { LIMITS as LAYOUT_LIMITS } from './lib/layout-preflight.mjs';
-import { callText, LIMITS, readListingAs, TEXT_ROWS_SHOWN } from './lib/publish-forms.mjs';
+import { callText, LIMITS, readListingAs, TEXT_ROWS_LISTED, TEXT_ROWS_SHOWN } from './lib/publish-forms.mjs';
 import { AS_MOVED, compare, INDEX, isMovedFrom, isShown, kindOf, mergeIndex, Need, oldLayoutOf, plainLink, planCalls, readLiveIndex, readRecord, RECORD, recordTable, sameIndex, savedObject, sectionsOf, sha256, slugIn, storedText, SYNCED_FROM_CODE, Told, writeRecord } from './lib/publish-plan.mjs';
 
 // What each tag says: what was found, and what follows from it. Shown to the person as it stands, so nothing is filled in,
@@ -53,8 +53,6 @@ const SAYS = Object.freeze({
   'NOT_THE_OWNER.unknown': 'The details from claude.ai don\\'t say who owns the artifact this repo syncs to. This sync would publish this repo\\'s design system there, and anyone who can open the artifact could see it. Nothing has been sent yet.',
   TITLE_WITHHELD: 'This artifact has no title, or its title has a hidden character, so right now only its owner can publish to it. Nothing is sent.',
   'TITLE_WITHHELD.none': 'You have edit access to this artifact but don\\'t own it, so right now this sync can\\'t publish to it. Nothing is sent.',
-  LISTING_CUT: 'The artifact holds more files than a sync can currently replace or remove, so nothing is sent.',
-  'LISTING_CUT.after': 'After this sync, the artifact would hold more files than a sync can currently replace or remove, so later syncs couldn\\'t update all of them. Nothing is sent.',
   SHARED_TOO_WIDELY: 'The artifact\\'s sharing setting isn\\'t one a sync publishes to. A sync publishes only to an artifact that\\'s private, shared with specific people, or shared with your organization.',
   NOT_A_DESIGN_SYSTEM: 'The artifact holds files but no design system.',
   'NOT_A_DESIGN_SYSTEM.type': 'The artifact wasn\\'t made from the Design System type.',
@@ -393,6 +391,11 @@ function toolTakesOverwriteUnread() {
   return !['0', 'false', 'no', 'off'].includes(String(process.env.CLAUDE_CODE_ARTIFACT_PATH_PIN ?? '').trim().toLowerCase());
 }
 
+// The most files of its own the artifact may hold and, with the built-in tool, no more than it can list beside the type's.
+function roomIn(listing) {
+  return listing.form === 'text' ? Math.min(LAYOUT_LIMITS.files, TEXT_ROWS_LISTED - listing.typeFiles.size) : LAYOUT_LIMITS.files;
+}
+
 function hashesOf(files) {
   return new Map([...files].filter(([path]) => path !== INDEX).map(([path, file]) => [path, file.hash]));
 }
@@ -466,12 +469,12 @@ function anchor(flags) {
   // decides, and can count a little higher where the repo has gained components or guidelines since the move.
   const names = [...listing.files.keys()].map((path) => /^project\\/components\\/[^/]+\\/([^/]+)\\/\\1\\.html$/.exec(path)?.[1]).filter(Boolean);
   const added = names.flatMap((name) => ['project/components/' + name + '/preview.html', 'project/components/' + name + '/README.md']);
-  const holdsWithNewLayout = listing.typeFiles.size + new Set([...listing.files.keys(), ...added, ...['components/bundle.js', 'components/bundle.css', 'components/index.d.ts', 'tokens.json', 'tokens.css'].map((path) => 'project/' + path), RECORD]).size;
-  const cutAfter = asMoved && listing.form === 'text' && holdsWithNewLayout > TEXT_ROWS_SHOWN;
+  const holdsWithNewLayout = new Set([...listing.files.keys(), ...added, ...['components/bundle.js', 'components/bundle.css', 'components/index.d.ts', 'tokens.json', 'tokens.css'].map((path) => 'project/' + path), RECORD]).size;
+  const noRoom = asMoved && listing.form === 'text' && holdsWithNewLayout > roomIn(listing);
   // artifact.json's own title comes from the repo: the page's title lets the person see which artifact the slug names.
   // The link is the one held against the slug, without a title before its id or a path after it, which the repo can word as it likes.
   end('ANCHORED', {
-    data: { slug, link: plainLink(url), remote: hasBuildKeys, unfinished: Object.keys(pending).length > 0, foreignRecord: isForeign === true, asMoved, ...(cutAfter ? { cutAfter } : {}) },
+    data: { slug, link: plainLink(url), remote: hasBuildKeys, unfinished: Object.keys(pending).length > 0, foreignRecord: isForeign === true, asMoved, ...(noRoom ? { noRoom } : {}) },
     theirs: { title: itsTitle },
   });
 }
@@ -523,10 +526,6 @@ function plan(bundle, flags) {
   const isThisReposOwn = isAsMoved && isMovedFrom(liveIndex, syncedTo());
   const oldLayout = isThisReposOwn ? oldLayoutOf(entriesBelow(bundle, isBuildScratch).filter((entry) => entry.stat.isFile()).map((entry) => entry.path)) : null;
   const diff = compare(ours, new Map([...listing.files].filter(([path]) => path !== INDEX && path !== RECORD)), record, oldLayout);
-  // The tool lists only so many of an artifact's files, the type's among them, and lets a publish remove none that it has not listed or read. An artifact filled beyond that could not be synced again.
-  // Counted before anything is removed: removals go last, and a sync that stops halfway must leave an artifact that can still be listed.
-  const holdsAfter = listing.typeFiles.size + new Set([...listing.files.keys(), ...ours.keys(), INDEX, RECORD]).size;
-  if (listing.form === 'text' && holdsAfter > TEXT_ROWS_SHOWN) throw new Told('LISTING_CUT', { which: 'after', data: { holds: holdsAfter, shown: TEXT_ROWS_SHOWN } });
   // Without its hash, a file could change after the person's yes and the take-over code would stay the same. Refused before any question is asked: no yes makes up for a missing hash.
   // What a question names the artifact by, given with every ending that leads to one: ANCHORED's may be long gone from
   // the conversation. As there, the title is the page's own and the link is the plain one, null where the service gave none.
@@ -534,9 +533,9 @@ function plan(bundle, flags) {
   const itsTitle = typeof liveIndex?.title === 'string' && liveIndex.title.trim() ? [liveIndex.title] : [];
   const unhashed = [...diff.notOursToReplace, ...diff.movedToRemove].filter((path) => !listing.files.get(path));
   if (unhashed.length) throw new Told('NO_HASH', { data: { count: unhashed.length }, theirs: { files: unhashed } });
-  // Until the last call of a take-over has landed, the artifact may hold all that the move brought and all that is new.
+  // Files are sent before any are removed, so for a while the artifact may hold all that it holds now and all that is new.
   const most = listing.files.size + [...ours.keys(), INDEX, RECORD].filter((path) => !listing.files.has(path)).length;
-  if (isAsMoved && most > LAYOUT_LIMITS.files) throw new Told('NO_ROOM', { data: { files: most, limit: LAYOUT_LIMITS.files } });
+  if ((isAsMoved || listing.form === 'text') && most > roomIn(listing)) throw new Told('NO_ROOM', { data: { files: most, limit: roomIn(listing) } });
   // A system still as a move left it is asked about by [MOVED_HERE], below, which names the same things.
   if (!isAsMoved) requireYesToAnothersArtifact(slug, url, listing, itsTitle, flags.agreed);
   // Written out in codes: such a name can look exactly like a file this build sends.
@@ -627,7 +626,9 @@ function plan(bundle, flags) {
   const textBytes = sent.reduce((sum, entry) => sum + (kindOf(entry.as) === 'font' ? 0 : entry.size), 0);
   const callFiles = calls.map((call, i) => join(CACHE, 'calls', 'call-' + (i + 1) + '.json'));
   // A sync reads hardly any of what it replaces, so the built-in tool is told which files it replaces. This plan compared each with the listing and the record: the take-over questions above cover what no sync put there, and the skill asks about what someone changed. The tool goes on refusing a file that changed since the session's last listing of it, but it has no such listing to go by after a new login, or a rewind to before the listing.
-  const replacedIn = (call) => (toolTakesOverwriteUnread() ? call.files.map((file) => file.as).filter((path) => listing.files.has(path)) : []);
+  // Where the listing did not show every row, a call also names what it removes.
+  const isShownWhole = listing.files.size + listing.typeFiles.size <= TEXT_ROWS_SHOWN;
+  const replacedIn = (call) => (toolTakesOverwriteUnread() ? [...call.files.map((file) => file.as), ...(isShownWhole ? [] : call.remove)].filter((path) => listing.files.has(path)) : []);
   calls.forEach((call, i) => write(callFiles[i], callText(listing.form, { slug, base_version: i === 0 ? listing.version : NOT_YET_KNOWN, sharedWith: listing.read === 'owner' ? null : listing.read, stateTitle: listing.stateTitle, url: listing.url, replaces: replacedIn(call), ...call })));
   write(STATE, JSON.stringify({
     slug,

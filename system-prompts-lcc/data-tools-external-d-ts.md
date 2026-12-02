@@ -4,7 +4,7 @@ description: >-
   Declarations of this build's built-in tool inputs (BuiltinToolInputs), laid
   beside mods as claude-code-tools/index.d.ts that the plugin-authoring skill
   tells the model to read.
-ccVersion: 2.1.332
+ccVersion: 2.1.334
 -->
 // The inputs of the built-in tools this build has, from each tool's
 // input schema. Merges into ToolCallInput (BuiltinToolInputs) so
@@ -242,6 +242,7 @@ declare module 'claude-code' {
     GetTask: {
       taskId: string
     }
+    GitStatusCheck: {}
     Glob: {
       pattern: string
       path?: string
@@ -425,6 +426,11 @@ declare module 'claude-code' {
       limit?: number
       pages?: string
       allow_large?: boolean
+    }
+    ReadCloudSession: {
+      session_id: string
+      before?: string
+      find?: string
     }
     ReadMcpResourceDirTool: {
       server: string
@@ -694,6 +700,7 @@ declare module 'claude-code' {
       agentId: string
       harnessNoteCount?: number
       harnessTailCount?: number
+      savedFilesNote?: string
       harnessSectionHash?: string
       agentType?: string
       handback?: "send" | "flagged" | "withheld"
@@ -772,6 +779,7 @@ declare module 'claude-code' {
       canContinueAgent?: boolean
       waitsAtPermissionPrompt?: boolean
       sharesCwd?: boolean
+      builtInFork?: true
     } | {
       status: "remote_launched"
       taskId: string
@@ -833,6 +841,7 @@ declare module 'claude-code' {
       instructions_clipped?: boolean
       instructions_unavailable?: string
       viewer_note?: string
+      start_note?: string
       init_references?: {
         docs: {
           path: string
@@ -870,6 +879,7 @@ declare module 'claude-code' {
         overflow?: boolean
         dropped?: number
         unavailable?: boolean
+        user_none?: boolean
       }
       design_systems_note?: string
       design_system?: {
@@ -1025,6 +1035,7 @@ declare module 'claude-code' {
         creatable?: boolean
       }
       read_of_type_link?: true
+      instance_listing?: true
       type_file?: {
         path: string
         content?: string
@@ -1060,6 +1071,7 @@ declare module 'claude-code' {
         overflow?: boolean
         dropped?: number
         unavailable?: boolean
+        user_none?: boolean
       }
     } | {
       quickstart: {
@@ -1127,6 +1139,7 @@ declare module 'claude-code' {
           overflow?: boolean
           dropped?: number
           unavailable?: boolean
+          user_none?: boolean
         }
         design_systems_note?: string
         design_systems_off?: boolean
@@ -1607,6 +1620,7 @@ declare module 'claude-code' {
         url: string
         deleted: true
         already_gone?: boolean
+        erasing?: boolean
       }
     } | {
       pin: {
@@ -1723,6 +1737,7 @@ declare module 'claude-code' {
       instructions_clipped?: boolean
       instructions_unavailable?: string
       viewer_note?: string
+      start_note?: string
       init_references?: {
         docs: {
           path: string
@@ -1760,6 +1775,7 @@ declare module 'claude-code' {
         overflow?: boolean
         dropped?: number
         unavailable?: boolean
+        user_none?: boolean
       }
       design_systems_note?: string
       design_system?: {
@@ -1915,6 +1931,7 @@ declare module 'claude-code' {
         creatable?: boolean
       }
       read_of_type_link?: true
+      instance_listing?: true
       type_file?: {
         path: string
         content?: string
@@ -1950,6 +1967,7 @@ declare module 'claude-code' {
         overflow?: boolean
         dropped?: number
         unavailable?: boolean
+        user_none?: boolean
       }
     } | {
       quickstart: {
@@ -2017,6 +2035,7 @@ declare module 'claude-code' {
           overflow?: boolean
           dropped?: number
           unavailable?: boolean
+          user_none?: boolean
         }
         design_systems_note?: string
         design_systems_off?: boolean
@@ -2497,6 +2516,7 @@ declare module 'claude-code' {
         url: string
         deleted: true
         already_gone?: boolean
+        erasing?: boolean
       }
     } | {
       pin: {
@@ -2613,6 +2633,7 @@ declare module 'claude-code' {
       instructions_clipped?: boolean
       instructions_unavailable?: string
       viewer_note?: string
+      start_note?: string
       init_references?: {
         docs: {
           path: string
@@ -2650,6 +2671,7 @@ declare module 'claude-code' {
         overflow?: boolean
         dropped?: number
         unavailable?: boolean
+        user_none?: boolean
       }
       design_systems_note?: string
       design_system?: {
@@ -2805,6 +2827,7 @@ declare module 'claude-code' {
         creatable?: boolean
       }
       read_of_type_link?: true
+      instance_listing?: true
       type_file?: {
         path: string
         content?: string
@@ -2840,6 +2863,7 @@ declare module 'claude-code' {
         overflow?: boolean
         dropped?: number
         unavailable?: boolean
+        user_none?: boolean
       }
     } | {
       quickstart: {
@@ -2907,6 +2931,7 @@ declare module 'claude-code' {
           overflow?: boolean
           dropped?: number
           unavailable?: boolean
+          user_none?: boolean
         }
         design_systems_note?: string
         design_systems_off?: boolean
@@ -3387,6 +3412,7 @@ declare module 'claude-code' {
         url: string
         deleted: true
         already_gone?: boolean
+        erasing?: boolean
       }
     } | {
       pin: {
@@ -3503,6 +3529,7 @@ declare module 'claude-code' {
       instructions_clipped?: boolean
       instructions_unavailable?: string
       viewer_note?: string
+      start_note?: string
       init_references?: {
         docs: {
           path: string
@@ -3540,6 +3567,7 @@ declare module 'claude-code' {
         overflow?: boolean
         dropped?: number
         unavailable?: boolean
+        user_none?: boolean
       }
       design_systems_note?: string
       design_system?: {
@@ -3695,6 +3723,7 @@ declare module 'claude-code' {
         creatable?: boolean
       }
       read_of_type_link?: true
+      instance_listing?: true
       type_file?: {
         path: string
         content?: string
@@ -3730,6 +3759,7 @@ declare module 'claude-code' {
         overflow?: boolean
         dropped?: number
         unavailable?: boolean
+        user_none?: boolean
       }
     } | {
       quickstart: {
@@ -3797,6 +3827,7 @@ declare module 'claude-code' {
           overflow?: boolean
           dropped?: number
           unavailable?: boolean
+          user_none?: boolean
         }
         design_systems_note?: string
         design_systems_off?: boolean
@@ -4277,6 +4308,7 @@ declare module 'claude-code' {
         url: string
         deleted: true
         already_gone?: boolean
+        erasing?: boolean
       }
     } | {
       pin: {
@@ -4390,6 +4422,7 @@ declare module 'claude-code' {
       backgroundOutputPath?: string
       backgroundedByUser?: boolean
       backgroundedByTurnAbort?: boolean
+      backgroundedByPlugin?: true
       backgroundedToDeliverMessage?: boolean
       backgroundedForAgentReport?: true
       timedOutAfterMs?: number
@@ -4425,6 +4458,7 @@ declare module 'claude-code' {
           number: number
           url?: string
           action: "created" | "edited" | "merged" | "commented" | "closed" | "reopened" | "ready" | "draft" | "auto-merge-enabled" | "auto-merge-disabled"
+          changed?: boolean
         }
       }
       bashEditDiff?: {
@@ -4447,6 +4481,7 @@ declare module 'claude-code' {
         shared?: true
       }
       viewedImagePaths?: string[]
+      hiddenRunFailure?: "tests" | "other"
     }
     ClaudeDesign: {
       operation: string
@@ -4679,6 +4714,44 @@ declare module 'claude-code' {
       lastUpdatedAt: string
       status: "cancelled"
     }
+    GitStatusCheck: {
+      cwd: string | null
+      root: string | null
+      branch: string | null
+      default_branch: string | null
+      status: {
+        clean: boolean
+        counts: {
+          staged: number
+          modified: number
+          untracked: number | null
+          untracked_normal: number | null
+        } | null
+        porcelain: string | null
+        truncated: boolean
+      } | null
+      visibility: {
+        origin: {
+          host: string
+          remote: string
+          visibility: "public" | "private" | "unknown"
+        } | null
+        push_remote: string | null
+        remotes: Array<{
+          name: string
+          host: string
+          remote: string
+          visibility: "public" | "private" | "unknown"
+        }>
+        visibility_cache: Array<{
+          host: string
+          remote: string
+          visibility: "public" | "private" | "unknown"
+        }>
+      } | null
+      error?: "timeout" | "not_a_repo" | "error" | "pending"
+      truncated?: boolean
+    }
     Glob: {
       durationMs: number
       numFiles: number
@@ -4826,6 +4899,7 @@ declare module 'claude-code' {
     NotebookEdit: {
       new_source: string
       old_source?: string
+      old_cell_type?: "code" | "markdown" | "raw"
       cell_id?: string
       cell_type: "code" | "markdown"
       language: string
@@ -4882,8 +4956,10 @@ declare module 'claude-code' {
       persistedOutputPath?: string
       persistedOutputSize?: number
       backgroundTaskId?: string
+      backgroundOutputPath?: string
       backgroundedByUser?: boolean
       backgroundedByTurnAbort?: boolean
+      backgroundedByPlugin?: true
       backgroundedToDeliverMessage?: boolean
       backgroundedForAgentReport?: true
       timedOutAfterMs?: number
@@ -4906,13 +4982,13 @@ declare module 'claude-code' {
           number: number
           url?: string
           action: "created" | "edited" | "merged" | "commented" | "closed" | "reopened" | "ready" | "draft" | "auto-merge-enabled" | "auto-merge-disabled"
+          changed?: boolean
         }
       }
     }
     Projects: {
       method: "project_info"
       notice?: string
-      local_file?: string
       name: string
       description: string
       instructions: string
@@ -5066,6 +5142,11 @@ declare module 'claude-code' {
         error?: string
         text?: string
       }>
+      pageTexts?: string[]
+    }
+    ReadCloudSession: {
+      ok: boolean
+      text: string
     }
     ReadMcpResourceDirTool: {
       resources: Array<{
@@ -5241,6 +5322,7 @@ declare module 'claude-code' {
       success: boolean
       message: string
       msg_id?: string
+      delivery?: "unconfirmed"
       files: {
         path: string
         size?: number
@@ -5283,11 +5365,13 @@ declare module 'claude-code' {
         size: number
         isImage: boolean
         file_uuid?: string
+        content_sha256?: string
         media_type?: string
         pathValidated?: boolean
         upload_error?: string
         upload_error_code?: string
         upload_suspected_limit_bytes?: number
+        upload_auth_denial?: "token_revoked"
         scaled?: {
           width: number
           height: number
@@ -5298,6 +5382,8 @@ declare module 'claude-code' {
           width: number
           height: number
         }
+        image_width?: number
+        image_height?: number
         project_path?: string
         partial_error?: string
         opens_by_path?: boolean
@@ -5311,11 +5397,13 @@ declare module 'claude-code' {
         size: number
         isImage: boolean
         file_uuid?: string
+        content_sha256?: string
         media_type?: string
         pathValidated?: boolean
         upload_error?: string
         upload_error_code?: string
         upload_suspected_limit_bytes?: number
+        upload_auth_denial?: "token_revoked"
         scaled?: {
           width: number
           height: number
@@ -5326,6 +5414,8 @@ declare module 'claude-code' {
           width: number
           height: number
         }
+        image_width?: number
+        image_height?: number
       }[]
       sentAt?: string
       rendered_locally?: boolean

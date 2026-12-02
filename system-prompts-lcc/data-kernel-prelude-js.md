@@ -3,7 +3,7 @@ name: 'Data: kernel.prelude.js'
 description: >-
   REPL kernel prelude run in the REPL VM; throws model-visible REPL errors (call
   too large, wall clock, placeholders).
-ccVersion: 2.1.332
+ccVersion: 2.1.334
 -->
 'use strict';
 (link, settings, parts) => {
@@ -272,6 +272,7 @@ const classesNamed = (names) => new Builtin.Map(names
     .map(name => [name, globals[name]]));
 const TYPED = classesNamed('Int8Array Uint8Array Uint8ClampedArray Int16Array Uint16Array Int32Array Uint32Array Float16Array Float32Array Float64Array BigInt64Array BigUint64Array');
 const ERRORS = classesNamed('Error EvalError RangeError ReferenceError SyntaxError TypeError URIError AggregateError SuppressedError');
+const MOST_PROTOTYPES = 64;
 const ERROR_NAMES = new Map([...ERRORS].map(([name, made]) => [made.prototype, name]));
 const FLAGS = Object.entries({
     d: 'hasIndices',
@@ -293,6 +294,13 @@ const ERROR_KEYS_NOT_COPIED = new Set([
     'toJSON',
     'toString',
     'valueOf',
+]);
+const STACK_KEYS = new Set([
+    'line',
+    'column',
+    'originalLine',
+    'originalColumn',
+    'sourceURL',
 ]);
 const WORDS = {
     typed: 'a typed array',
@@ -446,6 +454,24 @@ function createCodec(realm) {
     const { mostItems, mostDepth, mostDigits, mostChars, kindOf, hides } = realm;
     const tooLong = new Builtin.TypeError('REPL: the call was not made, because its arguments are too large. Pass less, or write the data to a file.');
     const atMost = (count) => count < mostItems ? count : mostItems;
+    const readsQuietly = (value, key) => {
+        let hop = value;
+        for (let hops = 0; hops < MOST_PROTOTYPES; hops++) {
+            if (hop === null || ERROR_NAMES.has(hop)) {
+                return true;
+            }
+            if (hides(hop)) {
+                return false;
+            }
+            const found = getOwnPropertyDescriptor(hop, key);
+            if (found !== undefined) {
+                const kind = found.value === null ? 'null' : typeof found.value;
+                return 'value' in found && kind !== 'object' && kind !== 'function';
+            }
+            hop = getPrototypeOf(hop);
+        }
+        return false;
+    };
     const namesOf = value => {
         const length = ownData(value, 'length');
         if (typeof length !== 'number' ||
@@ -513,7 +539,7 @@ function createCodec(realm) {
         };
         return walk(root, 0);
     };
-    const treeOf = (root, shown, whole) => {
+    const treeOf = (root, shown, whole, inPlace) => {
         const seen = new Builtin.Map();
         const notCopied = new Builtin.Set();
         let charsLeft = mostChars;
@@ -553,11 +579,14 @@ function createCodec(realm) {
                     ? counted(toText(value))
                     : null;
             };
-            const all = ownKeys(error);
+            const isQuiet = readsQuietly(error, 'name') && readsQuietly(error, 'message');
+            const all = isQuiet ? ownKeys(error) : keys(error);
             const members = [];
             for (let index = 0; index < atMost(all.length); index++) {
                 const key = all[index];
-                if (typeof key !== 'string' || ERROR_KEYS_NOT_COPIED.has(key)) {
+                if (typeof key !== 'string' ||
+                    ERROR_KEYS_NOT_COPIED.has(key) ||
+                    (!isQuiet && STACK_KEYS.has(key))) {
                     continue;
                 }
                 const found = getOwnPropertyDescriptor(error, key);
@@ -573,7 +602,7 @@ function createCodec(realm) {
                     ];
                 }
             }
-            const stack = word('stack');
+            const stack = isQuiet ? word('stack') : null;
             return {
                 $: 'e',
                 c: ERROR_NAMES.get(getPrototypeOf(error)) ?? null,
@@ -750,7 +779,8 @@ function createCodec(realm) {
             }
             for (const name of namesOf(value)) {
                 items[items.length] = counted(name);
-                items[items.length] = write(ownData(value, name), depth + 1);
+                const member = ownData(value, name);
+                items[items.length] = write(inPlace ? inPlace(value, name, member) : member, depth + 1);
             }
             return { $: 'o', i, v: items };
         };
@@ -895,14 +925,15 @@ function createCodec(realm) {
         isPlain,
         isPlainKind,
         namesOf,
+        readsQuietly,
         treeOf,
         readTree,
         tooLong,
-        encode: (value, shown, whole) => {
+        encode: (value, shown, whole, inPlace) => {
             const long = [];
-            const text = typeof value === 'string' || isPlain(value, shown)
+            const text = typeof value === 'string' || (!inPlace && isPlain(value, shown))
                 ? stringify(withoutLong(value, long))
-                : \`~\${stringify(withoutLong(treeOf(value, shown, whole), long))}\`;
+                : \`~\${stringify(withoutLong(treeOf(value, shown, whole, inPlace), long))}\`;
             return { text, long };
         },
         decode: (text, long) => {
@@ -921,7 +952,10 @@ const module_env_kernel_printing = (() => {
 const { apply, Builtin, defineProperty, put } = module_env_kernel_builtins;
 const functionPrototype = Function.prototype;
 const builtinToString = functionPrototype.toString;
-const { replaceAll } = String.prototype;
+const { endsWith, indexOf, replaceAll, slice, split } = String.prototype;
+const { parse } = JSON;
+const ownText = apply(builtinToString, builtinToString, []);
+const nativeBody = ownText.slice(ownText.indexOf('() {'));
 const builtins = new WeakMap();
 function asBuiltin(standIn, builtin) {
     builtins.set(standIn, builtin);
@@ -935,12 +969,39 @@ function asBuiltin(standIn, builtin) {
     }
     return standIn;
 }
+function writtenText(text) {
+    const pieces = apply(split, text, [settings.sourceMark]);
+    if (pieces.length < 2 ||
+        !(apply(endsWith, text, ['*/}']) || apply(endsWith, text, ['*/)']))) {
+        return undefined;
+    }
+    const lists = { __proto__: null };
+    let own = [];
+    for (let i = 1; i < pieces.length; i++) {
+        const end = apply(indexOf, pieces[i], ['*/']);
+        own = parse('[' + apply(slice, pieces[i], [0, end]));
+        lists[own[0]] = own;
+    }
+    const joined = (list) => {
+        let out = '';
+        for (let i = 1; i < list.length; i++) {
+            out += i % 2 === 1 ? list[i] : joined(lists[list[i]]);
+        }
+        return out;
+    };
+    return joined(own);
+}
 function installPrinting() {
     const printing = {
         toString() {
             const builtin = typeof this === 'function' && builtins.get(this);
             let text = apply(builtinToString, builtin || this, []);
-            for (const rewrite of builtin ? [] : settings.rewrites) {
+            const isNative = apply(endsWith, text, [nativeBody]);
+            const written = builtin || isNative ? undefined : writtenText(text);
+            if (written !== undefined) {
+                return written;
+            }
+            for (const rewrite of builtin || isNative ? [] : settings.rewrites) {
                 text = apply(replaceAll, text, rewrite);
             }
             return text;
@@ -1200,6 +1261,7 @@ function shownAsJson(value) {
     }
 }
 const { tooLong } = codec;
+const { readsQuietly } = codec;
 function namesOf(value) {
     return codec.namesOf(value);
 }
@@ -1211,17 +1273,18 @@ function filled(reply) {
     return withLong(rest, t);
 }
 function valueIn(reply) {
-    return reply.x !== undefined
+    const value = reply.x !== undefined
         ? codec.readTree(reply.x)
         : reply.p !== undefined
             ? printingAsJson(reply.v, reply.p)
             : reply.v;
+    return reply.g ? parts.guardLists(value) : value;
 }
 function encode(value) {
     return codec.encode(value, undefined, true);
 }
-function encodeResult(value) {
-    return codec.encode(value, anyPrintsAsJson ? shownAsJson : undefined);
+function encodeResult(value, inPlace) {
+    return codec.encode(value, anyPrintsAsJson ? shownAsJson : undefined, false, inPlace);
 }
 function textForLog(value) {
     if (typeof value === 'string') {
@@ -1244,7 +1307,7 @@ function lineOf(args) {
     }
     return parts.join(' ');
 }
-return { isHidden, tooLong, namesOf, filled, valueIn, encode, encodeResult, lineOf };
+return { isError, isHidden, tooLong, readsQuietly, namesOf, filled, valueIn, encode, encodeResult, lineOf };
 })();
 const module_env_kernel_calls = (() => {
 const { Builtin, getPrototypeOf, isObject, messageOf, parse, put, withPlainErrors, toText, whenSettled } = module_env_kernel_builtins;
@@ -1634,8 +1697,7 @@ function installFirst() {
     }
 }
 function newHelpers(log) {
-    const { $, preview } = preludes.shell((cmd, timeout, dir, wantsWhole, written) => ops.sh({ cmd, timeout: timeout, dir, wantsWhole, written }), settings.shellTextKey, settings.shellKind, (id, reader, onCommand) => ops.notePartialOutput({ id, reader, onCommand }), mayLeaveUnquoted, ops.placeCheckIsOff);
-    const team = preludes.team((name, role, prompt, fork) => ops.contextSpawn({ name, role, prompt, fork }), name => ops.contextRelease({ name }), ops.contextList, name => ops.contextView({ name }), ops.contextNames, name => ops.contextResult({ name }), (name, turns) => ops.contextTail({ name, turns }), (name, message) => ops.contextLog({ name, message }));
+    const { $, preview } = preludes.shell((cmd, timeout, dir, wantsWhole, written) => ops.sh({ cmd, timeout: timeout, dir, wantsWhole, written }), settings.shellTextKey, settings.shellKind, (id, reader, onCommand) => ops.notePartialOutput({ id, reader, onCommand }), mayLeaveUnquoted, ops.placeCheckIsOff, (kind, place) => ops.noteRefusedValue({ kind, place }));
     return {
         log,
         self: globals,
@@ -1647,7 +1709,7 @@ function newHelpers(log) {
         $,
         preview,
         ...preludes.file((path, offset, limit, probe = false) => ops.readFile({ path, offset, limit, probe }), (path, text) => ops.writeFile({ path, text }), (path, old, next, all, notesMiss) => ops.editOnce({ path, old, next, all, notesMiss }), line => ops.note({ line }), (path, text, old) => ops.noteMissedEdit({ path, text, old }), wait),
-        ...(settings.hasTeam && team),
+        ...preludes.staff(ops),
         ...preludes.running(ops.running, id => ops.abort({ id }), ops.toolNames, name => ops.hasTool({ name })),
     };
 }
@@ -1699,18 +1761,60 @@ const { Builtin, getOwnPropertyDescriptor, getPrototypeOf, isArray, isObject, is
 const { ops } = module_env_kernel_calls;
 const { tellReached } = module_env_kernel_marks;
 const { endFirstRun, holdLateFirstRun } = module_env_kernel_steps;
-const { encode, encodeResult, isHidden, namesOf, tooLong } = module_env_kernel_values;
+const { encode, encodeResult, isError, isHidden, namesOf, readsQuietly, tooLong } = module_env_kernel_values;
 const { returned } = link.ops;
 const settled = Promise.resolve();
 const NOT_PASSED_BACK = 'REPL: the script ran to its end, but its result was too large to pass back. What it defined is kept. Return less.';
 const NOT_THROWN_BACK = 'REPL: the script threw, but what it threw was too large to pass back. What it defined is kept. Throw less.';
+function hasMembers(value) {
+    return isObject(value) || typeof value === 'function';
+}
+function ownData(value, key) {
+    const found = hasMembers(value) && !isHidden(value)
+        ? getOwnPropertyDescriptor(value, key)
+        : undefined;
+    return found !== undefined && 'value' in found ? found.value : undefined;
+}
+function isPlainPromise(value) {
+    return (hasMembers(value) &&
+        !isHidden(value) &&
+        getPrototypeOf(value) === Builtin.Promise.prototype &&
+        getOwnPropertyDescriptor(value, 'then') === undefined &&
+        getOwnPropertyDescriptor(value, 'constructor') === undefined);
+}
+const UNPRINTABLE = '<unprintable thrown value>';
+function forScripts(failure, shown) {
+    const error = ownData(failure, 'error');
+    if (typeof error !== 'string') {
+        shown.set(failure, error);
+        put(failure, 'error', UNPRINTABLE, true);
+    }
+    return failure;
+}
 function failureOf(thrown, withDetail) {
-    const error = messageOf(thrown);
-    if (memberOf(thrown, 'name') !== settings.mcpErrorName) {
+    const reads = hasMembers(thrown) && readsQuietly(thrown, 'message');
+    const message = reads
+        ? memberOf(thrown, 'message')
+        : ownData(thrown, 'message');
+    const code = ownData(thrown, 'exitCode');
+    const output = typeof ownData(thrown, 'stdout') === 'string' &&
+        (typeof code === 'number' || code === null)
+        ? ownData(thrown, settings.shellTextKey)
+        : undefined;
+    const error = typeof message === 'string'
+        ? message
+        : typeof output === 'string'
+            ? output
+            : isObject(thrown) && (reads || message !== undefined)
+                ? thrown
+                : hasMembers(thrown)
+                    ? UNPRINTABLE
+                    : toText(thrown);
+    if (ownData(thrown, 'name') !== settings.mcpErrorName) {
         return { error };
     }
-    const toolName = memberOf(thrown, 'toolName');
-    const detail = withDetail ? memberOf(thrown, 'detail') : undefined;
+    const toolName = ownData(thrown, 'toolName');
+    const detail = withDetail ? ownData(thrown, 'detail') : undefined;
     return {
         error,
         mcpToolError: true,
@@ -1721,6 +1825,7 @@ function failureOf(thrown, withDetail) {
 function unwrapped(result) {
     if (!isObject(result) ||
         isHidden(result) ||
+        isError(result) ||
         getPrototypeOf(result) !== null ||
         ownKeys(result).length !== 1) {
         return result;
@@ -1729,30 +1834,44 @@ function unwrapped(result) {
     return found !== undefined && 'value' in found ? found.value : result;
 }
 async function awaited(result) {
-    let value;
+    const shown = new Builtin.Map();
+    let value = result;
     try {
-        value = await result;
+        if (isPlainPromise(result)) {
+            value = await result;
+        }
+        else {
+            await undefined;
+        }
     }
     catch (thrown) {
-        return [failureOf(thrown, false)];
+        return [forScripts(failureOf(thrown, false), shown), shown];
     }
-    if (isObject(value) && !isArray(value) && !isView(value)) {
+    if (isObject(value) &&
+        !isHidden(value) &&
+        !isError(value) &&
+        !isArray(value) &&
+        !isView(value)) {
         try {
             for (const key of namesOf(value)) {
-                try {
-                    const member = value[key];
-                    if (isObject(member) && typeof member.then === 'function') {
-                        put(value, key, await member, true);
+                const member = ownData(value, key);
+                if (isPlainPromise(member)) {
+                    let settledTo;
+                    try {
+                        settledTo = await member;
                     }
-                }
-                catch (thrown) {
-                    put(value, key, failureOf(thrown, true), true);
+                    catch (thrown) {
+                        settledTo = forScripts(failureOf(thrown, true), shown);
+                    }
+                    if (ownData(value, key) === member) {
+                        put(value, key, settledTo, true);
+                    }
                 }
             }
         }
         catch { }
     }
-    return [value];
+    return [value, shown];
 }
 function tellThrown(thrown) {
     let tell = (_words) => { };
@@ -1784,16 +1903,22 @@ function tellWords(text, stack, wasText) {
     });
 }
 const AWAITS_BEFORE_THE_END = 3;
-function tellReturned(value) {
-    let written;
-    try {
-        written = encodeResult(value);
-    }
-    catch (thrown) {
-        written = thrown === tooLong ? undefined : encode(undefined);
-    }
+function tellReturned(value, shown) {
+    const withThrown = (holder, name, member) => name === 'error' && member === UNPRINTABLE && shown.has(holder)
+        ? shown.get(holder)
+        : member;
     const most = typeof value === 'string' ? settings.mostTextChars : settings.mostJsonChars;
-    if (written === undefined || charsOf(written.text, written.long) > most) {
+    const ifItFits = (inPlace) => {
+        try {
+            const made = encodeResult(value, inPlace);
+            return charsOf(made.text, made.long) > most ? undefined : made;
+        }
+        catch (thrown) {
+            return thrown === tooLong ? undefined : encode(undefined);
+        }
+    };
+    const written = (shown.size > 0 ? ifItFits(withThrown) : undefined) ?? ifItFits();
+    if (written === undefined) {
         ops.threw({ text: NOT_PASSED_BACK, stack: '', wasText: false });
     }
     else {
@@ -1812,11 +1937,11 @@ async function tellResult(script, hasWaited) {
     }
     const awaits = AWAITS_BEFORE_THE_END - (hasWaited() ? 1 : 0);
     tellReached();
-    const [value] = await awaited(unwrapped(result));
+    const [value, shown] = await awaited(unwrapped(result));
     for (let left = awaits; left > 0; left--) {
         await undefined;
     }
-    tellReturned(value);
+    tellReturned(value, shown);
 }
 function follow(script) {
     holdLateFirstRun();

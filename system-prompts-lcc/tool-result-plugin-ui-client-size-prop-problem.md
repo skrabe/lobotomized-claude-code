@@ -1,0 +1,12 @@
+<!--
+name: 'Plugin UI: Client size prop problem'
+description: >-
+  Plugin UI tree error naming a Client's width, height or flexGrow prop and its
+  problem.
+ccVersion: 2.1.334
+variables:
+  - TOOL_RESULT_PLUGIN_UI_CLIENT_SIZE_PROP_PROBLEM_VAR_0
+  - TOOL_RESULT_PLUGIN_UI_CLIENT_SIZE_PROP_PROBLEM_VAR_1
+  - TOOL_RESULT_PLUGIN_UI_CLIENT_SIZE_PROP_PROBLEM_VAR_2
+-->
+Client "${TOOL_RESULT_PLUGIN_UI_CLIENT_SIZE_PROP_PROBLEM_VAR_0}" ${TOOL_RESULT_PLUGIN_UI_CLIENT_SIZE_PROP_PROBLEM_VAR_1} ${TOOL_RESULT_PLUGIN_UI_CLIENT_SIZE_PROP_PROBLEM_VAR_2}

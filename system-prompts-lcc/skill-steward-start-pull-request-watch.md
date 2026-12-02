@@ -3,7 +3,7 @@ name: 'Skill: Steward start pull request watch'
 description: >-
   Sets up a watch with or without an initial review, avoids duplicate reviews,
   and hands off to the first pass
-ccVersion: 2.1.331
+ccVersion: 2.1.334
 variables:
   - STEWARD_COMMAND_NAME
   - SHOULD_REVIEW
@@ -23,10 +23,11 @@ variables:
   - WATCH_COMMANDS
   - STOP_COMMAND
   - UNCOMMITTED_WORK_NOTICE_SHOWN
-  - DESCRIBE_EARLIER_REVIEWS_FN
-  - COMMENT_SNAPSHOT
-  - PULL_REQUEST_LOOKUP
+  - BUILD_REVIEW_AGENT_GUIDANCE_FN
+  - REVIEW_AGENT_SETTINGS
+  - REMOTE_PULL_REQUEST_HEAD
   - REVIEW_TOOL_GUIDANCE
+  - FORMAT_CHECKOUT_CD_PREFIX_FN
   - SCHEDULE_WAKEUP_TOOL_NAME
   - FORMAT_WATCH_PROMPT_FN
   - FIRST_PASS_DELAY_SECONDS
@@ -53,13 +54,13 @@ Add a line on any unpushed commits (they go up)${UNCOMMITTED_WORK_NOTICE_SHOWN?"
 
 ${SHOULD_REVIEW?`## 1. Don't do it twice
 
-${DESCRIBE_EARLIER_REVIEWS_FN(COMMENT_SNAPSHOT)} In this order:
-- **A hosted review of this head**, if the local \`HEAD\` is ${PULL_REQUEST_LOOKUP.headSha}: \`${WATCH_COMMANDS.hostedReview.replace("HEAD_SHA",PULL_REQUEST_LOOKUP.headSha)}\`. It is running if that prints \`queued\` or \`in_progress\` and it started under an hour ago (\`date -u\`). It is done if that prints \`completed\` and Claude's hosted review has reported on that commit. Either way say so and skip step 2: its findings reach you as a bot's comments.
+${BUILD_REVIEW_AGENT_GUIDANCE_FN(REVIEW_AGENT_SETTINGS)} In this order:
+- **A hosted review of this head**, if the local \`HEAD\` is ${REMOTE_PULL_REQUEST_HEAD.headSha}: \`${WATCH_COMMANDS.hostedReview.replace("HEAD_SHA",REMOTE_PULL_REQUEST_HEAD.headSha)}\`. It is running if that prints \`queued\` or \`in_progress\` and it started under an hour ago (\`date -u\`). It is done if that prints \`completed\` and Claude's hosted review has reported on that commit. Either way say so and skip step 2: its findings reach you as a bot's comments.
 - **Your own earlier review**, if you have posted one: SHA is the head that it names. If SHA is the local \`HEAD\`, say so and skip step 2. If it is an ancestor of \`HEAD\` (\`${WATCH_COMMANDS.isAncestor}\`), look at \`${WATCH_COMMANDS.logSince}\`. Nothing but merges of the base: skip step 2. No merge of the base: review only what came since, with \`SHA..HEAD\` as TARGET. Both: keep the whole TARGET.
 
 ## 2. Review
 
-${REVIEW_TOOL_GUIDANCE} Unless step 1 set it, TARGET is \`${WATCHED_PULL_REQUEST.baseRemote}/${WATCHED_PULL_REQUEST.baseBranch}...HEAD\`, after \`${WATCH_COMMANDS.fetchBase}\`, so that the review covers the local head and its unpushed commits.
+${REVIEW_TOOL_GUIDANCE} Unless step 1 set it, TARGET is \`${WATCHED_PULL_REQUEST.baseRemote}/${WATCHED_PULL_REQUEST.baseBranch}...HEAD\`, after \`${FORMAT_CHECKOUT_CD_PREFIX_FN(WATCHED_PULL_REQUEST)}${WATCH_COMMANDS.fetchBase}\`, so that the review covers the local head and its unpushed commits.
 
 If the tool says that the review runs in the background, say so in one line and end your turn, with no wake-up: the findings begin the next turn.
 

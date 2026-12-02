@@ -4,7 +4,7 @@ description: >-
   Bundled lib/source-storybook.mjs adapter for the design-sync skill: builds
   storybook-static, parses index.json, and runs composeStories to extract story
   args
-ccVersion: 2.1.330
+ccVersion: 2.1.334
 -->
 // Storybook source adapter. Builds (or copies) storybook-static, parses
 // index.json into the component list, resolves each component's story SOURCE
@@ -216,7 +216,7 @@ export async function resolveStorybook(ctx) {
     const idxEntries = Object.values(idx.entries ?? {}).sort((a, b) => isOwn(b) - isOwn(a));
     const byComp = new Map();
     for (const e of idxEntries) {
-      if (e.type === 'docs') continue;
+      if (e.type === 'docs' || e.subtype === 'test') continue; // a story's .test() is listed too, and has no export of its own
       // Skip stories the DS marks deprecated/hidden so v1-API stories don't
       // render the v2 export with wrong props.
       if ((e.tags ?? []).includes('!dev') || (e.tags ?? []).includes('deprecated')) continue;

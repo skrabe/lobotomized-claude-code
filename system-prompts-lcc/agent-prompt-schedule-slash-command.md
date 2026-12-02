@@ -19,7 +19,7 @@ variables:
   - USER_TIMEZONE
   - NOW_LOCAL_TIME
   - NOW_UTC_ISO
-  - IS_GITHUB_REMINDER_ENABLED
+  - NEEDS_GITHUB_ACCESS_REMINDER
 -->
 
 # Cloud scheduled tasks
@@ -161,7 +161,7 @@ When listing scheduled tasks, \`ended_reason: "run_once_fired"\` means a one-sho
 
 1. Understand the goal — what task, which repo(s)? Remind the user the agent runs in the cloud with no access to their local machine, files, or env vars.
 2. Craft the prompt — the agent starts with zero context, so make it self-contained: specific about what to do and what success looks like, which files/areas to focus on, and which actions to take (open PRs, commit, just analyze).
-${IS_GITHUB_REMINDER_ENABLED?"- If the request needs GitHub repo access (e.g. cloning a repo, opening PRs, reading code), remind them of the GitHub access setup note above and its remedy — otherwise the cloud agent won't be able to access the repo.":""}
+${NEEDS_GITHUB_ACCESS_REMINDER?"- If the request needs GitHub repo access (e.g. cloning a repo, opening PRs, reading code), remind them of the GitHub access setup note above and its remedy — otherwise the cloud agent won't be able to access the repo.":""}
 ${USER_REQUEST?`
 ## User Request
 

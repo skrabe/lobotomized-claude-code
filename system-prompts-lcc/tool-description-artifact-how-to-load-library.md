@@ -3,7 +3,7 @@ name: 'Tool Description: Artifact How To Load A Library'
 description: >-
   Artifact page-contract section on pinning CDN UMD builds, blocked downloads,
   native mermaid, and browser storage.
-ccVersion: 2.1.328
+ccVersion: 2.1.334
 variables:
   - TOOL_DESCRIPTION_ARTIFACT_HOW_TO_LOAD_LIBRARY_VAR_0
   - TOOL_DESCRIPTION_ARTIFACT_HOW_TO_LOAD_LIBRARY_VAR_1
@@ -20,6 +20,8 @@ ${TOOL_DESCRIPTION_ARTIFACT_HOW_TO_LOAD_LIBRARY_VAR_0} **How to load a library**
 **Size**: The rendered page must be ${TOOL_DESCRIPTION_ARTIFACT_HOW_TO_LOAD_LIBRARY_VAR_2/1024/1024}MB or smaller, and embedded data: URIs count toward that. Put any dataset over about 100KB beside the page as a .csv file, or a .json file of one array with a record per line, and \`fetch()\` it by relative URL, since whoever changes the page next usually reads all its HTML.
 
 ${TOOL_DESCRIPTION_ARTIFACT_HOW_TO_LOAD_LIBRARY_VAR_3}
+
+**Sideways movement**: A carousel, gallery, slider or deck that moves sideways is a native scroller: \`overflow-x: auto\` with \`scroll-snap-type: x mandatory\`, one snap child per item, \`min-width: 0\` on every flex or grid child that holds it, and Previous/Next buttons and left and right arrow keys that call \`scrollIntoView\` or \`scrollTo\`.
 
 ${TOOL_DESCRIPTION_ARTIFACT_HOW_TO_LOAD_LIBRARY_VAR_4}
 

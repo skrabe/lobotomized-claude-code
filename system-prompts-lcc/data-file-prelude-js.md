@@ -1,7 +1,7 @@
 <!--
 name: 'Data: file.prelude.js'
 description: Text asset file.prelude.js that Claude Code loads by path from its bundle.
-ccVersion: 2.1.332
+ccVersion: 2.1.334
 -->
 // Generated from src/tools/EvalTool/env/file.ts by bun scripts/generate-script-globals.ts: edit that file and run the script.
 'use strict';
@@ -60,7 +60,7 @@ const fail = (soft, message, replacements) => {
 async function edit(path, a, b, c) {
     let bad = badText(path, 'edit: the path');
     const p = str(path);
-    if (isArray(a)) {
+    if (isArray(a) && typeof b !== 'string') {
         const opts = (b !== null && typeof b === 'object' ? b : {});
         const all = opts.all === true, soft = opts.soft === true;
         const pairs = a.map((pair, i) => {

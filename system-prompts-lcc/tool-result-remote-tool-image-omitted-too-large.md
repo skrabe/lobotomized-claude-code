@@ -1,10 +1,11 @@
 <!--
-name: 'Image omitted, too large'
+name: 'Tool result: remote tool image omitted too large'
 description: >-
-  Placeholder text for an inline (non-URL) image block omitted from a remote
-  tool_result for being too large to return.
-ccVersion: 2.1.284
+  Text block put in a served tool result in place of an image that was too large
+  to return, with an optional hint
+ccVersion: 2.1.334
 variables:
   - TOOL_RESULT_REMOTE_TOOL_IMAGE_OMITTED_TOO_LARGE_VAR_0
+  - TOOL_RESULT_REMOTE_TOOL_IMAGE_OMITTED_TOO_LARGE_VAR_1
 -->
-(an image was omitted on ${TOOL_RESULT_REMOTE_TOOL_IMAGE_OMITTED_TOO_LARGE_VAR_0}: too large to return)
+(an image was omitted on ${TOOL_RESULT_REMOTE_TOOL_IMAGE_OMITTED_TOO_LARGE_VAR_0}: too large to return${TOOL_RESULT_REMOTE_TOOL_IMAGE_OMITTED_TOO_LARGE_VAR_1===void 0?"":`. ${TOOL_RESULT_REMOTE_TOOL_IMAGE_OMITTED_TOO_LARGE_VAR_1}`})
