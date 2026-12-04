@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Claude API reference — TypeScript) inlined as
   <doc> or extracted for the model to Read when the skill's Reading Guide points
   to it.
-ccVersion: 2.1.322
+ccVersion: 2.1.336
 -->
 # Claude API - TypeScript
 
@@ -255,7 +255,7 @@ try {
 }
 \`\`\`
 
-All classes extend \`Anthropic.APIError\` with a typed \`status\` field. Check from most specific to least specific. See [shared/error-codes.md](../../shared/error-codes.md) for the full error code reference.
+All classes extend \`Anthropic.APIError\` with a typed \`status\` field. Check from most specific to least specific. See [shared/error-codes.md](../../shared/error-codes.md) for the full errors reference.
 
 ---
 

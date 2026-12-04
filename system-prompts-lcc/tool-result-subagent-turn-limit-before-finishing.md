@@ -3,7 +3,7 @@ name: 'Tool Result: Subagent turn limit before finishing'
 description: >-
   Harness note in a subagent's returned content that the agent hit its turn
   limit before finishing, with partial-output guidance.
-ccVersion: 2.1.251
+ccVersion: 2.1.336
 variables:
   - TOOL_RESULT_SUBAGENT_TURN_LIMIT_BEFORE_FINISHING_VAR_0
   - TOOL_RESULT_SUBAGENT_TURN_LIMIT_BEFORE_FINISHING_VAR_1

@@ -3,7 +3,7 @@ name: 'Data: publish-plan.mjs'
 description: >-
   design-sync artifact-road lib/publish-plan.mjs working out the calls a sync
   makes, extracted with the skill for the model.
-ccVersion: 2.1.330
+ccVersion: 2.1.336
 -->
 // Works out what a sync sends to a Design System artifact on claude.ai. Nothing
 // here touches the disk or the network: artifact-publish.mjs reads the files,
@@ -134,7 +134,13 @@ export function storedText(saved, hash) {
   return null;
 }
 
-// list_files' answer as { version, read, files, typeFiles, content, owned, stateTitle }; throws Need if it is not that, or is of
+// list_files wraps each path, the title and the index's name in a tag where someone outside the owner's organization may
+// have written in the artifact. The tag is no part of the name.
+function untagged(name) {
+  return typeof name === 'string' ? /^<(untrusted-document-[0-9a-f]{1,64})>(.*)<\\/\\1>$/su.exec(name)?.[2] ?? name : name;
+}
+
+// list_files' answer as { version, read, files, typeFiles, content, owned, stateTitle, isTitleTagged }; throws Need if it is not that, or is of
 // another artifact. files: its own paths to their sha256 ('' where none is given). typeFiles: the paths marked of_type,
 // which no one can change. read: who it is shared with, as the answer says it. content: the answer's "content" object, or
 // null. owned: false where the answer says owned_by_user false, which it says to no owner; else true. stateTitle: null
@@ -158,16 +164,21 @@ export function readListing(text, slug) {
     if (typeof row?.path !== 'string' || !/^(?:[0-9a-f]{64})?$/.test(row.sha256 ?? '')) {
       throw new Need('badRow', { row: [JSON.stringify(row)] });
     }
-    if (row.of_type === true) typeFiles.add(row.path);
-    else files.set(row.path, row.sha256 ?? '');
+    const path = untagged(row.path);
+    if (row.of_type === true) typeFiles.add(path);
+    // A name made to look tagged is not to pass off its hash as another file's.
+    else if (files.has(path)) throw new Need('badRow', { row: [JSON.stringify(row)] });
+    else files.set(path, row.sha256 ?? '');
   }
-  const hasTitle = typeof listing.title === 'string' && listing.title !== '';
+  const title = untagged(listing.title);
+  const hasTitle = typeof title === 'string' && title !== '';
   // title_withheld, where present, says why there is no title. An empty title, or one with a control character or a line or
   // paragraph separator, counts as withheld too: stricter than the service, which lets a tab and a line break through.
   const stateTitle = listing.owned_by_user !== false ? null
-    : listing.title_withheld || listing.title === '' || (hasTitle && /[\\p{Cc}\\p{Zl}\\p{Zp}]/u.test(listing.title)) ? { missing: 'withheld' }
-      : hasTitle ? listing.title : { missing: 'none' };
-  return { version: listing.version, read: listing.read, files, typeFiles, content: listing.content ?? null, owned: listing.owned_by_user !== false, stateTitle };
+    : listing.title_withheld || title === '' || (hasTitle && /[\\p{Cc}\\p{Zl}\\p{Zp}]/u.test(title)) ? { missing: 'withheld' }
+      : hasTitle ? title : { missing: 'none' };
+  const content = listing.content === undefined ? null : { ...listing.content, index: untagged(listing.content.index) };
+  return { version: listing.version, read: listing.read, files, typeFiles, content, owned: listing.owned_by_user !== false, stateTitle, isTitleTagged: title !== listing.title };
 }
 
 // Text on one line, of no more than max characters, with no character in it that is not seen or that stands for a

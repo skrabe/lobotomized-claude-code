@@ -1,8 +1,8 @@
 <!--
-name: 'Tool Result: Full-screen approval unavailable unattended'
+name: 'Tool result: request_full_control unattended'
 description: >-
-  Head of the isError tool_result from request_full_control when a
-  scheduled/unattended run cannot show the approval card.
-ccVersion: 2.1.330
+  Scheduled-run arm: full-screen control needs the user's approval, which can't
+  be given during a scheduled run.
+ccVersion: 2.1.336
 -->
-Full-screen control needs your approval, which can't be given during a scheduled run. 
+Full-screen control needs the user's approval, which can't be given during a scheduled run. 

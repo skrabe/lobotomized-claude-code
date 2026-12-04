@@ -1,0 +1,8 @@
+<!--
+name: 'Tool Result: Workflow meta value rules'
+description: >-
+  Validation error listing which values and keys a workflow script's meta
+  literal may hold
+ccVersion: 2.1.336
+-->
+Each value in meta must be a string, a number written like 3, -2, or 0.5, true, false, null, or a list or object of these. A string may not hold a backslash before a digit, such as \1 or \8 (\0 alone is fine), and a template may not hold ${…}. Each key must be an ASCII name or quoted text, other than __proto__, constructor, and prototype. Check the meta's commas, quotes, and brackets too.

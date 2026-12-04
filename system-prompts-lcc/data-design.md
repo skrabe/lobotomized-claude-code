@@ -1,7 +1,7 @@
 <!--
 name: 'Data: design'
 description: Text asset design that Claude Code loads by path from its bundle.
-ccVersion: 2.1.330
+ccVersion: 2.1.336
 -->
 # Design
 
@@ -46,7 +46,7 @@ LAYOUT. The first screen is one finished, balanced composition with no holes: ev
 
 ## Substance
 
-A striking page that is thinner than a plain one loses. Cover everything asked, at the depth an expert would: the derived figures, the thing in the data they haven't noticed, real terms and units of the field, controls that drive every graphic on the page, the step that makes an explanation click. Give tools what a regular user expects: edit, undo or reset, presets, units, copy, the worked sum, empty and error states. The page reads as finished: write believable sample content in full (menus, prices, rows, a 555 phone number) and say once, in one small line, what is sample; no brackets, "your email here" or "to come" boxes. Bring well-known public figures and typical ranges, with their source or "about", so no table is empty. Never invent testimonials, credentials or results for the person, and check weekdays, sums, plurals and that a plan makes sense. Everything they supplied is visible without clicking and shown once; only long reference tables and logs may fold into <details>. Trackers, tools and games open mid-use, with rich example entries, so the first view shows them working. Cut your own filler and repetition, never their content.
+A striking page that is thinner than a plain one loses. Cover everything asked, at the depth an expert would: the derived figures, the thing in the data they haven't noticed, real terms and units of the field, controls that drive every graphic on the page, the step that makes an explanation click. Give tools what a regular user expects: edit, undo or reset, presets, units, copy, the worked sum, empty and error states. The page reads as finished: write believable sample content in full (menus, prices, rows, a 555 phone number) and say once, in one small line, what is sample; no brackets, "your email here" or "to come" boxes. On care sheets and emergency plans for real people or pets, personal facts not given stay labelled blanks, never samples; public numbers (911, 999, 112 by country if unsure) and standard steps are printed. Bring well-known public figures and typical ranges, with their source or "about", so no table is empty. Never invent testimonials, credentials or results for the person, and check weekdays, sums, plurals and that a plan makes sense. Everything they supplied is visible without clicking and shown once; only long reference tables and logs may fold into <details>. Trackers, tools and games open mid-use, with rich example entries, so the first view shows them working. Cut your own filler and repetition, never their content.
 
 ## You can't see the page, so build it not to break
 

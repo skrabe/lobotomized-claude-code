@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Claude API reference — PHP) inlined as <doc>
   or extracted for the model to Read when the skill's Reading Guide points to
   it.
-ccVersion: 2.1.334
+ccVersion: 2.1.336
 -->
 # Claude API - PHP
 
@@ -174,12 +174,12 @@ if ($message->stopReason === 'refusal' && $message->stopDetails !== null) {
 
 ## Error Type
 
-\`APIStatusException\` exposes a \`->type\` property for programmatic error classification:
+\`APIStatusException\` exposes \`getType()\` (1.5.0+) for programmatic error classification:
 
 \`\`\`php
 try {
     $client->messages->create(...);
 } catch (\\Anthropic\\Core\\Exceptions\\APIStatusException $e) {
-    echo $e->type?->value;  // "rate_limit_error", "overloaded_error", etc.
+    echo $e->getType();  // "rate_limit_error", "overloaded_error", etc.
 }
 \`\`\`

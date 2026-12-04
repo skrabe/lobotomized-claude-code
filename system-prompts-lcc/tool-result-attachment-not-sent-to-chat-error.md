@@ -1,0 +1,10 @@
+<!--
+name: 'Tool Result: attachment not sent to chat error'
+description: Partial-error fragment naming the chat a file was not sent to and why
+ccVersion: 2.1.336
+variables:
+  - TOOL_RESULT_ATTACHMENT_NOT_SENT_TO_CHAT_ERROR_VAR_0
+  - TOOL_RESULT_ATTACHMENT_NOT_SENT_TO_CHAT_ERROR_VAR_1
+  - TOOL_RESULT_ATTACHMENT_NOT_SENT_TO_CHAT_ERROR_VAR_2
+-->
+not sent to ${TOOL_RESULT_ATTACHMENT_NOT_SENT_TO_CHAT_ERROR_VAR_0} (${TOOL_RESULT_ATTACHMENT_NOT_SENT_TO_CHAT_ERROR_VAR_1(TOOL_RESULT_ATTACHMENT_NOT_SENT_TO_CHAT_ERROR_VAR_2.error,TOOL_RESULT_ATTACHMENT_NOT_SENT_TO_CHAT_ERROR_VAR_2.errorCode,!0)})

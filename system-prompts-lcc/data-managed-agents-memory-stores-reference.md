@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Managed Agents memory stores reference)
   inlined as <doc> or extracted for the model to Read when the skill's Reading
   Guide points to it.
-ccVersion: 2.1.326
+ccVersion: 2.1.336
 -->
 # Managed Agents - Memory Stores
 
@@ -42,7 +42,7 @@ Stores support \`retrieve\` / \`update\` / \`list\` (with \`include_archived\`, 
 
 ### Seed with content (optional)
 
-Pre-load reference material before any session runs. \`memories.create\` creates a memory at the given \`path\`; if a memory already exists there the call returns \`409\` (\`memory_path_conflict_error\`, with the \`conflicting_memory_id\`). The store ID is the first positional argument.
+Pre-load reference material before any session runs. \`memories.create\` creates a memory at the given \`path\`; if a memory already exists there the call returns \`409\` (with the \`conflicting_memory_id\`). The store ID is the first positional argument.
 
 \`\`\`python
 client.beta.memory_stores.memories.create(
@@ -117,8 +117,8 @@ print(mem.content)
 
 | Operation | Addressed by | Semantics |
 | --- | --- | --- |
-| \`memories.create(store_id, path=..., content=...)\` | **Path** | Create at \`path\`. \`409\` (\`memory_path_conflict_error\`, includes \`conflicting_memory_id\`) if the path is already occupied. |
-| \`memories.update(mem_id, memory_store_id=..., path=..., content=...)\` | **\`mem_...\` ID** | Mutate existing memory. Change \`content\`, \`path\` (rename), or both. Renaming onto an occupied path returns the same \`409 memory_path_conflict_error\`. |
+| \`memories.create(store_id, path=..., content=...)\` | **Path** | Create at \`path\`. \`409\` (includes \`conflicting_memory_id\`) if the path is already occupied. |
+| \`memories.update(mem_id, memory_store_id=..., path=..., content=...)\` | **\`mem_...\` ID** | Mutate existing memory. Change \`content\`, \`path\` (rename), or both. Renaming onto an occupied path returns the same \`409\`. |
 
 \`\`\`python
 mem = client.beta.memory_stores.memories.create(
@@ -136,7 +136,7 @@ client.beta.memory_stores.memories.update(
 
 ### Optimistic concurrency (precondition on \`update\`)
 
-\`memories.update\` accepts a \`precondition\` so you can read -> modify -> write back without clobbering a concurrent writer. The only supported type is \`content_sha256\`. On mismatch the API returns \`409\` (\`memory_precondition_failed_error\`) - re-read and retry against fresh state.
+\`memories.update\` accepts a \`precondition\` so you can read -> modify -> write back without clobbering a concurrent writer. The only supported type is \`content_sha256\`. On mismatch the API returns \`409\` - re-read and retry against fresh state.
 
 \`\`\`python
 client.beta.memory_stores.memories.update(

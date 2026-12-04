@@ -1,9 +1,7 @@
 <!--
-name: 'Slash Command: /effort — Exceeds Org Cap'
-description: >-
-  /effort result telling the model the requested effort exceeded the
-  settings/org cap and was clamped.
-ccVersion: 2.1.284
+name: 'Slash Command: effort exceeds org cap'
+description: /effort reply when the requested effort exceeds the configured cap
+ccVersion: 2.1.336
 variables:
   - SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_0
   - SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_1
@@ -12,5 +10,6 @@ variables:
   - SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_4
   - SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_5
   - SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_6
+  - SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_7
 -->
-Effort '${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_0}' exceeds the cap for ${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_1} set by your settings or organization; set to '${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_2}' instead${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_3}: ${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_4}${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_5?" · Ultracode off":""}${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_6??""}
+Effort '${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_0}' exceeds the cap for ${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_1(SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_2)} set by your settings or organization; set to '${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_3}' instead${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_4}: ${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_5}${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_6?" · Ultracode off":""}${SLASH_COMMAND_EFFORT_EXCEEDS_ORG_CAP_VAR_7??""}

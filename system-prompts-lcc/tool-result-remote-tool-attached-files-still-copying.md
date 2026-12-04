@@ -1,0 +1,10 @@
+<!--
+name: 'Tool result: remote tool attached files still copying'
+description: Note that attached files are still being copied to the remote host
+ccVersion: 2.1.336
+variables:
+  - TOOL_RESULT_REMOTE_TOOL_ATTACHED_FILES_STILL_COPYING_VAR_0
+  - TOOL_RESULT_REMOTE_TOOL_ATTACHED_FILES_STILL_COPYING_VAR_1
+  - TOOL_RESULT_REMOTE_TOOL_ATTACHED_FILES_STILL_COPYING_VAR_2
+-->
+Attached files are still being copied to ${TOOL_RESULT_REMOTE_TOOL_ATTACHED_FILES_STILL_COPYING_VAR_0.name}: ${TOOL_RESULT_REMOTE_TOOL_ATTACHED_FILES_STILL_COPYING_VAR_1(TOOL_RESULT_REMOTE_TOOL_ATTACHED_FILES_STILL_COPYING_VAR_2)}.

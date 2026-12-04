@@ -1,21 +1,21 @@
 <!--
 name: 'Data: make-colors.js'
 description: Text asset make-colors.js that Claude Code loads by path from its bundle.
-ccVersion: 2.1.334
+ccVersion: 2.1.336
 -->
 // make-colors.js: copy this file into your mod's hooks folder, and leave it as it is.
 // Generated from the design system's theme code. Don't edit it.
-// sources-sha256: 46fe4fcde33f3d6ee91af74b3e3f5297cd04365e60e3dd10880d7d9f7c5ad89e
-// body-sha256: c057ee658c329ae2ff633c419a5cc54a86e60ed09233eb902ae1bed0a06997f5
+// sources-sha256: e3d77cf60fae5d81e900a2ee8f29a3d43c96d772d45de3e57a9c5b82c065b20b
+// body-sha256: 1dcb4414489a6b42d988bd109889b8a68c650d0d6bf58f3c25a49c7fa0c3c3d9
 var THEME_GRAPH = {
   border: "alpha-2",
   "alpha-2": "@neutral-900/10",
   "neutral-900": ["gray-900", "gray-0"],
-  "border-accent": ["role-accent-250", "role-accent-700"],
-  "border-danger": ["role-danger-250", "role-danger-700"],
-  "border-success": ["role-success-250", "role-success-700"],
-  "border-warning": ["role-warning-250", "role-warning-700"],
-  "border-pro": ["role-pro-250", "role-pro-700"],
+  "border-accent": "@role-accent-450/22.2",
+  "border-danger": "@role-danger-450/22.2",
+  "border-success": ["@role-success-450/25.6", "@role-success-450/22.2"],
+  "border-warning": ["@role-warning-200/28.9", "@role-warning-200/15.2"],
+  "border-pro": "@role-pro-450/22.2",
   "border-git-added": "color-mix(in srgb, {text-git-added} 40%, transparent)",
   "border-git-removed": "color-mix(in srgb, {text-git-removed} 40%, transparent)",
   "border-git-modified": "color-mix(in srgb, {text-git-modified} 40%, transparent)",
@@ -89,7 +89,7 @@ var THEME_GRAPH = {
   "surface-1": ["gray-10", "gray-850"],
   "surface-2": ["gray-0", "gray-830"],
   "surface-3": ["gray-0", "gray-800"],
-  "surface-popover": "surface-3",
+  "surface-popover": ["gray-0", "gray-800"],
   "surface-panel": "surface-2",
   "fill-accent-hover": "role-accent-fill-hover",
   "fill-danger-hover": "role-danger-fill-hover",
@@ -104,10 +104,10 @@ var THEME_GRAPH = {
   "fill-primary-hover": ["neutral-750", "gray-100"],
   "fill-secondary": ["alpha-1", "alpha-2"],
   "fill-secondary-hover": ["@neutral-900/7.4", "@neutral-900/14"],
-  "fill-secondary-ring": ["border", "'transparent"],
-  "fill-secondary-pressed-ring": "border",
-  "fill-field": ["'hsl(0 0% 100% / 0.5)", "alpha-1"],
-  "fill-field-ring": "border",
+  "fill-secondary-ring": ["alpha-2", "'transparent"],
+  "fill-secondary-pressed-ring": "alpha-2",
+  "fill-field": "alpha-1",
+  "fill-field-ring": "alpha-0",
   "fill-ghost-hover": ["alpha-1", "@neutral-900/7.5"],
   "fill-ghost-selected": ["alpha-2", "@neutral-900/15"],
   "fill-disabled": "alpha-1",
@@ -136,6 +136,7 @@ var THEME_GRAPH = {
   "bg-editor-canvas": "neutral-60",
   "bg-editor-highlight-yellow": "bg-highlight",
   "bg-editor-highlight-gray": "color-mix(in srgb, {gray-300} 33%, transparent)",
+  "bg-editor-selection": ["@role-accent-450/35", "@role-accent-450/50"],
   "bg-editor-collaborator-6": "color-mix(in srgb, {editor-collaborator-6} 22%, transparent)",
   "editor-collaborator-6": "gray-500",
   "bg-editor-comment": "color-mix(in srgb, {fill-warning} 20%, transparent)",
@@ -158,6 +159,9 @@ var THEME_GRAPH = {
   "on-success": "role-success-on",
   "on-warning": "role-warning-on",
   "on-pro": "role-pro-on",
+  "solid-primary": ["gray-900", "gray-50"],
+  "solid-secondary": ["gray-600", "gray-200"],
+  "solid-muted": "gray-400",
   "chart-diverging-4": ["gray-50", "gray-700"],
   "chart-muted": ["gray-200", "gray-550"],
   "chart-reference": ["gray-400", "gray-350"],

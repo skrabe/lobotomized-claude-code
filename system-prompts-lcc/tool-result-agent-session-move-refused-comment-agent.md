@@ -1,10 +1,10 @@
 <!--
-name: 'Tool Result: Session move refused for comment or Slack agent'
+name: 'Tool Result: agent worktree move refused'
 description: >-
-  Tells Claude a worktree call was refused because the agent works from a
-  comment or Slack thread and should say so in its reply
-ccVersion: 2.1.334
+  Enter/ExitWorktree refusal for an agent that cannot change worktrees, telling
+  it to say so and that the person can do it in the main conversation
+ccVersion: 2.1.336
 variables:
   - TOOL_RESULT_AGENT_SESSION_MOVE_REFUSED_COMMENT_AGENT_VAR_0
 -->
-${TOOL_RESULT_AGENT_SESSION_MOVE_REFUSED_COMMENT_AGENT_VAR_0} was refused and nothing moved. This agent is working from a comment or a Slack thread, and the call would move the person's whole session. Say so in your reply. The person can ask for it in the main conversation.
+${TOOL_RESULT_AGENT_SESSION_MOVE_REFUSED_COMMENT_AGENT_VAR_0} was refused and nothing moved. This agent can't change worktrees: that would move the person's whole session, or let every sandboxed command in it write to another worktree. Say so in your reply. The person can make the move in the main conversation.

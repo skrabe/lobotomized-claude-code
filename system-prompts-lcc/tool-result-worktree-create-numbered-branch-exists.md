@@ -1,11 +1,12 @@
 <!--
-name: 'Tool Result: Worktree create numbered branch exists'
+name: 'Tool result: worktree create — branch already exists'
 description: >-
-  Error that the branch for a numbered worktree name already exists, so the name
-  could not be used
-ccVersion: 2.1.304
+  Worktree creation error when the branch for the (numbered) worktree name
+  already exists; branch left as is.
+ccVersion: 2.1.336
 variables:
   - TOOL_RESULT_WORKTREE_CREATE_NUMBERED_BRANCH_EXISTS_VAR_0
   - TOOL_RESULT_WORKTREE_CREATE_NUMBERED_BRANCH_EXISTS_VAR_1
+  - TOOL_RESULT_WORKTREE_CREATE_NUMBERED_BRANCH_EXISTS_VAR_2
 -->
-branch "${TOOL_RESULT_WORKTREE_CREATE_NUMBERED_BRANCH_EXISTS_VAR_0}" already exists, so the numbered name "${TOOL_RESULT_WORKTREE_CREATE_NUMBERED_BRANCH_EXISTS_VAR_1}" could not be used. The branch was left as it is. Pass a different worktree name.
+branch "${TOOL_RESULT_WORKTREE_CREATE_NUMBERED_BRANCH_EXISTS_VAR_0}" already exists, so the ${TOOL_RESULT_WORKTREE_CREATE_NUMBERED_BRANCH_EXISTS_VAR_1?"":"numbered "}name "${TOOL_RESULT_WORKTREE_CREATE_NUMBERED_BRANCH_EXISTS_VAR_2}" could not be used. The branch was left as it is. Pass a different worktree name.

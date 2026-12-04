@@ -1,8 +1,8 @@
 <!--
-name: 'Slash Command: Steward - git config read failed'
+name: 'Slash command: steward git config read failed'
 description: >-
-  /steward reason that git config --list or rev-parse --git-common-dir failed,
-  so it cannot tell what git would run.
-ccVersion: 2.1.330
+  Reason a watch cannot start: the git config/rev-parse commands failed so it
+  cannot tell what git would run
+ccVersion: 2.1.336
 -->
-git config --list or git rev-parse --path-format=absolute --git-common-dir failed in this checkout (run them to see why), so I can't tell what git would run
+git config --list, git config --type=path --get-regexp '^include' or git rev-parse --path-format=absolute --git-common-dir failed in this checkout (run them to see why), so I can't tell what git would run

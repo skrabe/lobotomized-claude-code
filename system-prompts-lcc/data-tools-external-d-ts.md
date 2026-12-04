@@ -4,7 +4,7 @@ description: >-
   Declarations of this build's built-in tool inputs (BuiltinToolInputs), laid
   beside mods as claude-code-tools/index.d.ts that the plugin-authoring skill
   tells the model to read.
-ccVersion: 2.1.334
+ccVersion: 2.1.336
 -->
 // The inputs of the built-in tools this build has, from each tool's
 // input schema. Merges into ToolCallInput (BuiltinToolInputs) so
@@ -701,6 +701,12 @@ declare module 'claude-code' {
       harnessNoteCount?: number
       harnessTailCount?: number
       savedFilesNote?: string
+      turnLimit?: {
+        turns: number
+        note: string
+      }
+      noReportNote?: string
+      adviceNotes?: string[]
       harnessSectionHash?: string
       agentType?: string
       handback?: "send" | "flagged" | "withheld"
@@ -742,6 +748,7 @@ declare module 'claude-code' {
         fallback_credit?: unknown
       }
       toolsUsed?: string[]
+      toolsUsedLine?: string
       toolStats?: {
         readCount: number
         searchCount: number
@@ -972,6 +979,7 @@ declare module 'claude-code' {
         url: string
         favicon?: string
         updatedAt?: string
+        lastViewedAt?: string
         rel?: "mine" | "shared"
         external?: true
         role?: "editor" | "commenter" | "reader" | "viewer"
@@ -1868,6 +1876,7 @@ declare module 'claude-code' {
         url: string
         favicon?: string
         updatedAt?: string
+        lastViewedAt?: string
         rel?: "mine" | "shared"
         external?: true
         role?: "editor" | "commenter" | "reader" | "viewer"
@@ -2764,6 +2773,7 @@ declare module 'claude-code' {
         url: string
         favicon?: string
         updatedAt?: string
+        lastViewedAt?: string
         rel?: "mine" | "shared"
         external?: true
         role?: "editor" | "commenter" | "reader" | "viewer"
@@ -3660,6 +3670,7 @@ declare module 'claude-code' {
         url: string
         favicon?: string
         updatedAt?: string
+        lastViewedAt?: string
         rel?: "mine" | "shared"
         external?: true
         role?: "editor" | "commenter" | "reader" | "viewer"
@@ -4476,6 +4487,12 @@ declare module 'claude-code' {
         }[]
         moreFiles: number
         changedFiles?: string[]
+        changedLines?: Array<{
+          added: number
+          removed: number
+        } | null>
+        createdFiles?: string[]
+        deletedFiles?: string[]
         unavailable?: true
         skipped?: true
         shared?: true
@@ -4760,11 +4777,13 @@ declare module 'claude-code' {
       totalMatches?: number
       countIsComplete?: boolean
       timedOut?: boolean
+      cwd?: string
     }
     Grep: {
       mode?: "content" | "files_with_matches" | "count"
       numFiles: number
       filenames: string[]
+      cwd?: string
       content?: string
       numLines?: number
       numMatches?: number

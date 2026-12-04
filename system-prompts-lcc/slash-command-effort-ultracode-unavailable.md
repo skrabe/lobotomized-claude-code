@@ -1,12 +1,10 @@
 <!--
-name: 'Slash Command: /effort ultracode unavailable'
-description: >-
-  Tells Claude that ultracode isn't available on the current model/host and
-  lists the valid effort options, as the message returned by the /effort
-  ultracode command handler.
-ccVersion: 2.1.326
+name: 'Slash Command: effort ultracode unavailable'
+description: /effort reply that Ultracode is not available on the model
+ccVersion: 2.1.336
 variables:
   - SLASH_COMMAND_EFFORT_ULTRACODE_UNAVAILABLE_VAR_0
   - SLASH_COMMAND_EFFORT_ULTRACODE_UNAVAILABLE_VAR_1
+  - SLASH_COMMAND_EFFORT_ULTRACODE_UNAVAILABLE_VAR_2
 -->
-Ultracode isn't available on ${SLASH_COMMAND_EFFORT_ULTRACODE_UNAVAILABLE_VAR_0}. Options: ${SLASH_COMMAND_EFFORT_ULTRACODE_UNAVAILABLE_VAR_1(SLASH_COMMAND_EFFORT_ULTRACODE_UNAVAILABLE_VAR_0)}
+Ultracode isn't available on ${SLASH_COMMAND_EFFORT_ULTRACODE_UNAVAILABLE_VAR_0(SLASH_COMMAND_EFFORT_ULTRACODE_UNAVAILABLE_VAR_1)}. Options: ${SLASH_COMMAND_EFFORT_ULTRACODE_UNAVAILABLE_VAR_2(SLASH_COMMAND_EFFORT_ULTRACODE_UNAVAILABLE_VAR_1)}

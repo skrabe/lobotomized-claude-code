@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Streaming reference — Python) inlined as
   <doc> or extracted for the model to Read when the skill's Reading Guide points
   to it.
-ccVersion: 2.1.322
+ccVersion: 2.1.336
 -->
 # Streaming - Python
 
@@ -236,8 +236,8 @@ except anthropic.APIConnectionError:
     print("\\nConnection lost. Please retry.")
 except anthropic.RateLimitError:
     print("\\nRate limited. Please wait and retry.")
-except anthropic.APIStatusError as e:
-    print(f"\\nAPI error: {e.status_code}")
+except anthropic.APIStatusError as e:  # includes an error event mid-stream, with status_code 200
+    print(f"\\nAPI error: {e.type or e.status_code}")
 \`\`\`
 
 ---

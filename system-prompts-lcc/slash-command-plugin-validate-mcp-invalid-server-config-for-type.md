@@ -1,9 +1,9 @@
 <!--
-name: 'Slash command: /plugin validate MCP invalid server config'
+name: 'Slash Command: /plugin validate MCP invalid server config for type'
 description: >-
-  Validation error that an MCP server entry is not a valid config for its
-  declared type, with the first schema issue message.
-ccVersion: 2.1.281
+  Plugin validator error: a server config does not match the schema for its
+  declared type, so the loader drops it at load.
+ccVersion: 2.1.336
 variables:
   - SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_0
   - SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_1
@@ -11,4 +11,4 @@ variables:
   - SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_3
   - SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_4
 -->
-is not a valid "${SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_0(SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_1)}" server config (${SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_2(SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_3)[0]?.SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_4??"invalid"}). The plugin loader silently drops this server at load.
+is not a valid "${SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_0(SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_1)}" server config (${SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_2(SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_3)[0]?.SLASH_COMMAND_PLUGIN_VALIDATE_MCP_INVALID_SERVER_CONFIG_FOR_TYPE_VAR_4??"invalid"}). The plugin loader drops this server at load.

@@ -3,7 +3,7 @@ name: 'Data: publish-forms.mjs'
 description: >-
   design-sync artifact-road lib/publish-forms.mjs normalising the two tool sets'
   listings and call forms, extracted with the skill for the model.
-ccVersion: 2.1.334
+ccVersion: 2.1.336
 -->
 // A session reaches an artifact through one of two sets of tools, and they differ in two things a script meets: how a
 // listing of the artifact's files reads, and which arguments a publish call takes. This module reads either listing
@@ -111,7 +111,9 @@ function jsonCall(call) {
   const remove = call.remove.length ? ',\\n "remove": ' + JSON.stringify(call.remove, null, 2).replace(/\\n/g, '\\n ') : '';
   const sharedWith = call.sharedWith ? ',\\n "shared_live": ' + JSON.stringify(call.sharedWith) : '';
   // It has to arrive exactly as it is, so whatever is not plain ASCII is written as an escape, which can be copied by eye.
-  const title = typeof call.stateTitle === 'string' ? ',\\n "artifact_title": ' + JSON.stringify(call.stateTitle).replace(/[^\\x20-\\x7e]/g, (unit) => '\\\\u' + unit.charCodeAt(0).toString(16).padStart(4, '0')) : '';
+  // So is all of a title that came in a tag: an outsider may have worded it, and Claude acts on this file.
+  const escaped = (text) => text.replace(call.isTitleTagged ? /[^]/g : /[^\\x20-\\x7e]/g, (unit) => '\\\\u' + unit.charCodeAt(0).toString(16).padStart(4, '0'));
+  const title = typeof call.stateTitle === 'string' ? ',\\n "artifact_title": ' + (call.isTitleTagged ? '"' + escaped(call.stateTitle) + '"' : escaped(JSON.stringify(call.stateTitle))) : '';
   return '{\\n "slug": ' + JSON.stringify(call.slug) + ',\\n "base_version": ' + JSON.stringify(call.base_version) + sharedWith + title + ',\\n "mode": "patch",\\n "files": [\\n' + files + '\\n ]' + remove + '\\n}\\n';
 }
 
@@ -131,7 +133,7 @@ function textCall(call) {
 }
 
 // The arguments of one publish call, as the text of a file. call: { files: [{ as, path }], remove: [path] } and, for
-// 'json', slug, base_version, sharedWith, stateTitle (left out unless it is a string); for 'text', url and replaces, the
+// 'json', slug, base_version, sharedWith, stateTitle (left out unless it is a string), isTitleTagged; for 'text', url and replaces, the
 // paths of this call to name in overwrite_unread (left out if empty).
 export function callText(form, call) {
   return form === 'text' ? textCall(call) : jsonCall(call);

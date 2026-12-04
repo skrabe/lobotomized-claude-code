@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Managed Agents reference — Java) inlined as
   <doc> or extracted for the model to Read when the skill's Reading Guide points
   to it.
-ccVersion: 2.1.319
+ccVersion: 2.1.336
 -->
 # Managed Agents - Java
 
@@ -18,7 +18,7 @@ ccVersion: 2.1.319
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.3.0</version>
+    <version>3.8.0</version>
 </dependency>
 \`\`\`
 

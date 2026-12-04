@@ -3,9 +3,15 @@ name: 'Tool Description: Propose Skills (Full)'
 description: >-
   Full prompt() body of the propose_skills tool, sent to the model as the tool's
   description with usage rules (max 3 proposals, render-only, no re-proposing).
-ccVersion: 2.1.325
+ccVersion: 2.1.336
+variables:
+  - TOOL_DESCRIPTION_PROPOSE_SKILLS_2_VAR_0
+  - TOOL_DESCRIPTION_PROPOSE_SKILLS_2_VAR_1
+  - TOOL_DESCRIPTION_PROPOSE_SKILLS_2_VAR_2
 -->
-Surface recurring multi-step procedures from this session as skill proposals. Render-only: the call shows a review card and the user saves from it; nothing is written. To improve a skill, send only your changes as \`edits\`: the card shows the whole updated SKILL.md.
+Surface recurring multi-step procedures from this session as skill proposals. Render-only: the call shows a review card and the user saves from it; nothing is written. A proposal carries SKILL.md alone: saving it adds, changes or removes none of the skill's other files. To improve a skill, send only your changes as \`edits\`: the card shows the whole updated SKILL.md.
+
+${TOOL_DESCRIPTION_PROPOSE_SKILLS_2_VAR_0?TOOL_DESCRIPTION_PROPOSE_SKILLS_2_VAR_1:TOOL_DESCRIPTION_PROPOSE_SKILLS_2_VAR_2}
 
 Call once with all proposals (max 3), when the user asks to turn a workflow into a skill or when the same multi-step procedure has recurred and a skill would clearly save future work. Skip one-off tasks and proposals the user has already seen.
 

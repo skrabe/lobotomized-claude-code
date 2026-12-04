@@ -4,7 +4,7 @@ description: >-
   Describes the PowerShell command execution tool with syntax guidance, timeout
   settings, and instructions to prefer specialized tools over PowerShell for
   file operations
-ccVersion: 2.1.330
+ccVersion: 2.1.336
 variables:
   - RENDER_POWERSHELL_EDITION_GUIDANCE_FN
   - POWERSHELL_EDITION

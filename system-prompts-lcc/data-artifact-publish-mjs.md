@@ -4,7 +4,7 @@ description: >-
   design-sync artifact-road script artifact-publish.mjs that plans and checks a
   publish; the artifact SKILL.md tells the model to run node
   <skill-base-dir>/artifact-publish.mjs.
-ccVersion: 2.1.334
+ccVersion: 2.1.336
 -->
 #!/usr/bin/env node
 // Plans and checks the publish of a finished ds-bundle/ to the artifact that .design-sync/artifact.json names.
@@ -629,7 +629,7 @@ function plan(bundle, flags) {
   // Where the listing did not show every row, a call also names what it removes.
   const isShownWhole = listing.files.size + listing.typeFiles.size <= TEXT_ROWS_SHOWN;
   const replacedIn = (call) => (toolTakesOverwriteUnread() ? [...call.files.map((file) => file.as), ...(isShownWhole ? [] : call.remove)].filter((path) => listing.files.has(path)) : []);
-  calls.forEach((call, i) => write(callFiles[i], callText(listing.form, { slug, base_version: i === 0 ? listing.version : NOT_YET_KNOWN, sharedWith: listing.read === 'owner' ? null : listing.read, stateTitle: listing.stateTitle, url: listing.url, replaces: replacedIn(call), ...call })));
+  calls.forEach((call, i) => write(callFiles[i], callText(listing.form, { slug, base_version: i === 0 ? listing.version : NOT_YET_KNOWN, sharedWith: listing.read === 'owner' ? null : listing.read, stateTitle: listing.stateTitle, isTitleTagged: listing.isTitleTagged, url: listing.url, replaces: replacedIn(call), ...call })));
   write(STATE, JSON.stringify({
     slug,
     anchor: anchored,
