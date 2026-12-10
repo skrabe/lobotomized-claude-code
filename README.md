@@ -57,8 +57,9 @@ Restart Claude Code into a fresh session after applying. Run `--apply` again aft
 
 | Path                                           | Purpose                                                                  |
 | ---------------------------------------------- | ------------------------------------------------------------------------ |
-| [`system-prompts-lcc/`](system-prompts-lcc/)   | Named prompt fragments, tool descriptions, references and bundled skills |
+| [`system-prompts-lcc/`](system-prompts-lcc/)   | Active prompt overrides, `inline-*.md`, and self-contained `baselines.json` |
 | [`system-reminders/`](system-reminders/)       | Dynamic reminders injected during a session                              |
+| [`reviewed-skips.json`](reviewed-skips.json)   | Context-scoped skip ledger for bump triage                               |
 | [`docs/measurements.md`](docs/measurements.md) | Request-size fixture and catalogue counts                                |
 | [`CLAUDE.md`](CLAUDE.md)                       | Editing rules and variable checks                                        |
 

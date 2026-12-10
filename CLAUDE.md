@@ -6,7 +6,7 @@ You're a coding agent invoked in this repo. Read this first. It explains what we
 
 `lobotomized-claude-code` is a set of system-prompt overrides for [Claude Code](https://claude.com/claude-code). Each `.md` replaces one of CC's built-in prompt fragments. A separate tool ([`tweakcc-fixed`](https://github.com/skrabe/tweakcc-fixed), see below) reads these files and patches the user's installed CC binary in place.
 
-One set is maintained: `system-prompts-lcc`, which `~/.tweakcc/system-prompts` symlinks to. It serves every model in the install — Fable 5.2 plans and Opus 5.5 executes against the same patched text in one fable-plan session, and subagents share it too. Claude Code already routes model-specific sections itself (e.g. `delivering-work-at-full-scope` and `writing-for-the-user` render for Fable 5.1 only; see the wire capture before trimming a section, since a section a model never receives is not evidence for or against a cut). The per-model `opus-5` and `fable-5-1` sets were merged on 2026-09-22 (git history keeps them). `system-reminders/` is the shared reminder folder. Resolve the set with `readlink ~/.tweakcc/system-prompts` rather than naming it in a procedure.
+One set is maintained: `system-prompts-lcc`, which `~/.tweakcc/system-prompts` symlinks to. It is **override-only**: only modified `.md` overrides (`~1,002`), `inline-*.md` (`23`), and a colocated self-contained `baselines.json` (`tweakcc-aot-baselines-v1`, carrying exact baselines + platform-scoped `unmodifiedClaims`) live in `system-prompts-lcc/`. Untouched stock prompts have no `.md` file; `tweakcc-fixed` skips pristine-stub sync whenever `baselines.json` is present. `reviewed-skips.json` at the repo root tracks reviewed non-bloat candidates (scoped by observed context so wire-visible text reopens automatically). It serves every model in the install — Fable 5.2 plans and Opus 5.5 executes against the same patched text in one fable-plan session, and subagents share it too. Claude Code already routes model-specific sections itself (e.g. `delivering-work-at-full-scope` and `writing-for-the-user` render for Fable 5.1 only; see the wire capture before trimming a section, since a section a model never receives is not evidence for or against a cut). The per-model `opus-5` and `fable-5-1` sets were merged on 2026-09-22 (git history keeps them). `system-reminders/` is the shared reminder folder. Resolve the set with `readlink ~/.tweakcc/system-prompts` rather than naming it in a procedure.
 
 ## What we're trying to achieve
 
@@ -52,8 +52,8 @@ settle it: each refuted 9-10 of 10 files, mostly on the stale CITATION rather th
 and they disagreed with each other about which files were sound. Repairing prose never repairs the
 bookkeeping, so the loop does not converge.
 
-Settle it by computing instead: `node tools/checkFactCoverage.mjs data/prompts/prompts-X.Y.Z.json
---set=<set> --ids=<changed ids>` in the patcher repo, on both sets. It enumerates the names a
+Settle it by computing instead: `node tools/checkFactCoverage.mjs --inventory <aot.json>
+--set=<set> --ids=<changed ids>` in the patcher repo. It enumerates the names a
 model must reproduce EXACTLY — endpoint paths, SDK method chains, CLI commands, object keys — and
 asserts each still reaches the model somewhere in the set. On 2.1.237 it found 26 such facts across
 7 of the 10 files reachable nowhere, and correctly did NOT flag four that the agent rounds claimed
@@ -82,7 +82,7 @@ model emit a call that fails at runtime.
 
 - Concrete constraints the model can't infer from context (e.g. "absolute paths only — agent threads reset cwd between bash calls").
 - Output-shape requirements (JSON keys, character limits, frontmatter format).
-- Variable contracts (`${VAR}` references — must match `identifierMap` in the pristine JSON).
+- Variable contracts (`${VAR}` references — must match `identifierMap` in `system-prompts-lcc/baselines.json`).
 - One representative example per non-obvious rule.
 - Negative-framed rules where no positive form exists ("don't reference files you haven't opened" has no positive equivalent — keep).
 
@@ -116,21 +116,22 @@ The digest below is a checklist, not a substitute. Read the URL.
 
 For migrating prompts when Anthropic releases a new model (Opus 4.6 → 4.7, etc.), the [migration guide](https://docs.claude.com/en/docs/about-claude/models/migration-guide) is canonical. It documents breaking changes (`budget_tokens` → adaptive thinking, prefilled responses removed, sampling params removed on 4.7), silent default changes, and prompt-behavior shifts.
 
-## Workflow when realigning conflicting overrides after a CC version bump
+## Workflow when realigning drifted overrides after a CC version bump
 
-This is the recurring task; do not skip the diff-reading step.
+This is the recurring task; do not skip reading the old→new baseline diff.
 
-For each conflict reported by `tweakcc-fixed --apply` (or `.diff.html` produced alongside it):
+The Bun AOT bump pipeline (`~/dev/tweakcc-fixed/.claude/skills/showtime-skrabe/SKILL.md`) automates extraction and diffing (`D extract X.Y.Z` → `D diff X.Y.Z`), writing `$SHOWTIME_TMP/diff-X.Y.Z/drift.json` (`drifted`, `gone`, `inlineDrift`, `platformTagUpdates`), `new-bloat.json`, and `overlay-drift.json`.
 
-1. **Open the diff HTML.** It shows the pristine-old → pristine-new content for that prompt. Read it. This is the only way to know whether Anthropic added/removed/restructured anything that affects our lobotomization scope.
-2. **Cross-check our override body against the new pristine.** If Anthropic added a new paragraph or rule, decide whether our lobotomization should extend to it. If Anthropic deleted scaffolding our override was countering, our anti-scaffolding text might be obsolete.
-3. **Apply the editing checklist above.**
-4. **Bump `ccVersion:` frontmatter** to the prompt's `lastModifiedVersion` from `tweakcc-fixed/data/prompts/prompts-X.Y.Z.json`. The apply log lists the targets explicitly.
-5. **Re-apply** locally. Verify zero stderr, zero conflicts, smoke test `claude --print "say hello"`.
-6. **Run the mis-bind audit** — dump upstream (`git show upstream/main:data/prompts/prompts-X.Y.Z.json > /tmp/pieb.json`) then `node ~/dev/tweakcc-fixed/tools/auditMisbinds.mjs ~/dev/tweakcc-fixed/data/prompts/prompts-X.Y.Z.json /tmp/pieb.json` — must report **0**. A `${VAR}` being *in* the identifierMap is necessary but NOT sufficient: it must sit at the **same slot as upstream**, else it silently binds to the wrong minified var (wrong content, no crash, smoke and zero-conflicts both pass — croncreate, bash-git-commit and agent-usage-notes were all exactly this). Fix by adopting upstream's identifierMap for that prompt on the tweakcc-fixed side (the override body usually needs no change once the map is right).
-7. **Commit per logical group** with a one-line rationale explaining what changed and why (e.g. "tighten Edit override — drop CAPS, fold in new pristine paragraph as positive guidance"). Keep it to that one line. **This repo is public**, so a commit message must not quote prompt content, name Anthropic-internal identifiers or offsets, enumerate per-id cuts, or narrate the review process. Detail belongs in the private run dispatch.
+For each `drifted` override in `drift.json`:
 
-Just bumping `ccVersion:` without reading the diff is the lazy path. It silences the warning but skips the lobotomization work. Don't take it.
+1. **Read the old→new baseline diff** (`oldBaseline` vs new candidate(s)) alongside the current override at `system-prompts-lcc/<id>.md`. Never just bump `ccVersion:` without reading what Anthropic added, deleted, or restructured.
+2. **Apply the editing checklist above** (Opus 5.5 + Fable 5.2 digests + fresh Anthropic prompting guide). Keep unique functional rules, drop new bloat, and remove obsolete counters if Anthropic deleted the scaffolding they addressed.
+3. **Preserve exact `${VAR}` slots** from the new baseline's `identifierMap` (substitute the inlined literal if Anthropic constant-folded a variable).
+4. **Emit per-ID patch JSON into `$SHOWTIME_TMP/wave-out-X.Y.Z/`** and merge atomically via `D merge-wave X.Y.Z` (never edit `baselines.json` or `reviewed-skips.json` concurrently across workers).
+5. **Run all 5 AOT gates**: `D verify X.Y.Z` (3-arch `applySafetyHarness.mjs --overlay-dir`, tag/frontmatter/stale-reinjection integrity, sandboxed `tuiSmoke` + `turnProbe` wire assertions, repo CI if `src/` changed, and `rewindSmoke.mjs`).
+6. **Commit & push** with a one-line rationale explaining what changed and why. **This repo is public**, so a commit message must not quote prompt content, name Anthropic-internal identifiers or offsets, enumerate per-id cuts, or narrate the pipeline.
+
+Just bumping `ccVersion:` without reading the diff is the lazy path. Don't take it.
 
 For comparison points on what minimal coding-agent prompts look like:
 - [pi (pi.dev / earendil-works/pi)](https://github.com/earendil-works/pi) — minimal terminal coding harness. Built-in tools are only `read`, `write`, `edit`, `bash`, `grep`, `find`, `ls`. **Skipped on purpose**: no sub-agents, no plan mode, no permission popups, no built-in to-dos ("they confuse models"), no background bash, no MCP. Every "this prompt teaches the model how to use feature X" override is a candidate for nuke if we don't use feature X. Anti-bloat target.
@@ -152,112 +153,74 @@ Per-version-bump realignment (rename / inline / archive when CC restructures) is
 ## Repo layout
 
 ```
-~/.tweakcc/lobotomized-claude-code/        ← THIS repo (canonical, has .git, GitHub remote skrabe/lobotomized-claude-code)
-~/.tweakcc/system-prompts                  ← symlink → ./system-prompts (tweakcc-fixed reads from here)
-
-~/dev/tweakcc-fixed/                       ← the patcher (skrabe/tweakcc-fixed, direct fork of Piebald-AI/tweakcc)
-~/.tweakcc/config.json                     ← user's tweakcc settings (toggles, themes, etc.)
-~/.tweakcc/orphans-removed-for-X.Y.Z/      ← prompts archived because the binary no longer references them
-~/.tweakcc/native-binary.backup            ← pristine CC binary (auto-saved before first patch)
-~/.tweakcc/native-claudejs-orig.js         ← pristine extracted JS (auto-saved every --apply)
-~/.tweakcc/native-claudejs-patched.js      ← post-patch JS (auto-saved every --apply; diff this against orig to debug)
+~/.tweakcc/lobotomized-claude-code/              ← THIS repo (public, remote skrabe/lobotomized-claude-code)
+  system-prompts-lcc/                            ← lean override-only set (~1,026 files)
+    *.md                                         ← modified overrides + 23 inline-*.md (untouched stock prompts have no file)
+    baselines.json                               ← self-contained tweakcc-aot-baselines-v1 manifest + platform-scoped unmodifiedClaims
+  reviewed-skips.json                            ← context-scoped non-bloat skip ledger (binary-only skips reopen if wire-visible)
+  system-reminders/                              ← shared reminder overrides
+~/.tweakcc/system-prompts                        ← symlink → ./lobotomized-claude-code/system-prompts-lcc
+~/.tweakcc/skrabe-overlay/                       ← private Layer-1 overlay (~15 KB woven host(s) + .base-hashes.json), layered via overlayDirs
+~/.tweakcc/config.json                           ← user's tweakcc settings (settings.overlayDirs, toggles, themes)
+~/.tweakcc/native-binary.backup                  ← pristine CC binary (SHA-256 verified before apply; delete only after confirmed claude update)
+~/.tweakcc/orphans-removed-for-X.Y.Z/            ← overrides archived when CC removed their prompt
+~/dev/tweakcc-fixed/                             ← the patcher (skrabe/tweakcc-fixed, direct fork of Piebald-AI/tweakcc)
 ```
 
-Each `.md` in `system-prompts/` has frontmatter:
+Each `.md` in `system-prompts-lcc/` has frontmatter:
 
 ```markdown
 <!--
 name: 'Tool Description: Edit'
 description: ...
-ccVersion: 2.1.128
+ccVersion: 2.1.340
 variables:
   - MUST_READ_FIRST_FN
   - ADDITIONAL_EDIT_GUIDELINES_NOTE
 -->
-<the override content; ${VAR} interpolations referenced from variables: above>
+<the override content; ${VAR} interpolations matching baselines.json identifierMap>
 ```
 
-The `variables:` list is metadata; the actual binding happens via the pristine prompt's `identifierMap` in `tweakcc-fixed/data/prompts/prompts-X.Y.Z.json`.
+The `variables:` list is metadata; the actual binding contract is the prompt's entry in `system-prompts-lcc/baselines.json` (`pieces`, `identifiers`, `identifierMap`).
 
-## How it works (just enough to reason about it)
+## How it works (Bun AOT, CC ≥ 2.1.340)
 
-1. CC's binary stores each prompt as a JS template literal containing `${MINIFIED_NAME}` interpolations. Anthropic ships `data/prompts/prompts-X.Y.Z.json` mirrors of these prompts with human-readable identifier names (the `identifierMap`).
-2. `tweakcc-fixed --apply` reads each `.md` override, builds a regex from the pristine prompt pieces (with placeholders for the minified vars), finds the match in CC's `cli.js`, captures the actual minified names, and replaces the matched span with the user's override content (substituting captured names back into `${VAR}` references).
-3. Native installations: `cli.js` is embedded in a Bun-compiled binary. tweakcc-fixed extracts via `node-lief`, patches, and repacks.
-4. `--apply` runs through `~/.tweakcc/config.json` toggles for the non-prompt patches (max-effort default, model customizations, themes, etc.) too.
+1. Claude Code ships as a compiled **Bun AOT (`BUNAOT01`)** native binary (Mach-O on macOS arm64, ELF on Linux arm64/x64 — no `cli.js`). Prompts live in the binary's `StringConstants` pool (UTF-8 / UTF-16LE) and `.zst`-compressed text assets.
+2. `tweakcc-fixed --apply` (`src/aot/`) reads `system-prompts-lcc/*.md` + `baselines.json` plus any layered `settings.overlayDirs` / `--overlay-dir` (such as `~/.tweakcc/skrabe-overlay/`), matches each override's baseline safely (skipping atom-shared or `unmodifiedClaims` multi-consumer strings), applies enabled native machine-code patches (`src/aot/codePatches.ts`) and the embedded preload runtime (`src/aot/preloadRuntime.ts`), repacks the binary (`src/aot/binaryPack.ts`), and re-signs ad-hoc on macOS.
+3. **Zero stub sync & Day-0 compatibility:** because `baselines.json` is colocated in `system-prompts-lcc/`, `tweakcc-fixed` never recreates 21,000 pristine stubs. If CC updates ahead of `baselines.json`, `--apply` runs in Day-0 mode (applying compatible overrides cleanly), while `--validate-system-prompts` strictly exits 1 unless `--allow-day0` is passed.
 
 ## Tweakcc-fixed (the patcher this repo depends on)
 
-`skrabe/tweakcc-fixed` is the user's **direct fork of `Piebald-AI/tweakcc`** with cherry-picked fixes that aren't upstreamed yet (Bun wrapper crash scoping, regex shape adapts for newer CC versions, the userMessageDisplay rewrite arc, max-effort default, sessionMemory graceful no-op, etc.). The fork-side work happens in `~/dev/tweakcc-fixed`. See [`tweakcc-fixed/AGENTS.md`](https://github.com/skrabe/tweakcc-fixed/blob/main/AGENTS.md) for the patcher-side context.
-
-Remotes in `~/dev/tweakcc-fixed`:
-
-```
-origin    https://github.com/skrabe/tweakcc-fixed   (user's push target)
-upstream  https://github.com/Piebald-AI/tweakcc     (Piebald — actively maintained source)
-```
-
-There used to be a `BenIsLegit/tweakcc-fixed` intermediary that this repo's earlier docs referenced. That fork-of-fork chain was removed on 2026-05-05 — the GitHub fork was deleted and re-created as a direct fork off Piebald. If you find references to a `ben` remote anywhere, they're stale.
+`skrabe/tweakcc-fixed` is the user's **direct fork of `Piebald-AI/tweakcc`** (`origin` = `skrabe/tweakcc-fixed`, `upstream` = `Piebald-AI/tweakcc`, fetch-only — never `git merge upstream/main`). See [`tweakcc-fixed/AGENTS.md`](https://github.com/skrabe/tweakcc-fixed/blob/main/AGENTS.md) for patcher internals.
 
 ## When CC releases a new version (the recurring task)
 
-1. Generate `tweakcc-fixed/data/prompts/prompts-X.Y.Z.json` with **our own** `tools/promptExtractor.js`, seeded from our previous version's JSON. That file is the source of truth for pristine prompt text + identifier maps, and our extractor is canonical — it detects several times what Piebald publishes (4,452 vs 677 on 2.1.235). Never `git merge upstream/main`. Piebald's per-version branch (`git show upstream/prompts/X.Y.Z:data/prompts/prompts-X.Y.Z.json`) is a **comparison signal only**, plus a source of fuller per-prompt `identifierMap`s when the `identifiers` array matches exactly — pass it as `TWEAKCC_UPSTREAM_JSON=` so shared prompts keep upstream's slot labels. The runnable procedure is the `showtime-skrabe` skill in `tweakcc-fixed/.claude/skills/`; `tweakcc-fixed/CLAUDE.md` carries the background.
-2. Run `tweakcc-fixed --apply`. It auto-rebases overrides whose pristine content is unchanged across versions; reports conflicts (with `.diff.html`) for ones where pristine diverged.
-3. For conflicts: open the diff HTML, decide whether to keep your override (and update its `ccVersion:` frontmatter) or accept upstream.
-4. Run the verification scan below. **This catches a class of bugs that don't show up in conflict reports.**
-5. Watch the apply log for "Could not find system prompt" warnings. Each one is a user override that no longer binds to a prompt id. See **Realigning user overrides** below.
-6. Run any patches (`patchesAppliedIndication`, `userMessageDisplay`, `thinkerFormat`, etc.) and watch for `failed to find …` errors — those mean the minified shape changed and `helpers.ts` regexes need a new method appended.
+Run the 5-step Bun AOT bump in `~/dev/tweakcc-fixed/.claude/skills/showtime-skrabe/SKILL.md`:
 
-## Realigning user overrides after a sync
+1. `claude update` + `D extract X.Y.Z` (parallel 3-arch AOT inventory extraction + stock wire capture).
+2. `D diff X.Y.Z` (computes `drift.json`, `new-bloat.json`, and `overlay-drift.json` deterministically in ~1–2s).
+3. Single-wave parallel realign (Track A) + new-bloat triage (Track B) + `/skrabe` overlay re-weave if `overlay-drift.json` is non-empty, merged atomically with `D merge-wave X.Y.Z`.
+4. `D verify X.Y.Z` (5 real AOT gates: 3-arch `applySafetyHarness.mjs --overlay-dir`, content integrity, sandboxed `tuiSmoke` + `turnProbe`, repo CI if `src/` changed, `rewindSmoke.mjs`).
+5. Commit & push this repo, then `D ship X.Y.Z` (parallel Mac + `hermes`/`omarchy` single-pass bake — **zero npm release needed** on data-only bumps!).
 
-Anthropic occasionally renames, restructures, or removes prompts. After a version bump, some user overrides may no longer bind. Identify them:
+## Verification rule: every `${VAR}` must exist in `baselines.json`
 
-```python
-import os, json
-USER_DIR = os.path.expanduser('~/.tweakcc/lobotomized-claude-code/system-prompts')
-new_ids = {p['id'] for p in json.load(
-    open(os.path.expanduser('~/dev/tweakcc-fixed/data/prompts/prompts-X.Y.Z.json'))
-)['prompts']}
-user_ids = {f[:-3] for f in os.listdir(USER_DIR) if f.endswith('.md')}
-print(sorted(user_ids - new_ids))
-```
+**The bug class to prevent.** When Anthropic refactors a prompt, they may constant-fold or rename a previously-interpolated variable. If an override still carries an unescaped `${OLD_VAR}` absent from its baseline's `identifierMap`, the override is skipped or renders literal `${OLD_VAR}`.
 
-For each missing override, grep the new JSON for distinctive content from the override's body (a unique anchor phrase). Three outcomes:
-
-- **Renamed** (content survives under a new id) → `git mv system-prompts/<old>.md system-prompts/<new>.md`, bump the `ccVersion:` frontmatter.
-- **Inlined** (content folded into a larger prompt) → archive; if the parent prompt's override was rewritten recently it likely already carries the inlined content. Otherwise, copy the relevant section into the parent override before archiving.
-- **Removed** (no distinctive string survives anywhere in the new JSON) → archive: `mv system-prompts/<id>.md ~/.tweakcc/orphans-removed-for-X.Y.Z/`. Recoverable from there or from git history.
-
-Commit message names the rename and lists the archives; `git log -- system-prompts/<id>.md` is how a future-you finds an archived override.
-
-**Cross-version caveat:** if some of your machines are still on the OLD CC version, the apply sync step on those machines will auto-recreate the OLD-id `.md` from pristine (it's still in the old version's JSON). The recreation matches pristine and is harmless but shows up as `??` in `git status`. Just `rm` it after each apply on the old box; it stops happening once everywhere upgrades.
-
-## Verification rule: every `${VAR}` must exist in the current binary
-
-**The bug class to prevent.** When Anthropic refactors a prompt, they may inline a previously-interpolated variable into literal text. Your override file may still reference the old `${VAR}`, but the variable no longer exists in the pristine `identifierMap`. tweakcc emits the override into the binary's template literal, the JS engine tries to interpolate `${VAR}`, fails with `ReferenceError: VAR is not defined`, and CC crashes on launch.
-
-**The rule.** For each `.md` in `system-prompts/`, every unescaped `${IDENTIFIER}` reference in the body MUST appear as a value in the corresponding pristine prompt's `identifierMap` for the current `ccVersion`. The frontmatter `variables:` list is documentation; the actual contract is with the pristine JSON.
-
-This generalizes — same shape, different variable, different prompt. Run the scan after every CC version bump and after every override edit.
-
-**The check.** Cross-reference each `.md` body's interpolations against the pristine pieces JSON:
+**The rule.** For each non-`inline-*` `.md` in `system-prompts-lcc/`, every unescaped `${IDENTIFIER}` reference in the body MUST appear as a value in that prompt's `identifierMap` in `system-prompts-lcc/baselines.json`.
 
 ```python
 # scan_orphan_variables.py
 import json, os, re
-PROMPTS = '/Users/<you>/dev/tweakcc-fixed/data/prompts/prompts-<latest>.json'
-USER_DIR = os.path.expanduser('~/.tweakcc/lobotomized-claude-code/system-prompts')
-
-with open(PROMPTS) as f:
-    by_id = {p['id']: p for p in json.load(f)['prompts']}
+USER_DIR = os.path.expanduser('~/.tweakcc/lobotomized-claude-code/system-prompts-lcc')
+by_id = {p['id']: p for p in json.load(open(os.path.join(USER_DIR, 'baselines.json')))['prompts']}
 
 problems = []
 for fname in sorted(os.listdir(USER_DIR)):
-    if not fname.endswith('.md'): continue
+    if not fname.endswith('.md') or fname.startswith('inline-'): continue
     pid = fname[:-3]
     if pid not in by_id: continue
     body = re.sub(r'^<!--.*?-->\s*\n?', '', open(os.path.join(USER_DIR, fname)).read(), flags=re.DOTALL)
-    # Only flag UN-escaped ${VAR} — backslash before $ means literal in the binary's template literal
     refs = {m.group(2) for m in re.finditer(r'(\\?)\$\{([A-Z_][A-Z0-9_]*)', body) if m.group(1) != '\\'}
     valid = set(by_id[pid].get('identifierMap', {}).values())
     orphan = refs - valid
@@ -270,38 +233,27 @@ print(f"\nTotal: {len(problems)} files with broken references")
 ```
 
 **Resolutions per orphan:**
+- Renamed → swap to the new name from `identifierMap`.
+- Constant-folded into literal text → substitute the literal text from the new baseline's `pieces`.
+- Intentionally literal placeholder → escape as `\${VAR}`.
 
-- The variable was renamed → swap to the new name from `identifierMap`.
-- The variable was inlined as literal text → check the pristine pieces to see what literal value the binary now uses, and replace `${OLD_VAR}` with that literal.
-- The variable is intentionally a literal placeholder (not a JS interpolation) → escape it: `\${OLD_VAR}`. The escape survives template-literal rendering, leaving `${OLD_VAR}` as literal text in the running prompt.
+Keep `variables:` frontmatter in sync with used slots, treating `baselines.json`'s `identifierMap` as the binding contract.
 
-**Note on `variables:` frontmatter.** Keep it in sync with what's actually used in the body, but treat the pristine JSON's `identifierMap` as the binding contract. A variable in `variables:` that's gone from the pristine `identifierMap` is dead metadata and won't help the user; remove it. A `${VAR}` in the body that's NOT in the pristine `identifierMap` is the bug above.
+## Recurring failure modes (Bun AOT)
 
-## Other recurring failure modes (generalized)
+- **`baselines.json targets CC X, but target binary is CC Y`** — `--validate-system-prompts` failed strictly on a newer CC (use `--allow-day0` to validate Day-0 compatibility, or run `showtime-skrabe` to bump `baselines.json`).
+- **`baseline missing for override`** — an `.md` exists in `system-prompts-lcc/` or `~/.tweakcc/skrabe-overlay/` without a matching entry in `baselines.json`.
+- **Raw binary grep still shows cut text or misses `→`/`—` overrides** — replaced strings remain unreferenced in the pool and non-ASCII stores as UTF-16LE. Inspect via `node ~/dev/tweakcc-fixed/tools/lib/aotInventory.mjs <bin> /tmp/inv.json` or live wire capture (`tools/turnProbe.mjs`).
+- **Pre-boundary prompt emptied → every interactive turn 400s** — never leave a prompt before `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__` empty; rewrite instead.
+- **`dist/index.mjs` is stale** — after editing `~/dev/tweakcc-fixed/src/`, run `pnpm build` before `--apply` or `applySafetyHarness.mjs`.
 
-These are the failure modes I've seen recur, with the diagnostic each time:
+## Inspecting an AOT CC binary
 
-- **`patch: findBoxComponent: failed to find Box component`** — Ink's Box wrapper signature changed. `tweakcc-fixed/src/patches/helpers.ts → findBoxComponent` has multiple match methods; add a new one for the current version's shape. Same pattern for `findTextComponent`, `getReactVar`, etc.
-- **`patch: thinker format: failed to find approxAreaMatch`** — the destructured-prop signature anchoring this patch changed. Pattern is in `src/patches/thinkerFormat.ts`; add a new anchor based on the current destructure (e.g. find the unique trio of remaining props).
-- **`patch: <name>: failed to find <pattern>`** — generic: a regex anchored on minified-but-stable identifiers found a new shape. Open the patch source, copy the failing regex, run it against an extracted `cli.js`, narrow until you find the modern shape, add a new alternative.
-- **Prompt apply succeeds but CC crashes on launch** — almost always the orphan-variable bug. Run the scan above.
-- **`Could not find system prompt "X" in cli.js`** — your override's content diverges so far from the pristine that the regex (built from the pristine pieces, not your override) doesn't match. Either the override is bound to an older `ccVersion` than the current binary's pristine version, or there's an upstream content change you haven't accepted. Update `ccVersion:` to match, then re-apply.
-- **`Auto-escaped unescaped backticks in "X"`** — informational, not an error. tweakcc handles backticks-in-template-literals automatically.
-- **dist is stale** — when applying from a checkout, `--apply` reads from `dist/`, not `src/`; always `pnpm build` after editing `src/`. (npx runs use the published build and can't be stale — but they also lack unpublished patches.)
-
-## Extracting `cli.js` from a native CC binary
-
-Useful for inspecting current shapes without running tweakcc end-to-end:
-
-```javascript
-// extract.mjs
-import { extractClaudeJsFromNativeInstallation } from '/Users/<you>/dev/tweakcc-fixed/dist/nativeInstallation-*.mjs';
-import fs from 'node:fs';
-const r = await extractClaudeJsFromNativeInstallation('/Users/<you>/.nvm/versions/node/<v>/lib/node_modules/@anthropic-ai/claude-code/node_modules/@anthropic-ai/claude-code-darwin-arm64/claude');
-fs.writeFileSync('/tmp/cli.js', r.data);
+```bash
+node ~/dev/tweakcc-fixed/tools/lib/aotInventory.mjs ~/.tweakcc/native-binary.backup /tmp/aot-inv.json
 ```
 
-Then grep `/tmp/cli.js` directly for the shapes you need to match.
+Use `/tmp/aot-inv.json` (active `stringConstants` and decompressed text `assets`) or `node ~/dev/tweakcc-fixed/tools/turnProbe.mjs` (live `/v1/messages` wire capture) to verify what reaches the model.
 
 ## Day-to-day commands
 
