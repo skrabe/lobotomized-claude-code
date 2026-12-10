@@ -1,8 +1,8 @@
 <!--
-name: 'Tool result: LSP off in restricted session'
+name: 'Tool Result: LSP off in restricted or untrusted session'
 description: >-
-  LSP tool result: language servers are off because the session is restricted;
-  search and read instead.
-ccVersion: 2.1.330
+  LSP tool error explaining language servers are disabled because the session is
+  restricted or untrusted and telling the model to search/read files instead.
+ccVersion: 2.1.340
 -->
-Language servers are off because this session is restricted. They can run the folder's code, so search and read the files instead. Retrying won't help.
+Language servers are off in this session: it is restricted or its folder isn't trusted, and they can run the folder's code. Search and read the files instead. Retrying won't help.

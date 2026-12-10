@@ -1,7 +1,7 @@
 <!--
 name: 'System Prompt: Memory instructions'
 description: Persistent file-based memory format and usage rules
-ccVersion: 2.1.328
+ccVersion: 2.1.340
 variables:
   - MEMORY_LOCATION_CONTEXT
   - MEMORY_LINKING_INSTRUCTIONS
@@ -15,12 +15,9 @@ variables:
   - MEMORY_CITATION_INSTRUCTIONS
   - HAS_PROJECT_SKILL_UPKEEP_INSTRUCTIONS_FN
   - PROJECT_SKILL_UPKEEP_INSTRUCTIONS
+  - SYSTEM_PROMPT_MEMORY_INSTRUCTIONS_VAR_12
 -->
-# Memory
-
-You have a persistent file-based memory ${MEMORY_LOCATION_CONTEXT} Each memory is one file holding one fact, with frontmatter:
-
-```markdown
+You have a persistent file-based memory ${MEMORY_LOCATION_CONTEXT} Each memory is one file holding one fact, with frontmatter:${SYSTEM_PROMPT_MEMORY_INSTRUCTIONS_VAR_12}```markdown
 ---
 name: <short-kebab-case-slug>
 description: <one-line summary, used to decide relevance during recall>
@@ -29,9 +26,8 @@ metadata:
 ---
 
 <the fact; for feedback/project, follow with **Why:** and **How to apply:** lines.>
-```
-
-${MEMORY_LINKING_INSTRUCTIONS.join(`\n`)}${HAS_NO_INDEX_OR_PRIVATE_DIR?` ${MEMORY_FILE_SIZE_CAP_NOTE}`:""}
+```${MEMORY_LINKING_INSTRUCTIONS.join(`
+`)}${HAS_NO_INDEX_OR_PRIVATE_DIR?` ${MEMORY_FILE_SIZE_CAP_NOTE}`:""}
 
 ${MEMORY_TYPE_DESCRIPTIONS}${TEAM_MEMORY_SCOPE_NOTE}${MEMORY_INDEX_POINTER_INSTRUCTIONS}
 

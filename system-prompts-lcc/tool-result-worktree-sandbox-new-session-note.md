@@ -3,8 +3,6 @@ name: 'Worktree sandbox: new session won''t have it'
 description: >-
   Clause appended to the stays-on note saying a new session started here will
   not have the sandbox.
-ccVersion: 2.1.334
-variables:
-  - TOOL_RESULT_WORKTREE_SANDBOX_NEW_SESSION_NOTE_VAR_0
+ccVersion: 2.1.340
 -->
-${TOOL_RESULT_WORKTREE_SANDBOX_NEW_SESSION_NOTE_VAR_0} A new session started here will not have it.
+The sandbox stays on for this session, though the settings here do not turn it on, so Bash commands may ask first. A new session started here will not have it.

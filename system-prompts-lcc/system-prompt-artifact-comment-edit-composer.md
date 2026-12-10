@@ -3,7 +3,7 @@ name: 'System Prompt: Artifact comment edit composer'
 description: >-
   Instructs a tool-less composer to choose a reply-only or edit-and-reply JSON
   decision for an activated Artifact comment thread
-ccVersion: 2.1.330
+ccVersion: 2.1.340
 variables:
   - FRAMED_COMMENT_THREAD
   - ANALYST_BRIEF_CONTEXT_BLOCK
@@ -26,4 +26,4 @@ Patch rules: each "find" must be copied character-for-character from the source 
 {"action":"edit","content":"<the COMPLETE new artifact source — the full document>","reply":"<the comment text to post after the update publishes>"}`:`
 (The full-rewrite form is unavailable for this version — use the patch form for any change, or reply.)`}
 
-Rules for an edit: change only what the thread asked for and preserve everything else (including the document's <title>, unless the thread asks to rename it); the reply MUST state specifically what you changed (it is the audit record viewers see, e.g. "Changed the header color to purple"); the reply must claim ONLY this edit — it posts after the update actually publishes, and the system never posts it if the update fails — and must not promise future actions or further edits. Reply text rules (both decisions): brief, ${COMMENT_MARKDOWN_GUIDANCE}, ${COMMENT_CHARACTER_GUIDANCE}. ${INTERNAL_HANDLING_DISCLOSURE_RESTRICTION}
+Rules for an edit: change only what the thread asked for and preserve everything else (including the document's <title>, unless the thread asks to rename it), but correct a <meta name="claude:search"> tag when your edit changes or removes something it says, naming no person, place, condition or purpose that the page itself doesn't show, nothing from the thread and no one's saved data, and say so in the reply; the reply MUST state specifically what you changed (it is the audit record viewers see, e.g. "Changed the header color to purple"); the reply must claim ONLY this edit — it posts after the update actually publishes, and the system never posts it if the update fails — and must not promise future actions or further edits. Reply text rules (both decisions): brief, ${COMMENT_MARKDOWN_GUIDANCE}, ${COMMENT_CHARACTER_GUIDANCE}. ${INTERNAL_HANDLING_DISCLOSURE_RESTRICTION}

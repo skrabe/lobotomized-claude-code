@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Tool use reference — Python) inlined as <doc>
   or extracted for the model to Read when the skill's Reading Guide points to
   it.
-ccVersion: 2.1.326
+ccVersion: 2.1.340
 -->
 # Tool Use - Python
 
@@ -15,9 +15,9 @@ For conceptual overview (tool definitions, tool choice, tips), see [shared/tool-
 
 **Beta:** The tool runner is in beta in the Python SDK.
 
-Use the \`@beta_tool\` decorator to define tools as typed functions, then pass them to \`client.beta.messages.tool_runner()\`:
+Use the `@beta_tool` decorator to define tools as typed functions, then pass them to `client.beta.messages.tool_runner()`:
 
-\`\`\`python
+```python
 import anthropic
 from anthropic import beta_tool
 
@@ -45,27 +45,41 @@ runner = client.beta.messages.tool_runner(
 # Each iteration yields a BetaMessage; iteration stops when Claude is done
 for message in runner:
     print(message)
-\`\`\`
+```
 
-For async usage, use \`@beta_async_tool\` with \`async def\` functions.
+For async usage, use `@beta_async_tool` with `async def` functions.
+
+**In the runner, approval gates go inside the tool.** For human approval, use the manual loop below instead. `runner.append_messages()` and `runner.set_messages_params()` change what is sent next, but the runner still calls the function, so neither stops a call. Leaving the loop with `break` stops it, but the call stays pending: iterating again or `until_done()` runs it, so call `runner.close()` before you leave (`await` it on the async runner; `anthropic` 1.14.0 and later). Check first in the function itself:
+
+```python
+@beta_tool
+def send_email(to: str, body: str) -> str:
+    """Send an email."""
+    if not user_approved(to):
+        return "user declined"
+    deliver(to, body)
+    return "sent"
+```
+
+Calling `generate_tool_call_response()` and then `append_messages()` with its result runs the function twice.
 
 ### Server tools with the tool runner
 
-The runner's \`tools\` list accepts raw server-tool definitions (\`web_search_20260209\`, \`web_fetch_20260209\`, code execution) alongside decorated tools - pass the literal tool dict; server tools run on Anthropic's servers, so there is no function to implement.
+The runner's `tools` list accepts raw server-tool definitions (`web_search_20260318`, `web_fetch_20260318`, code execution) alongside decorated tools - pass the literal tool dict; server tools run on Anthropic's servers, so there is no function to implement.
 
-**\`pause_turn\`:** a long-running server-tool turn can stop with \`stop_reason: "pause_turn"\`. From \`anthropic\` 1.1.0 the runner sends a paused turn back by itself so the server continues it; each resume counts toward \`max_iterations\`, so a capped run can still end paused - check \`stop_reason\` on the message \`runner.until_done()\` returns (or the last one the loop yields). Earlier releases end the loop on a paused turn and return it as the final message, with no error; upgrade, or use the manual loop below, which handles \`pause_turn\` explicitly.
+**`pause_turn`:** a long-running server-tool turn can stop with `stop_reason: "pause_turn"`. From `anthropic` 1.1.0 the runner sends a paused turn back by itself so the server continues it; each resume counts toward `max_iterations`, so a capped run can still end paused - check `stop_reason` on the message `runner.until_done()` returns (or the last one the loop yields). Earlier releases end the loop on a paused turn and return it as the final message, with no error; upgrade, or use the manual loop below, which handles `pause_turn` explicitly.
 
 ---
 
 ## MCP Tool Conversion Helpers
 
-**Beta.** Convert [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) tools, prompts, and resources to Anthropic API types for use with the tool runner. Requires \`pip install anthropic[mcp]\` (Python 3.10+).
+**Beta.** Convert [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) tools, prompts, and resources to Anthropic API types for use with the tool runner. Requires `pip install anthropic[mcp]` (Python 3.10+).
 
-> **Note:** The Claude API also supports an \`mcp_servers\` parameter that lets Claude connect directly to remote MCP servers. Use these helpers instead when you need local MCP servers, prompts, resources, or more control over the MCP connection.
+> **Note:** The Claude API also supports an `mcp_servers` parameter that lets Claude connect directly to remote MCP servers. Use these helpers instead when you need local MCP servers, prompts, resources, or more control over the MCP connection.
 
 ### MCP Tools with Tool Runner
 
-\`\`\`python
+```python
 from anthropic import AsyncAnthropic
 from anthropic.lib.tools.mcp import async_mcp_tool
 from mcp import ClientSession
@@ -87,13 +101,13 @@ async with stdio_client(StdioServerParameters(command="mcp-server")) as (read, w
         )
         async for message in runner:
             print(message)
-\`\`\`
+```
 
-For sync usage, use \`mcp_tool\` instead of \`async_mcp_tool\`.
+For sync usage, use `mcp_tool` instead of `async_mcp_tool`.
 
 ### MCP Prompts
 
-\`\`\`python
+```python
 from anthropic.lib.tools.mcp import mcp_message
 
 prompt = await mcp_client.get_prompt(name="my-prompt")
@@ -102,11 +116,11 @@ response = await client.beta.messages.create(
     max_tokens=16000,
     messages=[mcp_message(m) for m in prompt.messages],
 )
-\`\`\`
+```
 
 ### MCP Resources as Content
 
-\`\`\`python
+```python
 from anthropic.lib.tools.mcp import mcp_resource_to_content
 
 resource = await mcp_client.read_resource(uri="file:///path/to/doc.txt")
@@ -121,28 +135,28 @@ response = await client.beta.messages.create(
         ],
     }],
 )
-\`\`\`
+```
 
 ### Upload MCP Resources as Files
 
-\`\`\`python
+```python
 from anthropic.lib.tools.mcp import mcp_resource_to_file
 
 resource = await mcp_client.read_resource(uri="file:///path/to/data.json")
 uploaded = await client.beta.files.upload(file=mcp_resource_to_file(resource))
-\`\`\`
+```
 
-Conversion functions raise \`UnsupportedMCPValueError\` if an MCP value cannot be converted (e.g., unsupported content types like audio, unsupported MIME types).
+Conversion functions raise `UnsupportedMCPValueError` if an MCP value cannot be converted (e.g., unsupported content types like audio, unsupported MIME types).
 
 ---
 
 ## Manual Agentic Loop
 
-Prefer the tool runner above to a manual loop. Drop to a manual loop only when you need control the runner does not expose (e.g., a custom transport, request shapes the SDK cannot build, or avoiding a beta dependency - the runner is beta). Human-in-the-loop approval does *not* require a manual loop - gate inside the tool function (return a "user declined" result) or inspect pending \`tool_use\` blocks in the \`for message in runner:\` body and call \`runner.set_messages_params()\`.
+For human-in-the-loop approval, custom logging or conditional execution, use the manual loop. If you stay on the runner, put the approval check inside the tool function and return a "user declined" result (see "In the runner, approval gates go inside the tool" above). For everything else, prefer the tool runner, and drop to a manual loop only when you need control the runner does not expose (e.g., a custom transport, request shapes the SDK cannot build, or avoiding a beta dependency - the runner is beta).
 
 If you do need a manual loop:
 
-\`\`\`python
+```python
 import anthropic
 
 client = anthropic.Anthropic()
@@ -163,6 +177,7 @@ while True:
         break
 
     # Server-side tool hit iteration limit; append the paused turn and re-send to continue
+    # (once a response has a `container`, send its ID on every later request)
     if response.stop_reason == "pause_turn":
         messages.append({"role": "assistant", "content": response.content})
         continue
@@ -188,13 +203,13 @@ while True:
 
 # Final response text
 final_text = next(b.text for b in response.content if b.type == "text")
-\`\`\`
+```
 
 ---
 
 ## Handling Tool Results
 
-\`\`\`python
+```python
 response = client.messages.create(
     model="{{OPUS_ID}}",
     max_tokens=16000,
@@ -227,13 +242,13 @@ for block in response.content:
                 }
             ]
         )
-\`\`\`
+```
 
 ---
 
 ## Multiple Tool Calls
 
-\`\`\`python
+```python
 tool_results = []
 
 for block in response.content:
@@ -257,28 +272,28 @@ if tool_results:
             {"role": "user", "content": tool_results}
         ]
     )
-\`\`\`
+```
 
 ---
 
 ## Error Handling in Tool Results
 
-\`\`\`python
+```python
 tool_result = {
     "type": "tool_result",
     "tool_use_id": tool_use_id,
     "content": "Error: Location 'xyz' not found. Please provide a valid city name.",
     "is_error": True
 }
-\`\`\`
+```
 
 ---
 
 ## Tool Choice
 
-\`tool_choice\` is \`{"type": "auto"}\` by default. Forcing a call (\`{"type": "any"}\` or \`{"type": "tool", "name": ...}\`) returns a 400 on {{OPUS_NAME}}, {{SONNET_NAME}}, {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, and {{PREV_MYTHOS_NAME}}; {{PREV_OPUS_NAME}}, {{PREV_SONNET_NAME}}, and older models accept it. Steer with the prompt instead, and keep the schema guarantee with \`strict: true\`:
+`tool_choice` is `{"type": "auto"}` by default. Forcing a call (`{"type": "any"}` or `{"type": "tool", "name": ...}`) returns a 400 on {{OPUS_NAME}}, {{SONNET_NAME}}, {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, and {{PREV_MYTHOS_NAME}}; {{PREV_OPUS_NAME}}, {{PREV_SONNET_NAME}}, and older models accept it. Steer with the prompt instead, and keep the schema guarantee with `strict: true`:
 
-\`\`\`python
+```python
 response = client.messages.create(
     model="{{OPUS_ID}}",
     max_tokens=16000,
@@ -286,7 +301,7 @@ response = client.messages.create(
     messages=[{"role": "user", "content": "What's the weather in Paris? Use the get_weather tool."}]
 )
 # auto does not guarantee a call - check for a tool_use block and re-prompt if none came back
-\`\`\`
+```
 
 ---
 
@@ -294,7 +309,7 @@ response = client.messages.create(
 
 ### Basic Usage
 
-\`\`\`python
+```python
 import anthropic
 
 client = anthropic.Anthropic()
@@ -317,11 +332,11 @@ for block in response.content:
         print(block.text)
     elif block.type == "bash_code_execution_tool_result":
         print(f"stdout: {block.content.stdout}")
-\`\`\`
+```
 
 ### Upload Files for Analysis
 
-\`\`\`python
+```python
 # 1. Upload a file
 uploaded = client.beta.files.upload(file=open("sales_data.csv", "rb"))
 
@@ -338,11 +353,11 @@ response = client.messages.create(
     }],
     tools=[{"type": "code_execution_20260120", "name": "code_execution"}]
 )
-\`\`\`
+```
 
 ### Retrieve Generated Files
 
-\`\`\`python
+```python
 import os
 
 OUTPUT_DIR = "./claude_outputs"
@@ -364,11 +379,11 @@ for block in response.content:
                     output_path = os.path.join(OUTPUT_DIR, safe_name)
                     file_content.write_to_file(output_path)
                     print(f"Saved: {output_path}")
-\`\`\`
+```
 
 ### Container Reuse
 
-\`\`\`python
+```python
 # First request: set up environment
 response1 = client.messages.create(
     model="{{OPUS_ID}}",
@@ -388,11 +403,11 @@ response2 = client.messages.create(
     messages=[{"role": "user", "content": "Read data.json and display as a formatted table"}],
     tools=[{"type": "code_execution_20260120", "name": "code_execution"}]
 )
-\`\`\`
+```
 
 ### Response Structure
 
-\`\`\`python
+```python
 for block in response.content:
     if block.type == "text":
         print(block.text)  # Claude's explanation
@@ -409,7 +424,7 @@ for block in response.content:
             print(f"Tool error: {result.error_code}")
     elif block.type == "text_editor_code_execution_tool_result":
         print(f"File operation: {block.content}")
-\`\`\`
+```
 
 ---
 
@@ -417,7 +432,7 @@ for block in response.content:
 
 ### Basic Usage
 
-\`\`\`python
+```python
 import anthropic
 
 client = anthropic.Anthropic()
@@ -428,13 +443,13 @@ response = client.messages.create(
     messages=[{"role": "user", "content": "Remember that my preferred language is Python."}],
     tools=[{"type": "memory_20250818", "name": "memory"}],
 )
-\`\`\`
+```
 
 ### SDK Memory Helper
 
-Subclass \`BetaAbstractMemoryTool\`:
+Subclass `BetaAbstractMemoryTool`:
 
-\`\`\`python
+```python
 from anthropic.lib.tools import BetaAbstractMemoryTool
 
 class MyMemoryTool(BetaAbstractMemoryTool):
@@ -457,11 +472,11 @@ runner = client.beta.messages.tool_runner(
 
 for message in runner:
     print(message)
-\`\`\`
+```
 
 For full implementation examples, fetch:
 
-- \`https://github.com/anthropics/anthropic-sdk-python/blob/main/examples/memory/basic.py\`
+- `https://github.com/anthropics/anthropic-sdk-python/blob/main/examples/memory/basic.py`
 
 ---
 
@@ -469,7 +484,7 @@ For full implementation examples, fetch:
 
 ### JSON Outputs (Pydantic - Recommended)
 
-\`\`\`python
+```python
 from pydantic import BaseModel
 from typing import List
 import anthropic
@@ -497,11 +512,11 @@ response = client.messages.parse(
 contact = response.parsed_output
 print(contact.name)           # "Jane Doe"
 print(contact.interests)      # ["API", "SDKs"]
-\`\`\`
+```
 
 ### Raw Schema
 
-\`\`\`python
+```python
 response = client.messages.create(
     model="{{OPUS_ID}}",
     max_tokens=16000,
@@ -531,11 +546,11 @@ import json
 # output_config.format guarantees the first block is text with valid JSON
 text = next(b.text for b in response.content if b.type == "text")
 data = json.loads(text)
-\`\`\`
+```
 
 ### Strict Tool Use
 
-\`\`\`python
+```python
 response = client.messages.create(
     model="{{OPUS_ID}}",
     max_tokens=16000,
@@ -556,11 +571,11 @@ response = client.messages.create(
         }
     }]
 )
-\`\`\`
+```
 
 ### Using Both Together
 
-\`\`\`python
+```python
 response = client.messages.create(
     model="{{OPUS_ID}}",
     max_tokens=16000,
@@ -594,4 +609,4 @@ response = client.messages.create(
         }
     }]
 )
-\`\`\`
+```

@@ -3,7 +3,7 @@ name: 'Slash Command: REVIEW.md followed section'
 description: >-
   REVIEW.md section with commands to read maintainers' review instructions and
   how to apply them
-ccVersion: 2.1.334
+ccVersion: 2.1.340
 variables:
   - SLASH_COMMAND_REVIEW_MD_FOLLOWED_SECTION_VAR_0
   - SLASH_COMMAND_REVIEW_MD_FOLLOWED_SECTION_VAR_1
@@ -15,11 +15,10 @@ variables:
   - SLASH_COMMAND_REVIEW_MD_FOLLOWED_SECTION_VAR_7
 -->
 
-## REVIEW.md
 
 This repository's maintainers keep their instructions for code review in REVIEW.md, on the default branch. Before you judge the change, read them with the commands below, in order, each run alone and exactly as written. These reads come on top of the tool calls that the instructions above allow.
 
-\`\`\`
+```
 ${SLASH_COMMAND_REVIEW_MD_FOLLOWED_SECTION_VAR_0.join(`
 `)}
 \`\`\`

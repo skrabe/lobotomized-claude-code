@@ -3,7 +3,7 @@ name: Missed one-shot scheduled tasks notice
 description: >-
   Reminder injected into model context that missed one-shot scheduled tasks were
   removed and must be confirmed via AskUserQuestion before running.
-ccVersion: 2.1.206
+ccVersion: 2.1.340
 variables:
   - SYSTEM_REMINDER_MISSED_SCHEDULED_TASKS_VAR_0
 -->

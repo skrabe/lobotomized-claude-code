@@ -3,6 +3,6 @@ name: 'Skill: Steward stopped look before rerun if unchanged'
 description: >-
   Tail telling the user to look at the change before rerunning if they didn't
   make it
-ccVersion: 2.1.334
+ccVersion: 2.1.340
 -->
-If you didn't change it, look at it before you run AGAIN.
+a shell start-up file changed. If you didn't change it, look at it before you run AGAIN.

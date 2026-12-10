@@ -4,7 +4,7 @@ description: >-
   Prompt for starting a git-only /steward watch: show the summary lines,
   optionally review, check the remote, and hand over to the first pass with a
   wake-up.
-ccVersion: 2.1.334
+ccVersion: 2.1.340
 variables:
   - SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_0
   - SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_1
@@ -40,7 +40,7 @@ The full terms of this run${SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_3?", which 
 
 ${SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_5(SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_8)}
 
-Add a line on any unpushed commits (they go up), which \`git log --oneline ${SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_12.headTip??`${SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_23}/${SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_2}`}..HEAD\` lists, and on uncommitted changes (they don't), which \`${SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_9.status}\` shows.
+Add a line on any unpushed commits (they go up), which \`git log --oneline ${SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_12.headTip??`${SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_23}/${SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_2}`}, and on uncommitted changes (they don't), which `${SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_9.status}\` shows.
 
 ${SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_10(SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_11,SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_11.root,SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_9,SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_7.isTurnSourceKnown,SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_7.stop,SKILL_STEWARD_START_GIT_BRANCH_WATCH_VAR_12.host!==void 0)}
 

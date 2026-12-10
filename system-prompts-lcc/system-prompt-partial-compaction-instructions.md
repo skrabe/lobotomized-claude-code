@@ -3,9 +3,8 @@ name: 'System Prompt: Partial compaction instructions'
 description: >-
   Instructions on how to compact when the user decided to compact only a portion
   of the conversation, with a structured summary format and analysis process
-ccVersion: 2.1.273
+ccVersion: 2.1.340
 variables:
-  - SUMMARY_ANALYSIS_INSTRUCTIONS
   - USER_MESSAGE_ATTRIBUTION_GUARD
 -->
 Summarize the earlier part of this conversation. Your summary replaces it at the start of a continuing session, and the newer messages that build on it follow after the summary (you do not see them here).

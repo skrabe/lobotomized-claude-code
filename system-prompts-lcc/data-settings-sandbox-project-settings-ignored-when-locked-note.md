@@ -4,6 +4,6 @@ description: >-
   Settings-schema describe fragment noting that project settings values are
   ignored when managed settings or --settings lock allowUnsandboxedCommands or
   allowManagedDomainsOnly
-ccVersion: 2.1.285
+ccVersion: 2.1.340
 -->
-When managed settings or a --settings file set allowUnsandboxedCommands: false, or managed settings set network.allowManagedDomainsOnly: true
+When managed settings or a --settings file set allowUnsandboxedCommands: false, or managed settings set network.allowManagedDomainsOnly: true, values from project settings (.claude/settings.json and .claude/settings.local.json) are ignored.

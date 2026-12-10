@@ -3,8 +3,6 @@ name: 'Tool Result: Remote cancel stopped while running correction (connector fi
 description: >-
   Correction appended to a tool result when a connector call was stopped while
   running, warning files may have reached the connector
-ccVersion: 2.1.326
-variables:
-  - TOOL_RESULT_REMOTE_CANCEL_STOPPED_WHILE_RUNNING_CONNECTOR_CORRECTION_VAR_0
+ccVersion: 2.1.340
 -->
-${TOOL_RESULT_REMOTE_CANCEL_STOPPED_WHILE_RUNNING_CONNECTOR_CORRECTION_VAR_0} Correction to the text above: this call was stopped while running, not refused before it ran. It may have run in part or in full, and files it sends may have reached the connector. Tell the user before sending any of them again. The instruction to stop and wait still stands.
+The user doesn't want to proceed with this tool use. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). STOP what you are doing and wait for the user to tell you how to proceed. Correction to the text above: this call was stopped while running, not refused before it ran. It may have run in part or in full, and files it sends may have reached the connector. Tell the user before sending any of them again. The instruction to stop and wait still stands.

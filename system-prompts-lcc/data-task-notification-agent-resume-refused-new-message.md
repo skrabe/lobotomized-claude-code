@@ -1,8 +1,8 @@
 <!--
-name: 'Data: task notification agent resume refused for new message'
+name: 'Data: Task Notification Read New Message And Decide Continuation'
 description: >-
-  Reason given when a recorded agent resume is skipped because a new message
-  arrived first.
-ccVersion: 2.1.331
+  Task notification instruction telling the model to read the newly arrived
+  message and decide whether the paused work should continue.
+ccVersion: 2.1.340
 -->
-A new message came in first. Once you have read it, decide whether this work should go on.
+Once you have read that message, decide whether this work should go on.

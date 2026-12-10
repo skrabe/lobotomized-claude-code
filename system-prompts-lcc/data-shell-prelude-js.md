@@ -1,7 +1,7 @@
 <!--
 name: 'Data: shell.prelude.js'
 description: Text asset shell.prelude.js that Claude Code loads by path from its bundle.
-ccVersion: 2.1.334
+ccVersion: 2.1.340
 -->
 // Generated from src/tools/EvalTool/env/shell.ts by bun scripts/generate-script-globals.ts: edit that file and run the script.
 'use strict';
@@ -10,7 +10,7 @@ const PREVIEW_DEFAULT_CHARS = 200;
 const PREVIEW_SIZE_BYTES = 2000;
 const UNSANDBOXED_RETRY_TAG = '[retried outside the sandbox]';
 const SHELL_ERROR_FAILED = 'Command failed with exit code ';
-const SHELL_ERROR_HINT = '($ throws on a non-zero exit, as Bun.$ does; use (await $\`cmd\`.nothrow()).exitCode to inspect it instead)';
+const SHELL_ERROR_HINT = '($ throws on a non-zero exit, as Bun.$ does; use (await $`cmd`.nothrow()).exitCode to inspect it instead)';
 const { defineProperty } = Object;
 const BuiltinError = Error;
 const BuiltinSyntaxError = SyntaxError;
@@ -32,8 +32,8 @@ const { keys, setPrototypeOf } = Object;
 const hasOwn = Object.hasOwn;
 const apply = Reflect.apply;
 const noop = () => { };
-const posixQuote = (s) => "'" + apply(replaceAll, BuiltinString(s), ["'", "'\\\\''"]) + "'";
-const psQuoteVariant = /[\\u2018-\\u201F]/;
+const posixQuote = (s) => "'" + apply(replaceAll, BuiltinString(s), ["'", "'\\''"]) + "'";
+const psQuoteVariant = /[\u2018-\u201F]/;
 const psQuote = (s) => {
     const str = BuiltinString(s);
     const found = apply(regExpExec, psQuoteVariant, [str]);
@@ -47,12 +47,12 @@ const psQuote = (s) => {
 };
 const powershell = shellKind === 'powershell';
 const isListFromText = (v) => isArray(v) && hasOwn(v, 'slice');
-const LIST_FROM_TEXT = "a list parsed from an MCP tool's text.\\nIt may be outside data where a string was expected, so check it first. If one value belongs here, do not spread the list: its items could become options or a command. Where the command takes many names, such as files, \${[...x]} passes one argument per item. Put -- before it if the command supports that, so that no item is read as an option. \${JSON.stringify(x)} passes it as JSON, in one argument.";
+const LIST_FROM_TEXT = "a list parsed from an MCP tool's text.\nIt may be outside data where a string was expected, so check it first. If one value belongs here, do not spread the list: its items could become options or a command. Where the command takes many names, such as files, ${[...x]} passes one argument per item. Put -- before it if the command supports that, so that no item is read as an option. ${JSON.stringify(x)} passes it as JSON, in one argument.";
 const quote = powershell ? psQuote : posixQuote;
-const jsonCutNote = "\\n(json() parsed a text that is not all of the command's output. A line on this REPL call's stderr says more.)";
-const jsonStderrNote = "\\n(\`$\` captures a command's stdout and stderr as one stream, so \`.json()\` parses both. If the command also prints warnings to stderr, send them away first: \`\` $\`cmd " +
+const jsonCutNote = "\n(json() parsed a text that is not all of the command's output. A line on this REPL call's stderr says more.)";
+const jsonStderrNote = "\n(`$` captures a command's stdout and stderr as one stream, so `.json()` parses both. If the command also prints warnings to stderr, send them away first: `` $`cmd " +
     (powershell ? '2>$null' : '2>/dev/null') +
-    '\`.json() \`\`.)';
+    '`.json() ``.)';
 const recordOf = (d) => {
     if (d !== null &&
         typeof d === 'object' &&
@@ -118,14 +118,14 @@ function preview(x, n) {
             : apply(stringSlice, saved.stdout, [0, windowChars]);
         let head = apply(trimEnd, shown, []);
         const leading = head.length - apply(trimStart, head, []).length;
-        const lastLeadingBreak = apply(lastIndexOf, apply(stringSlice, head, [0, leading]), ['\\n']);
+        const lastLeadingBreak = apply(lastIndexOf, apply(stringSlice, head, [0, leading]), ['\n']);
         if (lastLeadingBreak >= 0) {
             head = apply(stringSlice, head, [lastLeadingBreak + 1]);
         }
         let cut = false;
         if (head.length > limit) {
             const window = apply(stringSlice, head, [0, limit]);
-            const lastBreak = apply(lastIndexOf, window, ['\\n']);
+            const lastBreak = apply(lastIndexOf, window, ['\n']);
             head =
                 lastBreak > limit * 0.5
                     ? apply(stringSlice, window, [0, lastBreak])
@@ -133,10 +133,10 @@ function preview(x, n) {
             cut = true;
         }
         return (saved.header +
-            '\\n\\n' +
+            '\n\n' +
             head +
-            (cut || (past && saved.truncated) ? '\\n...' : '') +
-            (saved.after ? '\\n' + saved.after : ''));
+            (cut || (past && saved.truncated) ? '\n...' : '') +
+            (saved.after ? '\n' + saved.after : ''));
     }
     const text = x === undefined || x === null
         ? ''
@@ -146,7 +146,7 @@ function preview(x, n) {
     return text.length <= limit
         ? text
         : apply(stringSlice, text, [0, limit]) +
-            '\\u2026[+' +
+            '\u2026[+' +
             (text.length - limit) +
             ' chars]';
 }
@@ -184,7 +184,7 @@ class ShellOutput {
         return stdoutOf(this, 'text', false);
     }
     lines() {
-        return apply(split, stdoutOf(this, 'lines', false), ['\\n']);
+        return apply(split, stdoutOf(this, 'lines', false), ['\n']);
     }
     json() {
         return parse(stdoutOf(this, 'json', false), this.truncated !== true);
@@ -206,16 +206,16 @@ class ShellError extends BuiltinError {
         const tag = out.unsandboxedRetry !== undefined ? UNSANDBOXED_RETRY_TAG : '';
         const taggedTail = tag !== '' &&
             apply(stringSlice, tail, [0, UNSANDBOXED_RETRY_TAG.length]) !== tag
-            ? tag + '\\n' + tail
+            ? tag + '\n' + tail
             : tail;
         super(out.running !== undefined
             ? taggedTail +
-                '\\n(text(), lines() and json() read the output of a command that has exited. This one has not, so there is none yet: .running on the awaited $ names the task and the file)'
+                '\n(text(), lines() and json() read the output of a command that has exited. This one has not, so there is none yet: .running on the awaited $ names the task and the file)'
             : SHELL_ERROR_FAILED +
                 out.exitCode +
                 (tag !== '' ? ' ' + tag : '') +
-                (tail ? ':\\n' + tail : '') +
-                '\\n' +
+                (tail ? ':\n' + tail : '') +
+                '\n' +
                 SHELL_ERROR_HINT);
         this.name = 'ShellError';
         this.stdout = out.stdout;
@@ -260,40 +260,40 @@ const parse = (text, whole) => {
         throw new BuiltinSyntaxError(e.message + (whole ? jsonStderrNote : jsonCutNote));
     }
 };
-const ABSENT_ADVICE = ".\\nFind out why first: an earlier script may have stopped before assigning the variable, or a field or regex group is missing. If the argument is optional, write \${x ?? []} to omit it or \${x ?? ''} for an empty one. Inside a word such as \${x}/build both leave /build, so check x instead.";
-const UNWRITTEN_RAW = 'an object with a raw field, but not a one-key {raw: ...} literal written in a script and unchanged since.\\nIt may be outside data, such as parsed JSON, where a string was expected, or a literal whose raw field was set again, so check the value first. \${x.raw} passes its text as one quoted argument. The {raw: ...} form is only for shell text that the script wrote itself: build that string first, then wrap it once.';
-const NOT_ONE_WORD = "an array, in a place that seems to take one word: it is joined to other text, as in NAME=\${x}, \\"\${x}\\" or \${x}/dist, or it follows a redirect such as > or <.\\nThe other items could run as the command or become its arguments. The value may be outside data, such as parsed JSON, where a string was expected, so check it first. With no quotes of your own around them, \${x} between spaces passes one argument per item, \${x.join(' ')} passes one word, and \${x.map(s => s + '/dist')} adds text to each item. For a file's text, use write() in place of a here-document.";
-const NO_TARGET = 'an empty array, so the redirect before it has no file or takes the next word.\\nCheck the value first.';
-const NOT_SAFE_HERE = 'text that could run as shell syntax here: the quotes $ adds do not protect it in a here-document, arithmetic, a numeric test in [[ ]], backticks or a comment.\\nThe value may be outside data, so check it first. Pass text as an argument, as <<< \${x} on stdin, or with write() for a file. Use $( ) in place of backticks, and keep text out of comments. Do arithmetic and comparisons in JavaScript, or pass a Number. If it is an argument already, run that step as a separate $ command.';
-const IN_OWN_QUOTES = "text that could run as shell syntax here: the quotes $ adds do not protect it inside quote marks of your own.\\nThe value may be outside data, so check it first. If another program runs the quoted text as code, keep x out of that text and pass it as an argument: sh -c 'cmd \\"$1\\"' sh \${x}, or jq --arg x \${x}. For ssh, write \${'cmd ' + $.escape(x)}. Otherwise write \${x} bare: \\"$HOME/\\"\${x}, \${'fix: ' + x}. For the shell's own \${ or backtick, write \\\\\${ or \\\\\`.";
+const ABSENT_ADVICE = ".\nFind out why first: an earlier script may have stopped before assigning the variable, or a field or regex group is missing. If the argument is optional, write ${x ?? []} to omit it or ${x ?? ''} for an empty one. Inside a word such as ${x}/build both leave /build, so check x instead.";
+const UNWRITTEN_RAW = 'an object with a raw field, but not a one-key {raw: ...} literal written in a script and unchanged since.\nIt may be outside data, such as parsed JSON, where a string was expected, or a literal whose raw field was set again, so check the value first. ${x.raw} passes its text as one quoted argument. The {raw: ...} form is only for shell text that the script wrote itself: build that string first, then wrap it once.';
+const NOT_ONE_WORD = "an array, in a place that seems to take one word: it is joined to other text, as in NAME=${x}, \"${x}\" or ${x}/dist, or it follows a redirect such as > or <.\nThe other items could run as the command or become its arguments. The value may be outside data, such as parsed JSON, where a string was expected, so check it first. With no quotes of your own around them, ${x} between spaces passes one argument per item, ${x.join(' ')} passes one word, and ${x.map(s => s + '/dist')} adds text to each item. For a file's text, use write() in place of a here-document.";
+const NO_TARGET = 'an empty array, so the redirect before it has no file or takes the next word.\nCheck the value first.';
+const NOT_SAFE_HERE = 'text that could run as shell syntax here: the quotes $ adds do not protect it in a here-document, arithmetic, a numeric test in [[ ]], backticks or a comment.\nThe value may be outside data, so check it first. Pass text as an argument, as <<< ${x} on stdin, or with write() for a file. Use $( ) in place of backticks, and keep text out of comments. Do arithmetic and comparisons in JavaScript, or pass a Number. If it is an argument already, run that step as a separate $ command.';
+const IN_OWN_QUOTES = "text that could run as shell syntax here: the quotes $ adds do not protect it inside quote marks of your own.\nThe value may be outside data, so check it first. If another program runs the quoted text as code, keep x out of that text and pass it as an argument: sh -c 'cmd \"$1\"' sh ${x}, or jq --arg x ${x}. For ssh, write ${'cmd ' + $.escape(x)}. Otherwise write ${x} bare: \"$HOME/\"${x}, ${'fix: ' + x}. For the shell's own ${ or backtick, write \\${ or \\`.";
 const UNKNOWN_SYNTAX = 'text that could run as shell syntax here: it is in or after shell syntax that $ cannot check, at ';
-const AFTER_UNKNOWN_SYNTAX = '. From there on, at most ASCII letters, digits and _ . / : @ % + , = - pass. Only a number passes in or before arithmetic or a numeric test, and in an index. In a command with <<, only a number is sure to pass, since a here-document can end early.\\nThe value may be outside data, so check it first. Do arithmetic and comparisons in JavaScript, or pass a Number. For text, use a simpler command, or pass it with .env({ X: x }) and write "$X" as an argument, not inside code for a second shell. Use $( ) in place of backticks.';
-const READ_AGAIN = 'text that could run as shell syntax here: this command may read text a second time, in arithmetic, an index, a numeric or -v test, an expansion such as \${!name}, a file name after >&, or a here-document that a program runs, and quotes do not protect it then.\\nThe value may be outside data, so check it first. Do arithmetic and comparisons in JavaScript, or pass a Number. Before a file name, write &> in place of >&. Or run that step as a separate $ command without this value. A (( in quoted code or in a here-document counts as arithmetic too. If a program needs the text, write() it to a file and have the program read that file. Do not read it back into the shell with $(cat) or read.';
-const IN_PROGRAM = "text that could run as code here: the here-document goes to a program that runs it.\\nThe value may be outside data, so check it first. Pass it as an argument, as in python3 - \${x} <<'EOF' or bash -s -- \${x} <<'EOF', or in a variable with .env({ X: x }), and keep the quotes on 'EOF'. For make, pass it only with .env({ X: x }) and read it as \\"$$X\\" in a recipe, since make runs code in X=\${x}, $(X) and $X.";
-const AFTER_DOLLAR = "text that could run as shell syntax here: right after a $ of your own, the quotes $ adds can become $'...', where the shell reads escapes.\\nThe value may be outside data, so check it first. For a dollar sign, put it in the value and pass \${'$' + x} as an argument, not inside code for a second shell. For a file's text, use write(). For the environment variable that x names, use printenv \${x}. For a field or an argument such as $1, pass a Number.";
+const AFTER_UNKNOWN_SYNTAX = '. From there on, at most ASCII letters, digits and _ . / : @ % + , = - pass. Only a number passes in or before arithmetic or a numeric test, and in an index. In a command with <<, only a number is sure to pass, since a here-document can end early.\nThe value may be outside data, so check it first. Do arithmetic and comparisons in JavaScript, or pass a Number. For text, use a simpler command, or pass it with .env({ X: x }) and write "$X" as an argument, not inside code for a second shell. Use $( ) in place of backticks.';
+const READ_AGAIN = 'text that could run as shell syntax here: this command may read text a second time, in arithmetic, an index, a numeric or -v test, an expansion such as ${!name}, a file name after >&, or a here-document that a program runs, and quotes do not protect it then.\nThe value may be outside data, so check it first. Do arithmetic and comparisons in JavaScript, or pass a Number. Before a file name, write &> in place of >&. Or run that step as a separate $ command without this value. A (( in quoted code or in a here-document counts as arithmetic too. If a program needs the text, write() it to a file and have the program read that file. Do not read it back into the shell with $(cat) or read.';
+const IN_PROGRAM = "text that could run as code here: the here-document goes to a program that runs it.\nThe value may be outside data, so check it first. Pass it as an argument, as in python3 - ${x} <<'EOF' or bash -s -- ${x} <<'EOF', or in a variable with .env({ X: x }), and keep the quotes on 'EOF'. For make, pass it only with .env({ X: x }) and read it as \"$$X\" in a recipe, since make runs code in X=${x}, $(X) and $X.";
+const AFTER_DOLLAR = "text that could run as shell syntax here: right after a $ of your own, the quotes $ adds can become $'...', where the shell reads escapes.\nThe value may be outside data, so check it first. For a dollar sign, put it in the value and pass ${'$' + x} as an argument, not inside code for a second shell. For a file's text, use write(). For the environment variable that x names, use printenv ${x}. For a field or an argument such as $1, pass a Number.";
 const beforeWords = powershell
-    ? /(?:^|(?:^|[^\\x60])[ \\t\\n;&|(])(?:-[\\w.-]*=?)?(?:\\x60\\r?\\n)*$/
-    : /(?:^|(?:^|[^\\\\])[ \\t\\n;&|(])(?:-[\\w.-]*=?)?(?:\\\\\\n)*$/;
-const afterWords = /^(?:\\\\\\n)*(?:[ \\t\\n;&|)]|[<>](?!(?:\\\\\\n)*\\()|$)/;
+    ? /(?:^|(?:^|[^\x60])[ \t\n;&|(])(?:-[\w.-]*=?)?(?:\x60\r?\n)*$/
+    : /(?:^|(?:^|[^\\])[ \t\n;&|(])(?:-[\w.-]*=?)?(?:\\\n)*$/;
+const afterWords = /^(?:\\\n)*(?:[ \t\n;&|)]|[<>](?!(?:\\\n)*\()|$)/;
 const afterQuotedWords = powershell
-    ? /^(?:\\x60\\r?\\n|['"])*(?:[ \\t\\r\\n;&|)}<>]|$)/
-    : /^(?:\\\\\\n|\\\\?['"\\x60]|[.,:!?])*(?:[ \\t\\n;&|)]|[<>](?!(?:\\\\\\n)*\\()|$)/;
+    ? /^(?:\x60\r?\n|['"])*(?:[ \t\r\n;&|)}<>]|$)/
+    : /^(?:\\\n|\\?['"\x60]|[.,:!?])*(?:[ \t\n;&|)]|[<>](?!(?:\\\n)*\()|$)/;
 const beforeTarget = powershell
-    ? /[<>](?:[ \\t]|\\x60\\r?\\n)*(?:-[\\w.-]*=?(?:\\x60\\r?\\n)*)?$/
-    : /(?:^|[^\\\\])(?:\\\\\\\\)*(?:<<-|[<>]&?[|!]?)(?:[ \\t]|\\\\\\n)*(?:-[\\w.-]*=?(?:\\\\\\n)*)?$/;
-const plainNumber = /^[ \\t]*(?:[+-]?[0-9]+(?:\\.[0-9]+)?[ \\t]*)?$/;
-const wordBreak = /[ \\t\\n;&|()<>]/;
-const hereWords = /\\\\.|'[^']*'|"(?:\\\\.|[^"\\\\$]|\\$(?!\\()|\\$\\((?:[^()"'\\\\]|\\\\.|'[^']*'|"(?:\\\\.|[^"\\\\])*"|\\((?:[^()"'\\\\]|\\\\.|'[^']*'|"(?:\\\\.|[^"\\\\])*")*\\))*\\))*(?:"|(?=\\$\\())|\\$?\\(\\(.*?\\)\\)|(?:^|[ \\t;&|(])#.*|<<<|<<(-?)[ \\t]*((?:\\\\.|'[^']*'|"[^"]*"|[^ \\t;&|()<>'"\\\\])+)/g;
-const endsInHereWord = /(?:^|[^<])<<-?[ \\t]*[^ \\t\\n;&|()<>]*$/;
-const openTest = /^(?:[^]*[ \\t\\n;&|()<>\`])?\\[\\[[ \\t\\n(\\\\]/;
-const numericTestAfter = /^[^ \\t\\n)]*[ \\t\\n]+-(?:eq|ne|lt|le|gt|ge)[ \\t\\n]/;
-const numericTestBefore = /[ \\t\\n]-(?:eq|ne|lt|le|gt|ge)[ \\t\\n]+[^ \\t\\n(]*$/;
+    ? /[<>](?:[ \t]|\x60\r?\n)*(?:-[\w.-]*=?(?:\x60\r?\n)*)?$/
+    : /(?:^|[^\\])(?:\\\\)*(?:<<-|[<>]&?[|!]?)(?:[ \t]|\\\n)*(?:-[\w.-]*=?(?:\\\n)*)?$/;
+const plainNumber = /^[ \t]*(?:[+-]?[0-9]+(?:\.[0-9]+)?[ \t]*)?$/;
+const wordBreak = /[ \t\n;&|()<>]/;
+const hereWords = /\\.|'[^']*'|"(?:\\.|[^"\\$]|\$(?!\()|\$\((?:[^()"'\\]|\\.|'[^']*'|"(?:\\.|[^"\\])*"|\((?:[^()"'\\]|\\.|'[^']*'|"(?:\\.|[^"\\])*")*\))*\))*(?:"|(?=\$\())|\$?\(\(.*?\)\)|(?:^|[ \t;&|(])#.*|<<<|<<(-?)[ \t]*((?:\\.|'[^']*'|"[^"]*"|[^ \t;&|()<>'"\\])+)/g;
+const endsInHereWord = /(?:^|[^<])<<-?[ \t]*[^ \t\n;&|()<>]*$/;
+const openTest = /^(?:[^]*[ \t\n;&|()<>`])?\[\[[ \t\n(\\]/;
+const numericTestAfter = /^[^ \t\n)]*[ \t\n]+-(?:eq|ne|lt|le|gt|ge)[ \t\n]/;
+const numericTestBefore = /[ \t\n]-(?:eq|ne|lt|le|gt|ge)[ \t\n]+[^ \t\n(]*$/;
 const matches = (pattern, s) => apply(regExpExec, pattern, [s]) !== null;
 const holds = (s, part) => apply(lastIndexOf, s, [part]) >= 0;
 const lastOf = (s) => apply(stringSlice, s, [-1]);
 const endsHere = (line, here, loose) => {
     let start = 0;
-    while (here.tabs && start < line.length && line[start] === '\\t') {
+    while (here.tabs && start < line.length && line[start] === '\t') {
         start++;
     }
     const text = apply(stringSlice, line, [start]);
@@ -317,7 +317,7 @@ const wordOf = (word) => {
         else if (inSingle) {
             end += c;
         }
-        else if (c === '\\\\') {
+        else if (c === '\\') {
             end += next;
             i++;
         }
@@ -349,11 +349,11 @@ const placeAtEnd = (text) => {
     let openQuote = false;
     for (let i = 0; i < text.length; i++) {
         const c = text[i];
-        const before = i === 0 ? '\\n' : text[i - 1];
-        if (c === '\\\\') {
+        const before = i === 0 ? '\n' : text[i - 1];
+        if (c === '\\') {
             i++;
         }
-        else if (c === '\`') {
+        else if (c === '`') {
             inBackticks = !inBackticks;
         }
         else if (c === '"') {
@@ -367,7 +367,7 @@ const placeAtEnd = (text) => {
             }
         }
         else if (c === '#' && !inDouble && matches(wordBreak, before)) {
-            i = apply(indexOf, text, ['\\n', i]);
+            i = apply(indexOf, text, ['\n', i]);
             if (i < 0) {
                 inComment = true;
                 break;
@@ -404,21 +404,21 @@ const opensSubshell = (parens, rest) => {
         const next = rest[i + 1];
         if (c === "'" ||
             c === '"' ||
-            c === '\`' ||
-            c === '\\\\' ||
+            c === '`' ||
+            c === '\\' ||
             c === '$' ||
             (c === ')' && next === ')')) {
             return false;
         }
         depth += c === '(' ? 1 : c === ')' ? -1 : 0;
         if (depth === 0) {
-            return next !== '\\\\';
+            return next !== '\\';
         }
     }
     return false;
 };
 const anyLineEnds = (text, here, loose) => {
-    const textLines = apply(split, text, ['\\n']);
+    const textLines = apply(split, text, ['\n']);
     for (let l = 0; l < textLines.length; l++) {
         if (endsHere(textLines[l], here, loose) !== undefined) {
             return true;
@@ -427,7 +427,7 @@ const anyLineEnds = (text, here, loose) => {
     return false;
 };
 const checkFor = (script, rest) => {
-    const lines = apply(split, script, ['\\n']);
+    const lines = apply(split, script, ['\n']);
     const last = lines.length - 1;
     let text = '';
     let here;
@@ -440,7 +440,7 @@ const checkFor = (script, rest) => {
         const command = here === undefined ? lines[l] : endsHere(lines[l], here, inSubstitution);
         if (command !== undefined) {
             looseEnded = here !== undefined && command !== '' ? here : looseEnded;
-            text += command + '\\n';
+            text += command + '\n';
             here = hereOn(command);
             inSubstitution =
                 here !== undefined && matches(/[02]/, placeAtEnd(text).parens);
@@ -475,7 +475,7 @@ const checkFor = (script, rest) => {
             if (anyLineEnds(quote(value) + ')', body, true)) {
                 return true;
             }
-            const firstLine = apply(split, quote(value), ['\\n'])[0];
+            const firstLine = apply(split, quote(value), ['\n'])[0];
             if (lineStart !== '' &&
                 endsHere(lineStart + firstLine, body, true) !== undefined) {
                 return true;
@@ -483,66 +483,66 @@ const checkFor = (script, rest) => {
         }
         if (strictBody !== undefined &&
             (anyLineEnds(quote(value), strictBody, false) ||
-                (strictBody.expands && matches(/[$\`\\\\]/, value)))) {
+                (strictBody.expands && matches(/[$`\\]/, value)))) {
             return true;
         }
         return (inHereWord ||
             (onlyNumber && !matches(plainNumber, value)) ||
             (inSubshell && holds(value, '))')) ||
-            (inBackticks && holds(value, '\`')) ||
-            (inComment && holds(value, '\\n')) ||
-            (body !== undefined && body.expands && matches(/[$\`\\\\]/, value)));
+            (inBackticks && holds(value, '`')) ||
+            (inComment && holds(value, '\n')) ||
+            (body !== undefined && body.expands && matches(/[$`\\]/, value)));
     };
 };
-const bareNumber = /^(?:[+-]?[0-9]+(?:\\.[0-9]+)?)?$/;
+const bareNumber = /^(?:[+-]?[0-9]+(?:\.[0-9]+)?)?$/;
 const plainText = /^[A-Za-z0-9_./:@%+,=-]*$/;
-const closedQuotes = /(^|[ \\t\\n([{=,:])'[\\w ./:=,@%+-]*'(?=[ \\t\\n)\\]},;:.])/g;
-const riskyStart = /'|\\\\["$\\x60\\0]|\\\\$|<<|\\(\\(|\\[\\[[ \\t\\n(\\\\]/;
-const codedCharacter = /\\\\(?:[xuU][0-9A-Fa-f]|[0-7])/;
-const plainWords = /^[\\w ./:@%+,=\\u0080-\\uffff-]*$/;
-const opensIndex = /^\\[(?![ \\t\\n[])/;
-const opensOffset = /^\\{[#!]?[\\w@*]+(?:\\[[^\\]]*\\])?:(?![-=+?])/;
+const closedQuotes = /(^|[ \t\n([{=,:])'[\w ./:=,@%+-]*'(?=[ \t\n)\]},;:.])/g;
+const riskyStart = /'|\\["$\x60\0]|\\$|<<|\(\(|\[\[[ \t\n(\\]/;
+const codedCharacter = /\\(?:[xuU][0-9A-Fa-f]|[0-7])/;
+const plainWords = /^[\w ./:@%+,=\u0080-\uffff-]*$/;
+const opensIndex = /^\[(?![ \t\n[])/;
+const opensOffset = /^\{[#!]?[\w@*]+(?:\[[^\]]*\])?:(?![-=+?])/;
 const takesData = /^(?:git|gh|curl|cat|tee|echo|printf|grep)$/;
-const liveDollar = /(?:^|[^\\\\]|\\\\\\\\)\\$[\\w{(@*#+=^~]/;
-const opensExpandingBody = /(?:^|[^<])<<(?:-|(?!-))[ \\t]*[^ \\t'"\\\\<]/;
-const beforeCommand = /[;&|({!<>\\x60]$|(?:^|[ \\t;&|({])(?:time|if|then|else|elif|do|while|until|exec|command|env|sudo|nohup|\\w+=[^ \\t]*)$|^[0-9]*[<>]+[ \\t]*[^ \\t]+$/;
-const assigns = /=|\\+\\+|--/;
-const numericWord = /[ \\t\\n]-(?:eq|ne|lt|le|gt|ge|v)[ \\t\\n]/;
-const hereWord = /<<-?[ \\t]*[^ \\t\\n;&|()<>]/;
+const liveDollar = /(?:^|[^\\]|\\\\)\$[\w{(@*#+=^~]/;
+const opensExpandingBody = /(?:^|[^<])<<(?:-|(?!-))[ \t]*[^ \t'"\\<]/;
+const beforeCommand = /[;&|({!<>\x60]$|(?:^|[ \t;&|({])(?:time|if|then|else|elif|do|while|until|exec|command|env|sudo|nohup|\w+=[^ \t]*)$|^[0-9]*[<>]+[ \t]*[^ \t]+$/;
+const assigns = /=|\+\+|--/;
+const numericWord = /[ \t\n]-(?:eq|ne|lt|le|gt|ge|v)[ \t\n]/;
+const hereWord = /<<-?[ \t]*[^ \t\n;&|()<>]/;
 const INTERPRETERS = '(?:(?:ba|z|da|k|fi|t?c|a)?sh|ssh|eval|source|python[0-9.]*|node(?:js)?|bun|deno|ruby|perl|php|lua|tclsh|expect|Rscript|osascript|pwsh|psql|mysql|sqlite3|(?:[bg]|gnu|mingw32-)?make)';
-const runsInput = new BuiltinRegExp('(?:^|/)' + INTERPRETERS + '(?:\\\\.exe)?$');
-const namesInterpreter = new BuiltinRegExp('(?:^|[^\\\\w.-])' + INTERPRETERS + '\\\\b');
-const opensTest = /\\[\\[[ \\t\\n(\\\\]/;
+const runsInput = new BuiltinRegExp('(?:^|/)' + INTERPRETERS + '(?:\\.exe)?$');
+const namesInterpreter = new BuiltinRegExp('(?:^|[^\\w.-])' + INTERPRETERS + '\\b');
+const opensTest = /\[\[[ \t\n(\\]/;
 const numericTest = /^-(?:eq|ne|lt|le|gt|ge)$/;
-const takesNoValue = /(?:^|[^<])<<-?[ \\t]*[^ \\t\\n;&|()<>]*$|\\\\$/;
-const PLAIN_SUBSTITUTION = '\\\\$\\\\((?![\\\\w ./+%=:-]*case)[\\\\w ./+%=:-]*\\\\)';
-const PLAIN_COMMAND = PLAIN_SUBSTITUTION + '|\\\\x60[\\\\w ./+%=:-]*\\\\x60';
-const BRACES = '\\\\$\\\\{#?(?:\\\\w+|[@*?#!-])(?:\\\\[(?:[@*]|-?[0-9]+)\\\\])?' +
-    '(?:(?::?[-=+?]|##?|%%?|/[/#%]?|\\\\^\\\\^?|,,?)(?:[\\\\w ./*:@%+,=?~-]|\\\\\\\\[./]|\\\\$[A-Za-z_]\\\\w*(?=[ ./}-])|' +
+const takesNoValue = /(?:^|[^<])<<-?[ \t]*[^ \t\n;&|()<>]*$|\\$/;
+const PLAIN_SUBSTITUTION = '\\$\\((?![\\w ./+%=:-]*case)[\\w ./+%=:-]*\\)';
+const PLAIN_COMMAND = PLAIN_SUBSTITUTION + '|\\x60[\\w ./+%=:-]*\\x60';
+const BRACES = '\\$\\{#?(?:\\w+|[@*?#!-])(?:\\[(?:[@*]|-?[0-9]+)\\])?' +
+    '(?:(?::?[-=+?]|##?|%%?|/[/#%]?|\\^\\^?|,,?)(?:[\\w ./*:@%+,=?~-]|\\\\[./]|\\$[A-Za-z_]\\w*(?=[ ./}-])|' +
     PLAIN_SUBSTITUTION +
-    ')*|:[0-9]+(?::-?[0-9]+)?)?\\\\}';
+    ')*|:[0-9]+(?::-?[0-9]+)?)?\\}';
 const ZSH_MODIFIER = '(?::[A-Za-z&][0-9]*)*:[sSgwfFW&]';
 const expansion = new BuiltinRegExp(BRACES +
     '|' +
     PLAIN_COMMAND +
-    '|\\\\$(?:[A-Za-z_]\\\\w*|[0-9@*?!-]|#(?![@*?#$!{-]))(?![\\\\w[]|[\\\\w\\\\u0080-\\\\uffff]+[[:]|\\\\\\\\(?:\\\\n|$)|' +
+    '|\\$(?:[A-Za-z_]\\w*|[0-9@*?!-]|#(?![@*?#$!{-]))(?![\\w[]|[\\w\\u0080-\\uffff]+[[:]|\\\\(?:\\n|$)|' +
     ZSH_MODIFIER +
-    ')|\\\\$\\\\$(?=[\\\\w \\\\t\\\\n;&|)"./-])', 'y');
-const mathRun = /[\\w \\t+*/%>=!&|^,.?:;~-]+|<(?!<)/y;
-const mathName = /(?:^|\\W)(?!RANDOM\\b|SECONDS\\b)[A-Za-z_]/;
-const counts = /^\\$(?:[?#$!]|\\{#[\\w@*]+(?:\\[[@*]\\])?\\})$/;
-const escapeString = /\\$'(?:[^'\\\\]|\\\\[A-Za-z0-9\\\\])*'/y;
-const hereStart = /<<(?:-|(?!-))[ \\t]*(?:'([\\w.-]+)'|"([\\w.-]+)"|\\\\([\\w.-]+)|([\\w.-]+))(?=[ \\t\\n;&|)]|>(?!\\())/y;
-const redirect = /&>>?|<<<|<>|>>|>\\||>&?|<(?![0-9]*-[0-9]*>)&?/y;
-const separator = /&&|\\|\\||\\|&|[;&|](?![;&])/y;
-const plainBrackets = /\\[[\\w.,:*@+/!^-]*\\]/y;
-const plainRun = /[^ ;&|()<>'"\\x60\\\\$#[\\x00-\\x1f\\x7f]+/y;
-const doubleQuotedRun = /[^"\\x60\\\\$]+|\\\\(?!\\\\{1,9}[$\\x60])[^\\n]|\\$(?=[ \\t\\n"|)/.,:;%\\]]|\\\\[^\\n])/y;
-const keepsStart = /^(?:if|then|else|elif|do|while|until|for|function|time|!|\\{)$/;
-const closedExpansions = new BuiltinRegExp(BRACES + '|' + PLAIN_COMMAND + '|\\\\\\\\[^\\\\n]', 'g');
-const openExpansion = new BuiltinRegExp('\\\\x60|\\\\$[({[]|\\\\$[#+=^~]*(?:[\\\\w\\\\u0080-\\\\uffff]+|[@*?#$!-])(?:\\\\[|' +
+    ')|\\$\\$(?=[\\w \\t\\n;&|)"./-])', 'y');
+const mathRun = /[\w \t+*/%>=!&|^,.?:;~-]+|<(?!<)/y;
+const mathName = /(?:^|\W)(?!RANDOM\b|SECONDS\b)[A-Za-z_]/;
+const counts = /^\$(?:[?#$!]|\{#[\w@*]+(?:\[[@*]\])?\})$/;
+const escapeString = /\$'(?:[^'\\]|\\[A-Za-z0-9\\])*'/y;
+const hereStart = /<<(?:-|(?!-))[ \t]*(?:'([\w.-]+)'|"([\w.-]+)"|\\([\w.-]+)|([\w.-]+))(?=[ \t\n;&|)]|>(?!\())/y;
+const redirect = /&>>?|<<<|<>|>>|>\||>&?|<(?![0-9]*-[0-9]*>)&?/y;
+const separator = /&&|\|\||\|&|[;&|](?![;&])/y;
+const plainBrackets = /\[[\w.,:*@+/!^-]*\]/y;
+const plainRun = /[^ ;&|()<>'"\x60\\$#[\x00-\x1f\x7f]+/y;
+const doubleQuotedRun = /[^"\x60\\$]+|\\(?!\\{1,9}[$\x60])[^\n]|\$(?=[ \t\n"|)/.,:;%\]]|\\[^\n])/y;
+const keepsStart = /^(?:if|then|else|elif|do|while|until|for|function|time|!|\{)$/;
+const closedExpansions = new BuiltinRegExp(BRACES + '|' + PLAIN_COMMAND + '|\\\\[^\\n]', 'g');
+const openExpansion = new BuiltinRegExp('\\x60|\\$[({[]|\\$[#+=^~]*(?:[\\w\\u0080-\\uffff]+|[@*?#$!-])(?:\\[|' +
     ZSH_MODIFIER +
-    ')|[\\\\\\\\$]$');
+    ')|[\\\\$]$');
 const matchAt = (pattern, s, at) => {
     pattern.lastIndex = at;
     return apply(regExpExec, pattern, [s]);
@@ -551,7 +551,7 @@ const has = (s, part) => apply(indexOf, s, [part]) >= 0;
 const newList = () => setPrototypeOf([], null);
 const withoutTabs = (line) => {
     let start = 0;
-    while (start < line.length && line[start] === '\\t') {
+    while (start < line.length && line[start] === '\t') {
         start++;
     }
     return apply(stringSlice, line, [start]);
@@ -580,13 +580,13 @@ const isNested = (r) => {
     }
     return false;
 };
-const namesRunner = (s) => matches(namesInterpreter, apply(replace, s, [/['"\\\\]/g, '']));
+const namesRunner = (s) => matches(namesInterpreter, apply(replace, s, [/['"\\]/g, '']));
 const opensHere = (word) => {
     const found = apply(regExpExec, hereWord, [word]);
     return (found !== null &&
-        matches(/[\\n\\0]|\\$'|\\\\n/, apply(stringSlice, word, [found.index])));
+        matches(/[\n\0]|\$'|\\n/, apply(stringSlice, word, [found.index])));
 };
-const hasMath = (s) => matches(/\\(\\(|\\$\\[/, s) || (has(s, '[[') && matches(numericWord, s));
+const hasMath = (s) => matches(/\(\(|\$\[/, s) || (has(s, '[[') && matches(numericWord, s));
 const enterGroup = (r) => {
     if (r.due !== undefined && r.due.isCode === undefined) {
         r.namesRunner ??= namesRunner(r.joined);
@@ -612,7 +612,7 @@ const endWord = (r, level) => {
     }
     level.word = undefined;
     level.wordIsQuoted = false;
-    r.expandsAgain ||= level.isBothStreams && matches(/[\\0~$\\x60]/, word);
+    r.expandsAgain ||= level.isBothStreams && matches(/[\0~$\x60]/, word);
     r.readsAgain ||= wordIsQuoted && hasMath(word);
     level.opensHere ||=
         wordIsQuoted &&
@@ -624,13 +624,13 @@ const endWord = (r, level) => {
     level.takesData =
         (level.takesData || (isCommand && matches(takesData, word))) &&
             !matches(/^(?:ssh|run|foreach)$/, word);
-    const runs = matches(/^(?:\\.|eval|source|expect)$/, word)
+    const runs = matches(/^(?:\.|eval|source|expect)$/, word)
         ? level.atStart
         : !level.takesData && matches(runsInput, word);
     r.sawRunner ||= runs;
     level.runsInput ||=
-        runs || (isCommand && r.sawRunner && matches(/^(?:\\}|done|fi|\\0)$/, word));
-    if (isCommand && matches(/^(?:\\{|while|until|if|for)$/, word)) {
+        runs || (isCommand && r.sawRunner && matches(/^(?:\}|done|fi|\0)$/, word));
+    if (isCommand && matches(/^(?:\{|while|until|if|for)$/, word)) {
         enterGroup(r);
     }
     level.atStart &&= !wordIsQuoted && matches(keepsStart, word);
@@ -639,17 +639,18 @@ const endWord = (r, level) => {
         const operator = apply(arrayAt, test, [-1]) ?? '';
         r.readsAgain ||= matches(numericTest, operator)
             ? !matches(/^-?[0-9]+ -?[0-9]+$/, apply(arrayAt, test, [-2]) + ' ' + word)
-            : operator === '-v' && !matches(/^\\w+$/, word);
+            : operator === '-v' && !matches(/^\w+$/, word);
         test[test.length] = word;
         level.test = word === ']]' && !wordIsQuoted && !isPattern ? undefined : test;
+        level.atStart ||= level.test === undefined;
     }
-    else if (matches(/^[{\\0]*\\[\\[$/, word)) {
+    else if (matches(/^[{\0]*\[\[$/, word)) {
         level.test = newList();
     }
-    r.lost ||= !wordIsQuoted && matches(/^[{\\0]*case$/, word);
+    r.lost ||= !wordIsQuoted && matches(/^[{\0]*case$/, word);
 };
 const readBody = (r, here, text, at) => {
-    const newline = apply(indexOf, text, ['\\n', at]);
+    const newline = apply(indexOf, text, ['\n', at]);
     const end = newline < 0 ? text.length : newline;
     const part = apply(stringSlice, text, [at, end]);
     const line = r.line + part;
@@ -657,7 +658,7 @@ const readBody = (r, here, text, at) => {
     const start = withoutTabs(line);
     if (newline >= 0 && (here.tabs ? start : line) === here.end) {
         r.body = undefined;
-        r.last = '\\n';
+        r.last = '\n';
         return end + 1;
     }
     const startsWithEnd = here.nested && apply(indexOf, start, [here.end]) === 0;
@@ -667,9 +668,9 @@ const readBody = (r, here, text, at) => {
         here.isCode === true && here.expands && matches(liveDollar, part);
     r.lost =
         startsWithEnd ||
-            has(part, '\\r') ||
-            (here.expands && has(part, '\\\\\\\\')) ||
-            ((here.nested || here.expands) && matches(/\\\\$/, line)) ||
+            has(part, '\r') ||
+            (here.expands && has(part, '\\\\')) ||
+            ((here.nested || here.expands) && matches(/\\$/, line)) ||
             (here.expands &&
                 matches(openExpansion, apply(replace, part, [closedExpansions, '_'])));
     return end + 1;
@@ -693,7 +694,7 @@ const readOn = (r, text) => {
         };
         let found;
         if (r.inComment || level.quote === "'") {
-            const end = apply(indexOf, text, [r.inComment ? '\\n' : "'", at]);
+            const end = apply(indexOf, text, [r.inComment ? '\n' : "'", at]);
             const inside = apply(stringSlice, text, [
                 at,
                 end < 0 ? text.length : end,
@@ -707,10 +708,10 @@ const readOn = (r, text) => {
                 level.quote = end < 0 ? "'" : '';
             }
         }
-        else if (c === '\\\\' && next === '\\n') {
+        else if (c === '\\' && next === '\n') {
             r.lost =
                 r.due !== undefined ||
-                    !(matches(/[ \\t'"]/, r.last) || matches(/[ \\t]/, text[at + 2] ?? ''));
+                    !(matches(/[ \t'"]/, r.last) || matches(/[ \t]/, text[at + 2] ?? ''));
             at += 2;
             continue;
         }
@@ -740,12 +741,12 @@ const readOn = (r, text) => {
         else if (c === '$' && next === '(') {
             const opener = text[at + 2] === '(' ? '((' : '$';
             r.readsAgain ||= isMath(level);
-            add('\\0', 1 + opener.length);
+            add('\0', 1 + opener.length);
             levels[levels.length] = newLevel(opener);
         }
         else if ((found = matchAt(expansion, text, at)) !== null) {
             const isNumber = matches(counts, found[0]);
-            add(isNumber ? '0' : '\\0', found[0].length);
+            add(isNumber ? '0' : '\0', found[0].length);
             r.readsAgain ||= isMath(level) && !isNumber;
         }
         else if (level.quote === '"' || isMath(level)) {
@@ -753,20 +754,20 @@ const readOn = (r, text) => {
         }
         else if (c === '$') {
             found = matchAt(escapeString, text, at);
-            r.lost = found === null && (isNested(r) || !matches(/[ \\t\\n;&|)]/, next));
+            r.lost = found === null && (isNested(r) || !matches(/[ \t\n;&|)]/, next));
             level.wordIsQuoted ||= found !== null;
             add(found?.[0] ?? c, found?.[0].length ?? 1);
         }
-        else if (c === '\\\\') {
+        else if (c === '\\') {
             r.lost =
-                next === '' || (next === '\\\\' && !matches(/[\\w"]/, text[at + 2] ?? ''));
+                next === '' || (next === '\\' && !matches(/[\w"]/, text[at + 2] ?? ''));
             level.wordIsQuoted = true;
             add(c + next, 2);
         }
-        else if (c === ' ' || c === '\\t' || c === '\\n') {
+        else if (c === ' ' || c === '\t' || c === '\n') {
             endWord(r, level);
             at++;
-            if (c === '\\n') {
+            if (c === '\n') {
                 endPipeline(r, level);
                 level.atStart = level.test === undefined;
                 r.lost ||= r.due !== undefined && r.due.depth !== levels.length;
@@ -779,8 +780,8 @@ const readOn = (r, text) => {
             r.lost = r.inComment
                 ? isNested(r) ||
                     level.test !== undefined ||
-                    !matches(/[ \\t\\n;]/, r.last)
-                : !matches(/[\\w./'"=:,-]/, r.last);
+                    !matches(/[ \t\n;]/, r.last)
+                : !matches(/[\w./'"=:,-]/, r.last);
             if (!r.inComment) {
                 add(c, 1);
             }
@@ -788,7 +789,7 @@ const readOn = (r, text) => {
         else if (c === '[') {
             found = matchAt(plainBrackets, text, at);
             const { word = '' } = level;
-            const isIndex = word.length > 200 || matches(/^[{\\0]*[\\w\\u0080-\\uffff]+(?:\\[|$)/, word);
+            const isIndex = word.length > 200 || matches(/^[{\0]*[\w\u0080-\uffff]+(?:\[|$)/, word);
             r.lost = found === null && isIndex;
             r.readsAgain ||=
                 isIndex &&
@@ -803,7 +804,7 @@ const readOn = (r, text) => {
             r.lost = true;
         }
         else if (c === '(' && next === ')' && level.atStart) {
-            r.lost = level.wordIsQuoted || !matches(/^[\\w-]+$/, level.word ?? '');
+            r.lost = level.wordIsQuoted || !matches(/^[\w-]+$/, level.word ?? '');
             level.word = undefined;
             at += 2;
         }
@@ -812,7 +813,7 @@ const readOn = (r, text) => {
                 level.word !== undefined ||
                     (c === '(' ? !level.atStart : text[at + 2] === '(');
             enterGroup(r);
-            add(c === '(' ? '\\0' : '/', next === '(' ? 2 : 1);
+            add(c === '(' ? '\0' : '/', next === '(' ? 2 : 1);
             levels[levels.length] = newLevel(c === '<' ? '$' : c === '>' ? c : next === '(' ? '((' : '(');
         }
         else if (c === ')') {
@@ -820,7 +821,7 @@ const readOn = (r, text) => {
             r.lost ||=
                 levels.length === 1 ||
                     r.due?.depth === levels.length ||
-                    (level.opener === '(' && !matches(/[ \\t\\n;&|)<>]/, next));
+                    (level.opener === '(' && !matches(/[ \t\n;&|)<>]/, next));
             levels.length -= r.lost ? 0 : 1;
             innermost(r).runsInput ||= matches(/[(>]/, level.opener) && r.sawRunner;
             at++;
@@ -871,20 +872,20 @@ const readOn = (r, text) => {
     r.place = r.lost ? r.place : start + text.length;
 };
 const endsBody = (value, here) => {
-    const whole = apply(replaceAll, value + "'", ['\\r', '']);
-    const lines = apply(split, whole, ['\\n']);
+    const whole = apply(replaceAll, value + "'", ['\r', '']);
+    const lines = apply(split, whole, ['\n']);
     for (let i = 1; i < lines.length; i++) {
         const line = here.tabs || here.nested ? withoutTabs(lines[i]) : lines[i];
         if (line === here.end ||
             (here.nested &&
                 (apply(indexOf, line, [here.end]) === 0 ||
-                    matches(/\\\\$/, lines[i - 1])))) {
+                    matches(/\\$/, lines[i - 1])))) {
             return true;
         }
     }
     return false;
 };
-const unknownText = (r) => apply(replaceAll, apply(stringSlice, r.script, [r.place > 0 ? r.place - 1 : 0]), ['\\\\\\n', '']);
+const unknownText = (r) => apply(replaceAll, apply(stringSlice, r.script, [r.place > 0 ? r.place - 1 : 0]), ['\\\n', '']);
 const mayDoMath = (r) => {
     let text = unknownText(r);
     for (let i = 0; i < r.levels.length; i++) {
@@ -894,11 +895,11 @@ const mayDoMath = (r) => {
         }
         text += (level.test === undefined ? ' ' : '[[') + (level.word ?? '');
     }
-    return (matches(/\\(\\(|\\$\\[/, text) ||
+    return (matches(/\(\(|\$\[/, text) ||
         (has(text, '[[') && matches(numericWord, r.joined)));
 };
 const mayBeCommand = (before, hereWords) => {
-    const lineAt = apply(lastIndexOf, before, ['\\n']);
+    const lineAt = apply(lastIndexOf, before, ['\n']);
     const line = apply(stringTrim, apply(stringSlice, before, [lineAt + 1]), []);
     return (has(hereWords, '<<') &&
         (matches(beforeCommand, line) ||
@@ -943,10 +944,10 @@ const isInSecondBody = ({ levels }) => {
 const refusalAt = (r, value, before, isMathAhead) => {
     const level = innermost(r);
     const { quote: open, word } = level;
-    const hasNewline = matches(/\\n/, value);
+    const hasNewline = matches(/\n/, value);
     const isRead = !r.lost && r.body === undefined;
     if ((!isRead || open === '"') &&
-        matches(/\\$(?:\\\\\\n)*$/, isRead ? word : before)) {
+        matches(/\$(?:\\\n)*$/, isRead ? word : before)) {
         return AFTER_DOLLAR;
     }
     if (!r.lost && isMath(level)) {
@@ -957,17 +958,17 @@ const refusalAt = (r, value, before, isMathAhead) => {
     }
     if (!r.lost && r.body !== undefined) {
         return endsBody(value, r.body) ||
-            (r.body.expands && matches(/[$\\x60\\\\]/, value))
+            (r.body.expands && matches(/[$\x60\\]/, value))
             ? NOT_SAFE_HERE
             : undefined;
     }
     const opensInner = word !== undefined &&
         (opensHere(word) ||
             matches(opensTest, word) ||
-            matches(/\\$\\(\\(|\\$\\[/, word));
+            matches(/\$\(\(|\$\[/, word));
     if (!r.lost && open === '' && !opensInner) {
         return (hasNewline && (r.inComment || r.due !== undefined)) ||
-            (matches(/[$\\x60\\\\\\n]/, value) && isInSecondBody(r))
+            (matches(/[$\x60\\\n]/, value) && isInSecondBody(r))
             ? NOT_SAFE_HERE
             : undefined;
     }
@@ -975,19 +976,19 @@ const refusalAt = (r, value, before, isMathAhead) => {
         open === '"' &&
         !matches(riskyStart, apply(replace, word, [closedQuotes, '$1']))) {
         return value !== '$' &&
-            matches(/["$\\x60\\n\\r\\u2028\\u2029]|\\\\(?![A-Za-z0-9.])/, value)
+            matches(/["$\x60\n\r\u2028\u2029]|\\(?![A-Za-z0-9.])/, value)
             ? IN_OWN_QUOTES
             : undefined;
     }
     const mayEndBody = value !== '' &&
         has(r.joined, '<<') &&
-        (has(r.joined, value + '\\n') || has(r.joined, value + "'"));
+        (has(r.joined, value + '\n') || has(r.joined, value + "'"));
     if (!r.lost) {
         return matches(plainText, value) &&
             !mayEndBody &&
             (matches(bareNumber, value) ||
-                !(matches(opensTest, word) || matches(/\\$\\(\\(|\\$\\[/, word))) &&
-            !(matches(assigns, value) && matches(/\\(\\(|\\$\\[/, word))
+                !(matches(opensTest, word) || matches(/\$\(\(|\$\[/, word))) &&
+            !(matches(assigns, value) && matches(/\(\(|\$\[/, word))
             ? undefined
             : IN_OWN_QUOTES;
     }
@@ -996,7 +997,7 @@ const refusalAt = (r, value, before, isMathAhead) => {
     return matches(isMathAhead || isInIndex ? bareNumber : plainText, value) &&
         !mayEndBody &&
         !has(value, ':F') &&
-        !matches(takesNoValue, apply(replaceAll, before, ['\\\\\\n', '']))
+        !matches(takesNoValue, apply(replaceAll, before, ['\\\n', '']))
         ? undefined
         : UNKNOWN_SYNTAX;
 };
@@ -1016,7 +1017,7 @@ const checkPlaces = (parts, settings) => {
         levels: newList(),
         lost: powershell,
         script,
-        joined: apply(replaceAll, script, ['\\\\\\n', '']) + '\\n',
+        joined: apply(replaceAll, script, ['\\\n', '']) + '\n',
         place: 0,
         readsAgain: false,
         expandsAgain: false,
@@ -1028,7 +1029,7 @@ const checkPlaces = (parts, settings) => {
         due: undefined,
         body: undefined,
         line: '',
-        last: '\\n',
+        last: '\n',
     };
     const tested = newList();
     r.levels[0] = newLevel('');
@@ -1055,7 +1056,7 @@ const checkPlaces = (parts, settings) => {
             readOn(r, unread);
             if (r.lost) {
                 isMathAhead ??= mayDoMath(r);
-                hereWords ??= apply(replace, apply(replace, r.joined, [/['"\\\\$]|<<</g, '']), [/<<-?[ \\t]*/g, '<<']);
+                hereWords ??= apply(replace, apply(replace, r.joined, [/['"\\$]|<<</g, '']), [/<<-?[ \t]*/g, '<<']);
                 if (!matches(bareNumber, part.text) &&
                     (r.endedEarly || mayBeCommand(unread, hereWords))) {
                     return [part, unknownSyntax()];
@@ -1080,13 +1081,13 @@ const checkPlaces = (parts, settings) => {
                 r.line += '%';
             }
             else if (!r.inComment) {
-                level.word = (level.word ?? '') + '\\0';
+                level.word = (level.word ?? '') + '\0';
                 level.wordIsQuoted = true;
                 r.last = "'";
             }
         }
     }
-    readOn(r, unread + '\\n');
+    readOn(r, unread + '\n');
     for (let i = 0; i < tested.length; i++) {
         const { part, level, words, at } = tested[i];
         if (matches(plainNumber, part.text)) {
@@ -1100,29 +1101,29 @@ const checkPlaces = (parts, settings) => {
             return [part, unknownSyntax()];
         }
     }
-    const unknown = r.lost ? unknownText(r) + '\\n' : '';
-    let readsAgain = r.readsAgain || matches(/\\(\\(|\\[|\\$\\{|:F/, unknown);
-    let expandsAgain = r.expandsAgain || matches(/>&(?![ \\t]*[\\w./-]+[ \\t\\n;&|)<>\\x60])/, unknown);
+    const unknown = r.lost ? unknownText(r) + '\n' : '';
+    let readsAgain = r.readsAgain || matches(/\(\(|\[|\$\{|:F/, unknown);
+    let expandsAgain = r.expandsAgain || matches(/>&(?![ \t]*[\w./-]+[ \t\n;&|)<>\x60])/, unknown);
     for (let i = 0; r.lost && i < r.levels.length; i++) {
         const level = r.levels[i];
         readsAgain ||= isMath(level) || level.test !== undefined;
         expandsAgain ||= level.isBothStreams;
     }
-    let runsText = r.runsText || matches(/@[PE]\\}|\\$\\{\\(|\\$\\{?[=^]*~/, unknown);
+    let runsText = r.runsText || matches(/@[PE]\}|\$\{\(|\$\{?[=^]*~/, unknown);
     if (has(unknown, '$')) {
-        const lines = apply(split, r.joined, ['\\n']);
+        const lines = apply(split, r.joined, ['\n']);
         for (let i = 0; i < lines.length; i++) {
             runsText ||=
                 matches(opensExpandingBody, lines[i]) && namesRunner(lines[i]);
         }
     }
-    let hasIndex = matches(/[^ \\t\\n;&|[]\\[|\\[[^ \\t\\n[]/, r.joined);
+    let hasIndex = matches(/[^ \t\n;&|[]\[|\[[^ \t\n[]/, r.joined);
     let startsBracket = false;
     for (let i = 0; i < parts.length + settings.length; i++) {
         const { kind, text } = i < parts.length ? parts[i] : settings[i - parts.length];
         hasIndex ||=
             kind === 'value' &&
-                (matches(/(?:^|[^ \\t\\n])\\[|\\[(?![\\w .,:/#@-]*\\])/, text) ||
+                (matches(/(?:^|[^ \t\n])\[|\[(?![\w .,:/#@-]*\])/, text) ||
                     matches(codedCharacter, text));
         startsBracket ||= kind === 'value' && matches(/^[({[]/, text);
     }
@@ -1132,7 +1133,7 @@ const checkPlaces = (parts, settings) => {
         if (part.kind === 'value' &&
             ((readsAgain &&
                 hasIndex &&
-                (matches(/\\$(?![ \\t\\n|)0-9]|$)|\\x60|[<>]['"\\\\{(]/, part.text) ||
+                (matches(/\$(?![ \t\n|)0-9]|$)|\x60|[<>]['"\\{(]/, part.text) ||
                     matches(codedCharacter, part.text) ||
                     (matches(/[$<>]$/, part.text) &&
                         (startsBracket || matches(/^[([]/, next))))) ||
@@ -1215,7 +1216,7 @@ const piece = (v, soFar, after) => {
         return words;
     }
     if (v instanceof ShellOutput) {
-        return quoted(apply(replace, v.stdout, [/\\n$/, '']), soFar);
+        return quoted(apply(replace, v.stdout, [/\n$/, '']), soFar);
     }
     if (typeof v === 'object' && hasOwn(v, 'raw')) {
         const { raw } = v;
@@ -1223,7 +1224,7 @@ const piece = (v, soFar, after) => {
             soFar.shape += raw;
             soFar.script += raw;
             soFar.breaksOut = undefined;
-            const inside = apply(replaceAll, apply(stringSlice, raw, [1, -1]), ["'\\\\''", "'"]);
+            const inside = apply(replaceAll, apply(stringSlice, raw, [1, -1]), ["'\\''", "'"]);
             if (raw === posixQuote(inside)) {
                 addPart(soFar, 'value', inside);
             }
@@ -1236,7 +1237,7 @@ const piece = (v, soFar, after) => {
     return quoted(v, soFar);
 };
 const lift = (s) => apply(replace, BuiltinString(s), [
-    /\\\\\\\\|\\\\(\\$\\{|\`)/g,
+    /\\\\|\\(\$\{|`)/g,
     (m, g) => (g === undefined ? m : g),
 ]);
 const rawOf = (strings) => {
@@ -1271,25 +1272,25 @@ const render = (strings, values) => {
     const refusal = (i, word) => {
         let before = text(0);
         for (let j = 1; j <= i; j++) {
-            before += '\${}' + text(j);
+            before += '${}' + text(j);
         }
         let after = text(i + 1);
         for (let j = i + 2; j <= values.length; j++) {
-            after += '\${}' + text(j);
+            after += '${}' + text(j);
         }
         const place = jsonStringify((before.length > SHOWN_EACH_SIDE ? '...' : '') +
             apply(stringSlice, before, [-SHOWN_EACH_SIDE]) +
-            '\${?}' +
+            '${?}' +
             apply(stringSlice, after, [0, SHOWN_EACH_SIDE]) +
             (after.length > SHOWN_EACH_SIDE ? '...' : ''));
-        noteRefusedValue(kindOf(word.why), 'the \${?} in ' + place);
+        noteRefusedValue(kindOf(word.why), 'the ${?} in ' + place);
         return new BuiltinError('$ did not run this command: ' +
             (word.path === '' ? '' : 'item ' + word.path + ' of ') +
-            '\${} value ' +
+            '${} value ' +
             (i + 1) +
             ' of ' +
             values.length +
-            ' (the \${?} in ' +
+            ' (the ${?} in ' +
             place +
             ') is ' +
             word.why);
@@ -1468,7 +1469,7 @@ const start = (raw, command, timeout, parts) => {
         return name === 'text'
             ? text
             : name === 'lines'
-                ? apply(split, text, ['\\n'])
+                ? apply(split, text, ['\n'])
                 : parse(text, whole !== undefined ? !whole.capped : out.truncated !== true);
     };
     const reader = (name) => defineProperty(p, name, {

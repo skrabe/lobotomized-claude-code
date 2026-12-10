@@ -4,11 +4,11 @@ description: >-
   claude-api skill reference file (Message Batches API reference — Python)
   inlined as <doc> or extracted for the model to Read when the skill's Reading
   Guide points to it.
-ccVersion: 2.1.322
+ccVersion: 2.1.340
 -->
 # Message Batches API - Python
 
-The Batches API (\`POST /v1/messages/batches\`) processes Messages API requests asynchronously at 50% of standard prices.
+The Batches API (`POST /v1/messages/batches`) processes Messages API requests asynchronously at 50% of standard prices.
 
 ## Key Facts
 
@@ -16,13 +16,13 @@ The Batches API (\`POST /v1/messages/batches\`) processes Messages API requests 
 - Most batches complete within 1 hour; maximum 24 hours
 - Results available for 29 days after creation
 - 50% cost reduction on all token usage
-- Most Messages API features supported (vision, tools, caching, etc.); a batch request can't set \`stream\`, \`speed\`, \`fallbacks\` or \`max_tokens: 0\`
+- Most Messages API features supported (vision, tools, caching, etc.); a batch request can't set `stream`, `speed`, `fallbacks` or `max_tokens: 0`
 
 ---
 
 ## Create a Batch
 
-\`\`\`python
+```python
 import anthropic
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
 from anthropic.types.messages.batch_create_params import Request
@@ -52,13 +52,13 @@ message_batch = client.messages.batches.create(
 
 print(f"Batch ID: {message_batch.id}")
 print(f"Status: {message_batch.processing_status}")
-\`\`\`
+```
 
 ---
 
 ## Poll for Completion
 
-\`\`\`python
+```python
 import time
 
 while True:
@@ -71,15 +71,15 @@ while True:
 print("Batch complete!")
 print(f"Succeeded: {batch.request_counts.succeeded}")
 print(f"Errored: {batch.request_counts.errored}")
-\`\`\`
+```
 
 ---
 
 ## Retrieve Results
 
-> **Note:** Examples below use \`match/case\` syntax, requiring Python 3.10+. For earlier versions, use \`if/elif\` chains instead.
+> **Note:** Examples below use `match/case` syntax, requiring Python 3.10+. For earlier versions, use `if/elif` chains instead.
 
-\`\`\`python
+```python
 for result in client.messages.batches.results(message_batch.id):
     match result.result.type:
         case "succeeded":
@@ -87,7 +87,8 @@ for result in client.messages.batches.results(message_batch.id):
             text = next((b.text for b in msg.content if b.type == "text"), "")
             print(f"[{result.custom_id}] {text[:100]}")
         case "errored":
-            if result.result.error.type == "invalid_request":
+            api_error = result.result.error.error
+            if api_error.type == "invalid_request_error":
                 print(f"[{result.custom_id}] Validation error - fix request and retry")
             else:
                 print(f"[{result.custom_id}] Server error - safe to retry")
@@ -95,35 +96,35 @@ for result in client.messages.batches.results(message_batch.id):
             print(f"[{result.custom_id}] Canceled")
         case "expired":
             print(f"[{result.custom_id}] Expired - resubmit")
-\`\`\`
+```
 
 ---
 
 ## Cancel a Batch
 
-\`\`\`python
+```python
 cancelled = client.messages.batches.cancel(message_batch.id)
 print(f"Status: {cancelled.processing_status}")  # "canceling"
-\`\`\`
+```
 
 ---
 
 ## List Batches (auto-pagination)
 
-Iterating the return value of any \`list()\` call auto-paginates across all pages - do not index into \`.data\` if you want the full set:
+Iterating the return value of any `list()` call auto-paginates across all pages - do not index into `.data` if you want the full set:
 
-\`\`\`python
+```python
 for batch in client.messages.batches.list(limit=20):
     print(batch.id, batch.processing_status)
-\`\`\`
+```
 
-For manual control, use \`first_page.has_next_page()\` / \`first_page.get_next_page()\` / \`first_page.next_page_info()\`; \`first_page.data\` holds the current page's items and \`first_page.last_id\` is the cursor.
+For manual control, use `first_page.has_next_page()` / `first_page.get_next_page()` / `first_page.next_page_info()`; `first_page.data` holds the current page's items and `first_page.last_id` is the cursor.
 
 ---
 
 ## Batch with Prompt Caching
 
-\`\`\`python
+```python
 shared_system = [
     {"type": "text", "text": "You are a literary analyst."},
     {
@@ -147,13 +148,13 @@ message_batch = client.messages.batches.create(
         for i, question in enumerate(questions)
     ]
 )
-\`\`\`
+```
 
 ---
 
 ## Full End-to-End Example
 
-\`\`\`python
+```python
 import anthropic
 import time
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
@@ -205,4 +206,4 @@ for result in client.messages.batches.results(batch.id):
 
 for custom_id, classification in sorted(results.items()):
     print(f"{custom_id}: {classification}")
-\`\`\`
+```

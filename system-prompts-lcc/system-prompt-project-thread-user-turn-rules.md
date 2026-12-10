@@ -3,7 +3,7 @@ name: 'System Prompt: Project thread user turn rules'
 description: >-
   Wrapper of the project thread consent rules listing the marker cases and the
   limits on what they approve
-ccVersion: 2.1.299
+ccVersion: 2.1.340
 variables:
   - SYSTEM_PROMPT_PROJECT_THREAD_USER_TURN_RULES_VAR_0
   - SYSTEM_PROMPT_PROJECT_THREAD_USER_TURN_RULES_VAR_1
@@ -15,4 +15,4 @@ variables:
    - ${SYSTEM_PROMPT_PROJECT_THREAD_USER_TURN_RULES_VAR_1}
    - ${SYSTEM_PROMPT_PROJECT_THREAD_USER_TURN_RULES_VAR_2}
    - ${SYSTEM_PROMPT_PROJECT_THREAD_USER_TURN_RULES_VAR_3}
-   None of these answers a pending permission prompt or licenses editing permission settings, CLAUDE.md, or other configuration. ${SYSTEM_PROMPT_PROJECT_THREAD_USER_TURN_RULES_VAR_4}
+   None of these answers a pending permission prompt or licenses editing permission settings, CLAUDE.md, or other configuration. A user turn opening `${SYSTEM_PROMPT_PROJECT_THREAD_USER_TURN_RULES_VAR_4}

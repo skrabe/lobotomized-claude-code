@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Tool use reference — Java) inlined as <doc>
   or extracted for the model to Read when the skill's Reading Guide points to
   it.
-ccVersion: 2.1.326
+ccVersion: 2.1.340
 -->
 # Tool Use - Java
 
@@ -13,11 +13,11 @@ For conceptual overview (tool definitions, tool choice, tips), see [shared/tool-
 
 ## Tool Use (Beta)
 
-The Java SDK supports beta tool use with annotated classes. Tool classes implement \`Supplier<String>\` for automatic execution via \`BetaToolRunner\`.
+The Java SDK supports beta tool use with annotated classes. Tool classes implement `Supplier<String>` for automatic execution via `BetaToolRunner`.
 
 ### Tool Runner (automatic loop)
 
-\`\`\`java
+```java
 import com.anthropic.models.beta.messages.MessageCreateParams;
 import com.anthropic.models.beta.messages.BetaMessage;
 import com.anthropic.helpers.BetaToolRunner;
@@ -48,13 +48,13 @@ BetaToolRunner toolRunner = client.beta().messages().toolRunner(
 for (BetaMessage message : toolRunner) {
     System.out.println(message);
 }
-\`\`\`
+```
 
 ### Memory Tool
 
-The Java SDK provides \`BetaMemoryToolHandler\` for implementing the memory tool backend. You supply a handler that manages file storage, and the \`BetaToolRunner\` handles memory tool calls automatically.
+The Java SDK provides `BetaMemoryToolHandler` for implementing the memory tool backend. You supply a handler that manages file storage, and the `BetaToolRunner` handles memory tool calls automatically.
 
-\`\`\`java
+```java
 import com.anthropic.helpers.BetaMemoryToolHandler;
 import com.anthropic.helpers.BetaToolRunner;
 import com.anthropic.models.beta.messages.BetaMemoryTool20250818;
@@ -81,15 +81,15 @@ BetaToolRunner toolRunner = client.beta().messages().toolRunner(
 for (BetaMessage message : toolRunner) {
     System.out.println(message);
 }
-\`\`\`
+```
 
 See the [shared memory tool concepts](../../shared/tool-use-concepts.md) for more details on the memory tool.
 
 ### Non-Beta Tool Declaration (manual JSON schema)
 
-\`Tool.InputSchema.Properties\` is a freeform \`Map<String, JsonValue>\` wrapper - build property schemas via \`putAdditionalProperty\`. \`type: "object"\` is the default. The builder has a direct \`.addTool(Tool)\` overload that wraps in \`ToolUnion\` automatically.
+`Tool.InputSchema.Properties` is a freeform `Map<String, JsonValue>` wrapper - build property schemas via `putAdditionalProperty`. `type: "object"` is the default. The builder has a direct `.addTool(Tool)` overload that wraps in `ToolUnion` automatically.
 
-\`\`\`java
+```java
 import com.anthropic.core.JsonValue;
 import com.anthropic.models.messages.Tool;
 
@@ -110,15 +110,15 @@ MessageCreateParams params = MessageCreateParams.builder()
     .addTool(tool)
     .addUserMessage("Weather in Paris?")
     .build();
-\`\`\`
+```
 
-For manual tool loops, handle \`tool_use\` blocks in the response, send \`tool_result\` back, loop until \`stop_reason\` is \`"end_turn"\`. See [shared tool use concepts](../../shared/tool-use-concepts.md).
+For manual tool loops, handle `tool_use` blocks in the response, send `tool_result` back, loop until `stop_reason` is `"end_turn"`. See [shared tool use concepts](../../shared/tool-use-concepts.md).
 
-### Building \`MessageParam\` with Content Blocks (Tool Result Round-Trip)
+### Building `MessageParam` with Content Blocks (Tool Result Round-Trip)
 
-\`MessageParam\` is a union of \`UserMessageParam\`, \`AssistantMessageParam\` and \`SystemMessageParam\`, with no \`MessageParam.builder()\`. Build a user message from content blocks with \`MessageParam.ofUserOfContentBlockParams(List<ContentBlockParam>)\`:
+`MessageParam` is a union of `UserMessageParam`, `AssistantMessageParam` and `SystemMessageParam`, with no `MessageParam.builder()`. Build a user message from content blocks with `MessageParam.ofUserOfContentBlockParams(List<ContentBlockParam>)`:
 
-\`\`\`java
+```java
 import com.anthropic.models.messages.MessageParam;
 import com.anthropic.models.messages.ContentBlockParam;
 import com.anthropic.models.messages.ToolResultBlockParam;
@@ -131,15 +131,15 @@ List<ContentBlockParam> results = List.of(
 );
 
 MessageParam toolResultMsg = MessageParam.ofUserOfContentBlockParams(results);
-\`\`\`
+```
 
 ---
 
 ## Structured Output
 
-The class-based overload auto-derives the JSON schema from your POJO and gives you a typed \`.text()\` return - no manual schema, no manual parsing.
+The class-based overload auto-derives the JSON schema from your POJO and gives you a typed `.text()` return - no manual schema, no manual parsing.
 
-\`\`\`java
+```java
 import com.anthropic.models.messages.StructuredMessageCreateParams;
 
 record Book(String title, String author) {}
@@ -158,42 +158,43 @@ client.messages().create(params).content().stream()
         // typed.text() returns BookList, not String
         for (Book b : typed.text().books()) System.out.println(b.title());
     });
-\`\`\`
+```
 
-Supports Jackson annotations: \`@JsonPropertyDescription\`, \`@JsonIgnore\`, \`@ArraySchema(minItems=...)\`. Manual schema path: \`OutputConfig.builder().format(JsonOutputFormat.builder().schema(...).build())\`.
+Supports Jackson annotations: `@JsonPropertyDescription`, `@JsonIgnore`, `@ArraySchema(minItems=...)`. Manual schema path: `OutputConfig.builder().format(JsonOutputFormat.builder().schema(...).build())`.
 
 ---
 
 ## Anthropic-Defined Tools
 
-Version-suffixed types; \`name\`/\`type\` auto-set by builder. Direct \`.addTool()\` overloads exist for most tool types; where one is missing (newer or less-common tools - see the advisor note below), wrap via the union type's static factory: \`.addTool(BetaToolUnion.of<ToolName>(builder...build()))\`. Web search and code execution are server-executed; bash and text editor are client-executed (you handle the \`tool_use\` locally - see \`shared/tool-use-concepts.md\`).
+Version-suffixed types; `name`/`type` auto-set by builder, except the two tool search classes (see "Also available" below). Direct `.addTool()` overloads exist for most tool types; where one is missing, wrap via the union type's static factory: `.addTool(BetaToolUnion.of<ToolName>(builder...build()))`. Web search and code execution are server-executed; bash and text editor are client-executed (you handle the `tool_use` locally - see `shared/tool-use-concepts.md`).
 
-\`\`\`java
-import com.anthropic.models.messages.WebSearchTool20260209;
+```java
+import com.anthropic.models.messages.WebSearchTool20260318;
 import com.anthropic.models.messages.ToolBash20250124;
 import com.anthropic.models.messages.ToolTextEditor20250728;
 import com.anthropic.models.messages.CodeExecutionTool20260120;
 
-.addTool(WebSearchTool20260209.builder()
+.addTool(WebSearchTool20260318.builder()
     .maxUses(5L)                              // optional
     .allowedDomains(List.of("example.com"))   // optional
     .build())
 .addTool(ToolBash20250124.builder().build())
 .addTool(ToolTextEditor20250728.builder().build())
 .addTool(CodeExecutionTool20260120.builder().build())
-\`\`\`
+```
 
-Also available: \`WebFetchTool20260209\`, \`MemoryTool20250818\`, \`ToolSearchToolBm25_20251119\`. For the advisor tool, use \`BetaAdvisorTool20260301\` in the beta namespace with \`.addBeta("advisor-tool-2026-03-01")\` (server-side; advisor model >= executor model). There is no direct \`.addTool(BetaAdvisorTool20260301)\` overload on the beta builder - wrap it via the \`BetaToolUnion\` static factory for the advisor type; if \`javac\` rejects the specific factory method name, \`javap com.anthropic.models.beta.messages.BetaToolUnion | grep -i advisor\` shows the exact one.
+Also available: `WebFetchTool20260318` (`.useCache(false)` bypasses the cache), `MemoryTool20250818`, `ToolSearchToolBm25_20251119` (its builder needs `.type(ToolSearchToolBm25_20251119.Type.TOOL_SEARCH_TOOL_BM25_20251119)` before `.build()`, or `build()` throws; `ToolSearchToolRegex20251119`'s builder needs `.type(ToolSearchToolRegex20251119.Type.TOOL_SEARCH_TOOL_REGEX_20251119)` the same way). For the advisor tool, use `BetaAdvisorTool20260301` in the beta namespace with `.addBeta("advisor-tool-2026-03-01")` (server-side; advisor model >= executor model). Pass it straight to `.addTool(...)`.
 
 ### Beta namespace (MCP, compaction)
 
-For beta-only features use \`com.anthropic.models.beta.messages.*\` - class names have a \`Beta\` prefix AND live in the beta package. The beta \`MessageCreateParams.Builder\` has direct \`.addTool(BetaToolBash20250124)\` overloads AND \`.addMcpServer()\`:
+For beta-only features use `com.anthropic.models.beta.messages.*` - class names have a `Beta` prefix AND live in the beta package. The beta `MessageCreateParams.Builder` has direct `.addTool(BetaToolBash20250124)` overloads AND `.addMcpServer()`:
 
-\`\`\`java
+```java
 import com.anthropic.models.beta.messages.MessageCreateParams;
 import com.anthropic.models.beta.messages.BetaToolBash20250124;
 import com.anthropic.models.beta.messages.BetaCodeExecutionTool20260120;
 import com.anthropic.models.beta.messages.BetaRequestMcpServerUrlDefinition;
+import com.anthropic.models.beta.messages.BetaMcpToolset;
 
 MessageCreateParams params = MessageCreateParams.builder()
     .model("{{OPUS_ID}}")
@@ -205,17 +206,20 @@ MessageCreateParams params = MessageCreateParams.builder()
         .name("my-server")
         .url("https://example.com/mcp")
         .build())
+    .addTool(BetaMcpToolset.builder().mcpServerName("my-server").build())
     .addUserMessage("...")
     .build();
 
 client.beta().messages().create(params);
-\`\`\`
+```
 
-\`BetaTool*\` types are NOT interchangeable with non-beta \`Tool*\` - pick one namespace per request.
+The toolset's server name must match `addMcpServer`. For allowlist mode, add `.defaultConfig(BetaMcpToolDefaultConfig.builder().enabled(false).build())` and `.configs(BetaMcpToolset.Configs.builder().putAdditionalProperty("search_tickets", JsonValue.from(Map.of("enabled", true))).build())`; `Configs` is a freeform map keyed by tool name.
 
-**Reading server-tool blocks in the response:** \`ServerToolUseBlock\` has \`.id()\`, \`.name()\` (enum), and \`._input()\` returning raw \`JsonValue\` - there is NO typed \`.input()\`. For code execution results, unwrap two levels:
+`BetaTool*` types are NOT interchangeable with non-beta `Tool*` - pick one namespace per request.
 
-\`\`\`java
+**Reading server-tool blocks in the response:** `ServerToolUseBlock` has `.id()`, `.name()` (enum), and `._input()` returning raw `JsonValue` - there is NO typed `.input()`. For code execution results, unwrap two levels:
+
+```java
 for (ContentBlock block : response.content()) {
     block.serverToolUse().ifPresent(stu -> {
         System.out.println("tool: " + stu.name() + " input: " + stu._input());
@@ -228,7 +232,122 @@ for (ContentBlock block : response.content()) {
         });
     });
 }
-\`\`\`
+```
+
+**Reading bash code execution results:** Code execution returns `bashCodeExecutionToolResult()` blocks, or `codeExecutionToolResult()` blocks when another tool in the request lists code execution in its allowed callers (as `web_search_20260209` and later do by default). Bash blocks hold the exit code and any files Claude wrote. Download a file with `client.files().download(fileId)`.
+
+```java
+import com.anthropic.core.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+
+List<String> fileIds = new ArrayList<>();
+for (ContentBlock block : response.content()) {
+    block.bashCodeExecutionToolResult().ifPresent(r ->
+        r.content().bashCodeExecutionResultBlock().ifPresent(result -> {
+            System.out.println("stdout: " + result.stdout());
+            System.out.println("exit: " + result.returnCode());
+            result.content().forEach(output -> fileIds.add(output.fileId()));
+        }));
+}
+for (String fileId : fileIds) {
+    try (HttpResponse file = client.files().download(fileId)) {
+        Files.copy(file.body(), Path.of(fileId), StandardCopyOption.REPLACE_EXISTING);
+    }
+}
+```
+
+### Agent Skills and Containers
+
+`.container(...)` takes a `ContainerParams` to load skills, and on a later request the same `ContainerParams` with the container's `.id(...)`. Without skills, it takes the `String` id, as on a `pause_turn` continuation. Both are non-beta.
+
+```java
+import com.anthropic.models.messages.CodeExecutionTool20260521;
+import com.anthropic.models.messages.ContainerParams;
+import com.anthropic.models.messages.Message;
+import com.anthropic.models.messages.MessageCreateParams;
+import com.anthropic.models.messages.SkillParams;
+
+SkillParams skill = SkillParams.builder()
+    .type(SkillParams.Type.ANTHROPIC)
+    .skillId("pptx")
+    .version("latest")
+    .build();
+
+MessageCreateParams.Builder params = MessageCreateParams.builder()
+    .model("{{OPUS_ID}}")
+    .maxTokens(16000L)
+    .container(ContainerParams.builder().addSkill(skill).build())
+    .addTool(CodeExecutionTool20260521.builder().build())
+    .addUserMessage("Create a 3-slide presentation on X");
+
+Message response = client.messages().create(params.build());
+
+// Continue on the same container:
+response.container().ifPresent(c -> params.container(ContainerParams.builder().id(c.id()).addSkill(skill).build()));
+params.addMessage(response);
+params.addUserMessage("Add a fourth slide");
+```
+
+### Custom Tool Options and Reading Tool Input
+
+`.addAllowedCaller(...)` and `.addInputExample(...)` are non-beta `Tool` builder methods. A `Tool.InputExample` is a freeform map built with `putAdditionalProperty`. Declare `CodeExecutionTool20260120` beside a tool that sets allowed callers.
+
+```java
+Tool lookupTool = Tool.builder()
+    .name("lookup_order")
+    .description("Look up an order by id. Returns it as JSON.")
+    .inputSchema(Tool.InputSchema.builder()
+        .properties(JsonValue.from(Map.of("order_id", Map.of("type", "string"))))
+        .addRequired("order_id")
+        .build())
+    .addAllowedCaller(Tool.AllowedCaller.CODE_EXECUTION_20260120)
+    .addInputExample(Tool.InputExample.builder()
+        .putAdditionalProperty("order_id", JsonValue.from("A-1001"))
+        .build())
+    .build();
+```
+
+Non-beta `ToolUseBlock` and `ServerToolUseBlock` have no typed `.input()`: `._input()` returns a `JsonValue`, and `convert` turns it into a map, a record, or a class with `@JsonProperty` on its fields. A plain class with public fields throws `Unrecognized field`.
+
+```java
+block.toolUse().ifPresent(use -> {
+    Map<?, ?> input = use._input().convert(Map.class);
+    System.out.println(use.name() + " " + input.get("order_id"));
+});
+```
+
+### Denying a Tool Call in the Tool Runner
+
+For human approval, use a manual loop: call `client.messages().create(...)`, run each `tool_use` yourself, and send back a `tool_result` for each (`shared/tool-use-concepts.md` -> Manual Agentic Loop). If you already use the tool runner, check each call inside the loop and call `runner.setNextParams(...)` before the next iteration. The runner then doesn't run the tools from that message or append anything, so add the assistant message and a `tool_result` for every `tool_use` in it: one denial stops every call in that message. The runner doesn't carry the container forward on this path, so in a run with code execution also add `.container(...)` with the id from `message.container()`. `ToolRunnerCreateParams.builder().maxIterations(...)` bounds the loop.
+
+```java
+import com.anthropic.models.beta.messages.BetaContentBlockParam;
+import com.anthropic.models.beta.messages.BetaToolResultBlockParam;
+import com.anthropic.models.beta.messages.BetaToolUseBlock;
+
+for (BetaMessage message : runner) {
+    List<BetaToolUseBlock> calls = new ArrayList<>();
+    message.content().forEach(block -> block.toolUse().ifPresent(calls::add));
+    if (calls.stream().allMatch(use -> approved(use.name()))) {
+        continue; // the runner runs the tools, or the loop ends
+    }
+    List<BetaContentBlockParam> denials = new ArrayList<>();
+    for (BetaToolUseBlock use : calls) {
+        denials.add(BetaContentBlockParam.ofToolResult(BetaToolResultBlockParam.builder()
+            .toolUseId(use.id())
+            .content("user declined")
+            .isError(true)
+            .build()));
+    }
+    runner.setNextParams(runner.params().toBuilder()
+        .addMessage(message)
+        .addUserMessageOfContentBlockParams(denials)
+        .build());
+}
+```
 
 ---
 

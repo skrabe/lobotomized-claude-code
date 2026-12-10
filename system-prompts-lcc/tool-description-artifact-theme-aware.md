@@ -1,12 +1,10 @@
 <!--
 name: 'Tool Description: Artifact Theme Aware'
 description: >-
-  Wiped 2026-09-02: the artifact-design skill, which the description mandates
-  loading before writing the file, carries the same three-state theme guidance
-  in full.
-ccVersion: 2.1.284
+  Artifact page-contract theming rules for data-theme, prefers-color-scheme, and
+  :root tokens
+ccVersion: 2.1.340
 -->
-
 **Theme-aware**: The page renders in the viewer's theme, which has three states: an explicit choice sets `data-theme="dark"` or `data-theme="light"` on the root element, and the default "system" setting sets nothing, so for most viewers only `prefers-color-scheme` tells light from dark. Define every color as a token, in this shape (token names and count are the design's own):
 ```css
 :root { --bg: …; --fg: …; --accent: … }  /* every token, light values */
@@ -15,3 +13,5 @@ ccVersion: 2.1.284
 body { background: var(--bg); color: var(--fg) }
 ```
 Every token gets its first definition on bare `:root`; the two dark blocks only redefine tokens, and their `color-scheme: dark` makes form controls and scrollbars follow. No color has its only definition inside a media or `[data-theme]` block, and no component rule uses a literal color that reads in one theme only. `body` keeps that explicit token background: the viewer paints its own ground behind the page, so a transparent body shows the host's theme instead. A dark-first design mirrors the whole shape, selectors included: dark values and `color-scheme: dark` on bare `:root` (the skeleton pins `light` there), light values and `color-scheme: light` under `(prefers-color-scheme: light)` guarded `:root:not([data-theme="dark"])` and again under `:root[data-theme="light"]`. A design that deliberately commits to a single look may drop the two dark blocks but still sets the background and every color explicitly, plus `color-scheme: dark` on `:root` if that look is dark.
+
+**Icon** (on every first publish): Pass one short generic word as `icon` (e.g. `"chart"`, `"calendar"`, `"recipe"`) for the artifact's browser-tab icon — a plain signifier for what the page is, never a product or brand name, and never an emoji or markup. It stays the **same** for the life of an artifact, so on a redeploy (the same file path this session, or `url`) omit `icon` and the artifact keeps the one it has; pass a different one only when the user asks.

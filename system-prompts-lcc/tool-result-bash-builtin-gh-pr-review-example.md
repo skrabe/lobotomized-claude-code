@@ -4,8 +4,6 @@ description: >-
   Instead-of line in the built-in gh refusal for `gh pr review`: gh api
   ${}/pulls/<number>/reviews -f event=COMMENT -F body=@<text-file>  # or
   event=REQUEST_CHANGES
-ccVersion: 2.1.331
-variables:
-  - TOOL_RESULT_BASH_BUILTIN_GH_PR_REVIEW_EXAMPLE_VAR_0
+ccVersion: 2.1.340
 -->
-gh api ${TOOL_RESULT_BASH_BUILTIN_GH_PR_REVIEW_EXAMPLE_VAR_0}/pulls/<number>/reviews -f event=COMMENT -F body=@<text-file>  # or event=REQUEST_CHANGES
+gh api repos/{owner}/{repo}/pulls/<number>/reviews -f event=COMMENT -F body=@<text-file>  # or event=REQUEST_CHANGES

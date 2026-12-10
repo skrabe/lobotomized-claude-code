@@ -1,10 +1,9 @@
 <!--
-name: 'Tool Description: TaskList'
+name: "Tool Description: TaskList"
 description: List all tasks in the task list with status and ownership filters
-ccVersion: 2.1.141
+ccVersion: 2.1.340
 variables:
   - TOOL_DESCRIPTION_TASK_LIST_VAR_0
-  - TOOL_DESCRIPTION_TASK_LIST_VAR_1
   - TOOL_DESCRIPTION_TASK_LIST_VAR_2
 -->
 Use this tool to list all tasks in the task list.
@@ -20,7 +19,7 @@ ${TOOL_DESCRIPTION_TASK_LIST_VAR_0}- After completing a task, to check for newly
 ## Output
 
 Returns a summary of each task:
-${TOOL_DESCRIPTION_TASK_LIST_VAR_1}
+- **id**: Task identifier (use with TaskGet, TaskUpdate)
 - **subject**: Brief description of the task
 - **status**: 'pending', 'in_progress', or 'completed'
 - **owner**: Agent ID if assigned, empty if available

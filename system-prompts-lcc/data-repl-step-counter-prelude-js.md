@@ -4,7 +4,7 @@ description: >-
   Strict-mode JS prelude run in the REPL VM that installs the per-turn step
   budget, wall-clock, leftover and memory stops and throws their model-visible
   RangeError messages.
-ccVersion: 2.1.330
+ccVersion: 2.1.340
 variables:
   - DATA_REPL_STEP_COUNTER_PRELUDE_JS_VAR_0
   - DATA_REPL_STEP_COUNTER_PRELUDE_JS_VAR_1
@@ -14,12 +14,16 @@ variables:
   - DATA_REPL_STEP_COUNTER_PRELUDE_JS_VAR_5
   - DATA_REPL_STEP_COUNTER_PRELUDE_JS_VAR_6
   - DATA_REPL_STEP_COUNTER_PRELUDE_JS_VAR_7
+  - DATA_REPL_STEP_COUNTER_PRELUDE_JS_VAR_8
+  - DATA_REPL_STEP_COUNTER_PRELUDE_JS_VAR_9
 -->
 'use strict';
     const ${DATA_REPL_STEP_COUNTER_PRELUDE_JS_VAR_0} = (() => { try { return ((carried) => {
       const steps = carried.steps
       const markStop = carried.markStop
       const checkMemory = carried.checkMemory
+      const isInterrupted = carried.isInterrupted
+      let interrupted = false
       const BuiltinRangeError = RangeError
       const clock = Date.now
       const isLeftover = carried.isLeftover
@@ -49,6 +53,15 @@ variables:
         steps.memoryReadAt = now
         steps.memoryWasRead = false
         steps.memoryStopped = false
+        interrupted = false
+      }
+      // isInterrupted is the host's too: it reads the terminal for keys that stop a turn.
+      // Not in the turn's last second, when the engine's watchdog could end a check that holds keys.
+      const checkKeys = (now) => {
+        if (now - steps.deadline + steps.bound >= ${DATA_REPL_STEP_COUNTER_PRELUDE_JS_VAR_9} && steps.deadline - now >= 1000) {
+          try { interrupted = isInterrupted() === true } catch {}
+        }
+        return interrupted
       }
       // checkMemory is the host's too. A check that throws stops nothing.
       const isOverMemory = () => {
@@ -105,6 +118,10 @@ variables:
             steps.clockStops++
           }
           throw clockStop(steps.bound)
+        }
+        if (interrupted || (now >= steps.memoryReadAt && checkKeys(now))) {
+          steps.left = 0
+          throw stop(${DATA_REPL_STEP_COUNTER_PRELUDE_JS_VAR_8})
         }
         if (steps.memoryStopped || (now >= steps.memoryReadAt && isOverMemory())) {
           steps.left = 0

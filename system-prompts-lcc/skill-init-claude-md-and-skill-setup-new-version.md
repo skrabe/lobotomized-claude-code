@@ -4,7 +4,7 @@ description: >-
   A comprehensive onboarding flow for setting up CLAUDE.md and related
   skills/hooks in the current repository, including codebase exploration, user
   interviews, and iterative proposal refinement.
-ccVersion: 2.1.214
+ccVersion: 2.1.340
 variables:
   - IS_IMPORT_ENABLED_FN
   - IMPORT_OFFER_NOTE
@@ -99,7 +99,7 @@ Propose what fits. If the user gave a Q2 hint your proposal deviates from (e.g. 
 > • **[Artifact type: file/hook/skill/note]** — [one-line description]
 > • …
 
-Then call AskUserQuestion ("Does this look right?") with options like "Looks good — proceed" | "Drop the hook" | "Drop the skill". Don't use the \`preview\` field — the proposal is already in scrollback. The tool auto-adds an "Other" option for custom tweaks.
+Then call AskUserQuestion ("Does this look right?") with options like "Looks good — proceed" | "Drop the hook" | "Drop the skill". The tool auto-adds an "Other" option for custom tweaks.
 
 **Build the preference queue** from the accepted proposal. Each entry: {type: hook|skill|note, description, target file, any Phase-2-sourced details like the actual test/format command}. Phase 6 and Phase 7's hooks sub-bullet consume this queue; Phases 4/5 gate on the approved proposal's file bullets directly; Phase 7's GitHub-CLI and linting checks run regardless of queue contents.
 

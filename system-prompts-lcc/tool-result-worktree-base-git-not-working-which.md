@@ -1,8 +1,6 @@
 <!--
 name: 'Tool Result: Worktree base git not working, which'
 description: Clause saying git may not be working and git status may show which
-ccVersion: 2.1.299
-variables:
-  - TOOL_RESULT_WORKTREE_BASE_GIT_NOT_WORKING_WHICH_VAR_0
+ccVersion: 2.1.340
 -->
-or that ${TOOL_RESULT_WORKTREE_BASE_GIT_NOT_WORKING_WHICH_VAR_0} is not working. Running git status in this repository may show which.
+ failed, and its output is not shown. The fetch of the PR/MR succeeded, so it may be that FETCH_HEAD names no commit afterwards, or that the git that Claude Code runs (which may not be the one in your shell) is not working. Running git status in this repository may show which.

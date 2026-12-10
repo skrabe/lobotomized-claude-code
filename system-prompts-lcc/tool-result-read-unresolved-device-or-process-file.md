@@ -1,9 +1,6 @@
 <!--
 name: Read unresolved device or process file
 description: Error that a path cannot be told apart from a device or process file
-ccVersion: 2.1.310
-variables:
-  - TOOL_RESULT_READ_UNRESOLVED_DEVICE_OR_PROCESS_FILE_VAR_0
-  - TOOL_RESULT_READ_UNRESOLVED_DEVICE_OR_PROCESS_FILE_VAR_1
+ccVersion: 2.1.340
 -->
-${TOOL_RESULT_READ_UNRESOLVED_DEVICE_OR_PROCESS_FILE_VAR_0(TOOL_RESULT_READ_UNRESOLVED_DEVICE_OR_PROCESS_FILE_VAR_1)}, so it cannot be told apart from a device or process file that this tool does not read.
+ leads on disk could not be determined (a link or directory on the way could not be examined, or the links do not resolve), so it cannot be told apart from a device or process file that this tool does not read.

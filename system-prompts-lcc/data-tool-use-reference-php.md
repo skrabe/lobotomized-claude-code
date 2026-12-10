@@ -3,7 +3,7 @@ name: 'Data: Tool use reference — PHP'
 description: >-
   claude-api skill reference file (Tool use reference — PHP) inlined as <doc> or
   extracted for the model to Read when the skill's Reading Guide points to it.
-ccVersion: 2.1.326
+ccVersion: 2.1.340
 -->
 # Tool Use - PHP
 
@@ -14,10 +14,10 @@ For conceptual overview (tool definitions, tool choice, tips), see [shared/tool-
 
 ### Tool Runner (Beta)
 
-**Beta:** The PHP SDK provides a tool runner via \`$client->beta->messages->toolRunner()\`. Define tools with \`BetaRunnableTool\` - a definition array plus a \`run\` closure:
+**Beta:** The PHP SDK provides a tool runner via `$client->beta->messages->toolRunner()`. Define tools with `BetaRunnableTool` - a definition array plus a `run` closure:
 
-\`\`\`php
-use Anthropic\\Lib\\Tools\\BetaRunnableTool;
+```php
+use Anthropic\Lib\Tools\BetaRunnableTool;
 
 $weatherTool = new BetaRunnableTool(
     definition: [
@@ -50,14 +50,44 @@ foreach ($runner as $message) {
         }
     }
 }
-\`\`\`
+```
+
+### Denying a tool call in the runner
+
+For human approval, use the manual loop below. If you use the runner, it yields each assistant message before it runs that message's tools. To deny a call, push that message's role and content, then a user message holding one `tool_result` per tool call: the runner sends those and never calls `run`. Without the `tool_result` it runs the tool. Pass each message as its own argument. To replace the whole history instead, call `setMessagesParams(['messages' => $history])`; a bare list is a fatal error.
+
+```php
+$runner = $client->beta->messages->toolRunner(
+    maxTokens: 16000,
+    messages: [['role' => 'user', 'content' => 'Email the report to the team']],
+    model: '{{OPUS_ID}}',
+    tools: [$sendEmail],
+    maxIterations: 5,  // every request counts, denied turns included
+);
+
+foreach ($runner as $message) {
+    $toolUses = array_values(array_filter($message->content, fn ($block) => $block->type === 'tool_use'));
+    if ($toolUses === [] || userApproved($toolUses)) {
+        continue;  // the runner runs the tools, or the loop ends
+    }
+    $runner->pushMessages(
+        ['role' => 'assistant', 'content' => $message->content],
+        ['role' => 'user', 'content' => array_map(fn ($block) => [
+            'type' => 'tool_result',
+            'toolUseID' => $block->id,
+            'content' => 'user declined',
+            'isError' => true,
+        ], $toolUses)],
+    );
+}
+```
 
 ### Manual Loop
 
-Tools are passed as arrays. **The SDK uses camelCase keys** (\`inputSchema\`, \`toolUseID\`, \`stopReason\`) and auto-maps to the API's snake_case on the wire - since v0.5.0. See [shared tool use concepts](../../shared/tool-use-concepts.md) for the loop pattern.
+Tools are passed as arrays. **The SDK uses camelCase keys** (`inputSchema`, `toolUseID`, `stopReason`) and auto-maps to the API's snake_case on the wire - since v0.5.0. See [shared tool use concepts](../../shared/tool-use-concepts.md) for the loop pattern.
 
-\`\`\`php
-use Anthropic\\Messages\\ToolUseBlock;
+```php
+use Anthropic\Messages\ToolUseBlock;
 
 $tools = [
     [
@@ -116,9 +146,9 @@ foreach ($response->content as $block) {
         echo $block->text;
     }
 }
-\`\`\`
+```
 
-\`$block->type === 'tool_use'\` also works; \`instanceof ToolUseBlock\` narrows for PHPStan.
+`$block->type === 'tool_use'` also works; `instanceof ToolUseBlock` narrows for PHPStan.
 
 
 ---
@@ -127,12 +157,12 @@ foreach ($response->content as $block) {
 
 ### Using StructuredOutputModel (Recommended)
 
-Define a PHP class implementing \`StructuredOutputModel\` and pass it as \`outputConfig\`:
+Define a PHP class implementing `StructuredOutputModel` and pass it as `outputConfig`:
 
-\`\`\`php
-use Anthropic\\Lib\\Contracts\\StructuredOutputModel;
-use Anthropic\\Lib\\Concerns\\StructuredOutputModelTrait;
-use Anthropic\\Lib\\Attributes\\Constrained;
+```php
+use Anthropic\Lib\Contracts\StructuredOutputModel;
+use Anthropic\Lib\Concerns\StructuredOutputModelTrait;
+use Anthropic\Lib\Attributes\Constrained;
 
 class Person implements StructuredOutputModel
 {
@@ -155,13 +185,13 @@ $message = $client->messages->create(
 
 $person = $message->parsedOutput();  // Person instance
 echo $person->name;
-\`\`\`
+```
 
-Types are inferred from PHP type hints. Use \`#[Constrained(description: '...')]\` to add descriptions. Nullable properties (\`?string\`) become optional fields.
+Types are inferred from PHP type hints. Use `#[Constrained(description: '...')]` to add descriptions. Nullable properties (`?string`) become optional fields.
 
 ### Raw Schema
 
-\`\`\`php
+```php
 $message = $client->messages->create(
     model: '{{OPUS_ID}}',
     maxTokens: 16000,
@@ -190,16 +220,16 @@ foreach ($message->content as $block) {
         break;
     }
 }
-\`\`\`
+```
 
 ---
 
 ## Beta Features & Anthropic-Defined Tools
 
-**\`betas:\` is NOT a param on \`$client->messages->create()\`** - it only exists on the beta namespace. Use it for features that need an explicit opt-in header:
+**`betas:` is NOT a param on `$client->messages->create()`** - it only exists on the beta namespace. Use it for features that need an explicit opt-in header:
 
-\`\`\`php
-use Anthropic\\Beta\\Messages\\BetaRequestMCPServerURLDefinition;
+```php
+use Anthropic\Beta\Messages\BetaRequestMCPServerURLDefinition;
 
 $response = $client->beta->messages->create(
     model: '{{OPUS_ID}}',
@@ -213,11 +243,11 @@ $response = $client->beta->messages->create(
     betas: ['mcp-client-2025-11-20'],  // only valid on ->beta->messages
     messages: [['role' => 'user', 'content' => 'Use the MCP tools']],
 );
-\`\`\`
+```
 
 ### Task budgets
 
-\`\`\`php
+```php
 $response = $client->beta->messages->create(
     model: '{{OPUS_ID}}',
     maxTokens: 16000,
@@ -226,36 +256,42 @@ $response = $client->beta->messages->create(
     messages: [...],
     betas: ['task-budgets-2026-03-13'],
 );
-\`\`\`
+```
 
-### Cache diagnostics
+### Cache diagnostics (non-beta)
 
-Pass the previous response's \`id\` on the next request; print the \`diagnostics\` object on the response:
+Send `diagnostics` on every request: a null previous ID on the first, the previous response's `id` after that. Use `withPreviousMessageID()`: `DiagnosticsParam::with()` drops a null and sends `{}`, and before SDK 1.10.0 a plain array does the same. The result is on `$r2->diagnostics`; null there means no divergence was found.
 
-\`\`\`php
-$r2 = $client->beta->messages->create(
+```php
+use Anthropic\Messages\DiagnosticsParam;
+
+$r1 = $client->messages->create(
     model: '{{OPUS_ID}}', maxTokens: 1024,
-    diagnostics: ['previousMessageId' => $r1->id],
-    betas: ['cache-diagnosis-2026-04-07'],
+    diagnostics: (new DiagnosticsParam)->withPreviousMessageID(null),
     messages: [...],
 );
-\`\`\`
+$r2 = $client->messages->create(
+    model: '{{OPUS_ID}}', maxTokens: 1024,
+    diagnostics: (new DiagnosticsParam)->withPreviousMessageID($r1->id),
+    messages: [...],
+);
+```
 
-**Anthropic-defined tools** (bash, web_search, text_editor, code_execution) are GA and work on both paths. Of these, web_search and code_execution are server-executed; bash and text_editor are client-executed (you handle the \`tool_use\` locally) - \`Anthropic\\Messages\\ToolBash20250124\` / \`WebSearchTool20260209\` / \`ToolTextEditor20250728\` / \`CodeExecutionTool20260120\` for non-beta, \`Anthropic\\Beta\\Messages\\BetaToolBash20250124\` / \`BetaWebSearchTool20260209\` / \`BetaToolTextEditor20250728\` / \`BetaCodeExecutionTool20260120\` for beta. No \`betas:\` header needed for these.
+**Anthropic-defined tools** (bash, web_search, text_editor, code_execution) are GA and work on both paths. Of these, web_search and code_execution are server-executed; bash and text_editor are client-executed (you handle the `tool_use` locally) - `Anthropic\Messages\ToolBash20250124` / `WebSearchTool20260318` / `ToolTextEditor20250728` / `CodeExecutionTool20260120` for non-beta, `Anthropic\Beta\Messages\BetaToolBash20250124` / `BetaWebSearchTool20260318` / `BetaToolTextEditor20250728` / `BetaCodeExecutionTool20260120` for beta. No `betas:` header needed for these.
 
 ### Tool search (non-beta, server-side)
 
-\`\`\`php
+```php
 tools: [
     ['type' => 'tool_search_tool_regex_20251119', 'name' => 'tool_search_tool_regex'],
     ['name' => 'get_weather', 'description' => '...', 'inputSchema' => [...], 'deferLoading' => true],
     // ... other user tools with 'deferLoading' => true
 ],
-\`\`\`
+```
 
 ### Memory tool (non-beta, client-executed)
 
-Declare \`['type' => 'memory_20250818', 'name' => 'memory']\`. Handle the \`tool_use\` by reading/writing files under a fixed \`/memories\` directory. **Validate every model-supplied path**: resolve to its canonical form and verify it remains within the memory directory; reject traversal (\`..\`, symlinks) - see \`shared/tool-use-concepts.md\` § Client-Side Tools.
+Declare `['type' => 'memory_20250818', 'name' => 'memory']`. Handle the `tool_use` by reading/writing files under a fixed `/memories` directory. **Validate every model-supplied path**: resolve to its canonical form and verify it remains within the memory directory; reject traversal (`..`, symlinks) - see `shared/tool-use-concepts.md` § Client-Side Tools.
 
 ---
 

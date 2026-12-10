@@ -1,11 +1,8 @@
 <!--
-name: 'System reminder: REPL off, do not call REPL tools'
+name: 'System Reminder: REPL Off (Do Not Call REPL Tools)'
 description: >-
-  Reminder when REPL mode is taken out of a session: do not call the REPL/Poll
-  tools; calls are refused; disregard their descriptions.
-ccVersion: 2.1.318
-variables:
-  - SYSTEM_REMINDER_REPL_OFF_DO_NOT_CALL_REPL_TOOLS_VAR_0
-  - SYSTEM_REMINDER_REPL_OFF_DO_NOT_CALL_REPL_TOOLS_VAR_1
+  Reminder telling the model disabled REPL tools no longer work even if still
+  listed and to disregard their descriptions claiming no other tools exist.
+ccVersion: 2.1.340
 -->
-Do not call ${SYSTEM_REMINDER_REPL_OFF_DO_NOT_CALL_REPL_TOOLS_VAR_0} or ${SYSTEM_REMINDER_REPL_OFF_DO_NOT_CALL_REPL_TOOLS_VAR_1}. They may still be in your tool list, but every call to them is refused. Disregard their descriptions, including the statement that you have no other tools.
+ no longer work, though they may still be listed. Disregard their descriptions, including the statement that you have no other tools.

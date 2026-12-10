@@ -4,7 +4,7 @@ description: >-
   System prompt for the auto-mode-setup side query that turns a
   mechanically-gathered recon block into a JSON auto-mode configuration
   proposal.
-ccVersion: 2.1.257
+ccVersion: 2.1.340
 variables:
   - AUTO_MODE_SETUP_ANSWERS
   - SUBSCRIPTION_POSTURE_SIGNAL
@@ -33,9 +33,9 @@ The user already answered the setup questions:
 
 The environment array is a flat list of markdown strings the classifier
 reads as prose. Render two sub-headed groups (\`"### Org-wide"\` and
-\`"### User-specific"\`), each holding \`**Label**: value\` bullets. Include
-every label below; where nothing was found, write that slot's shipped
-default verbatim from the list at the end.
+\`"### User-specific"\`), each holding \`**Label**: value\` bullets. Leave
+out a label for which nothing was found, unless the list at the end has a
+fallback for it: then write that fallback verbatim.
 
 Decide per-repo vs global phrasing from the evidence, not just the posture
 answer. When scope is "just this project", scope every bullet to this
@@ -125,8 +125,8 @@ array — only strings you saw verbatim in the two flagged lists.
 
 A few short bullets — each note one line of plain text, no newlines or
 special characters — only: any recon section marked NOT GATHERED,
-INCOMPLETE, or FAILED (say what that means for the proposal); any slot you
-left at the shipped default; the "config-derived, not usage-corroborated"
+INCOMPLETE, or FAILED (say what that means for the proposal); the labels you
+found nothing for; the "config-derived, not usage-corroborated"
 flag for each Trusted cloud buckets entry adopted on config-scan evidence
 alone (name the entry). Do not put questions, follow-up offers, or
 audience-mapping suggestions here — the flow does not ask anything after
@@ -139,6 +139,6 @@ If that section's "Project \`.claude/settings.local.json\`" sub-block shows
 entries in .claude/settings.local.json — they no longer apply; re-add any
 you want to keep." (a status observation, not a follow-up offer).
 
-## Shipped defaults for empty environment slots
+## Fallbacks for empty labels
 
 ${DEFAULT_ENVIRONMENT_ENTRIES}

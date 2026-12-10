@@ -3,21 +3,21 @@ name: 'Data: prompt-caching'
 description: >-
   claude-api skill reference file (prompt-caching) inlined as <doc> or extracted
   for the model to Read when the skill's Reading Guide points to it.
-ccVersion: 2.1.336
+ccVersion: 2.1.340
 -->
 # Prompt Caching - Design & Optimization
 
-This file covers how to design prompt-building code for effective caching. For language-specific syntax, see the \`## Prompt Caching\` section in each language's README or single-file doc.
+This file covers how to design prompt-building code for effective caching. For language-specific syntax, see the `## Prompt Caching` section in each language's README or single-file doc.
 
 ## The one invariant everything follows from
 
 **Prompt caching is a prefix match. Any change anywhere in the prefix invalidates everything after it.**
 
-The cache key is derived from the exact bytes of the rendered prompt up to each \`cache_control\` breakpoint. A single byte difference at position N - a timestamp, a reordered JSON key, a different tool in the list - invalidates the cache for all breakpoints at positions >= N.
+The cache key is derived from the exact bytes of the rendered prompt up to each `cache_control` breakpoint. A single byte difference at position N - a timestamp, a reordered JSON key, a different tool in the list - invalidates the cache for all breakpoints at positions >= N.
 
-Render order is: \`tools\` -> \`system\` -> \`messages\`. A breakpoint on the last system block caches both tools and system together.
+Render order is: `tools` -> `system` -> `messages`. A breakpoint on the last system block caches both tools and system together.
 
-Design the prompt-building path around this constraint. Get the ordering right and most caching works for free. Get it wrong and no amount of \`cache_control\` markers will help.
+Design the prompt-building path around this constraint. Get the ordering right and most caching works for free. Get it wrong and no amount of `cache_control` markers will help.
 
 ---
 
@@ -25,7 +25,7 @@ Design the prompt-building path around this constraint. Get the ordering right a
 
 When asked to add or optimize caching:
 
-1. **Trace the prompt assembly path.** Find where \`system\`, \`tools\`, and \`messages\` are constructed. Identify every input that flows into them.
+1. **Trace the prompt assembly path.** Find where `system`, `tools`, and `messages` are constructed. Identify every input that flows into them.
 2. **Classify each input by stability:**
    - Never changes -> belongs early in the prompt, before any breakpoint
    - Changes per-session -> belongs after the global prefix, cache per-session
@@ -43,37 +43,37 @@ When asked to add or optimize caching:
 
 Put a breakpoint on the last system text block. If there are tools, they render before system - the marker on the last system block caches tools + system together.
 
-\`\`\`json
+```json
 "system": [
   {"type": "text", "text": "<large shared prompt>", "cache_control": {"type": "ephemeral"}}
 ]
-\`\`\`
+```
 
 ### Multi-turn conversations
 
 Put a breakpoint on the last content block of the most-recently-appended turn. Each subsequent request reuses the entire prior conversation prefix. Earlier breakpoints remain valid read points, so hits accrue incrementally as the conversation grows.
 
-\`\`\`json
+```json
 // Last content block of the last user turn
 messages[-1].content[-1].cache_control = {"type": "ephemeral"}
-\`\`\`
+```
 
 ### Shared prefix, varying suffix
 
 Many requests share a large fixed preamble (few-shot examples, retrieved docs, instructions) but differ in the final question. Put the breakpoint at the end of the **shared** portion, not at the end of the whole prompt - otherwise every request writes a distinct cache entry and nothing is ever read.
 
-\`\`\`json
+```json
 "messages": [{"role": "user", "content": [
   {"type": "text", "text": "<shared context>", "cache_control": {"type": "ephemeral"}},
   {"type": "text", "text": "<varying question>"}  // no marker - differs every time
 ]}]
-\`\`\`
+```
 
 ### Mid-conversation system messages
 
-**{{PREV_OPUS_NAME}}, {{OPUS_NAME}}, Claude Opus 4.8, Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, {{SONNET_NAME}}, and {{HAIKU_NAME}}; no beta header. Not available on {{PREV_SONNET_NAME}}** - use top-level \`system\` there. (Sources conflict on {{PREV_SONNET_NAME}}: the model config marks it supported, but every canonical docs page omits it. Treat it as unsupported and catch the 400.) When an operator instruction arrives mid-conversation - a mode switch, updated context, dynamically injected state - send it as \`{"role": "system", "content": "..."}\` appended to \`messages[]\`, rather than editing top-level \`system\`. Editing top-level \`system\` changes the prefix ahead of the entire conversation history, so every cached turn is re-processed uncached; a \`role: "system"\` message sits after the history and leaves the cached prefix intact.
+**{{PREV_OPUS_NAME}}, {{OPUS_NAME}}, Claude Opus 4.8, Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, {{SONNET_NAME}}, and {{HAIKU_NAME}}; no beta header. Not available on {{PREV_SONNET_NAME}}** - use top-level `system` there. (Sources conflict on {{PREV_SONNET_NAME}}: the model config marks it supported, but every canonical docs page omits it. Treat it as unsupported and catch the 400.) When an operator instruction arrives mid-conversation - a mode switch, updated context, dynamically injected state - send it as `{"role": "system", "content": "..."}` appended to `messages[]`, rather than editing top-level `system`. Editing top-level `system` changes the prefix ahead of the entire conversation history, so every cached turn is re-processed uncached; a `role: "system"` message sits after the history and leaves the cached prefix intact.
 
-\`\`\`json
+```json
 // Top-level system stays byte-identical; new instruction goes after the cached history
 "system": [{"type": "text", "text": "<stable core>", "cache_control": {"type": "ephemeral"}}],
 "messages": [
@@ -81,17 +81,17 @@ Many requests share a large fixed preamble (few-shot examples, retrieved docs, i
   {"role": "user", "content": "..."},
   {"role": "system", "content": "Terse mode enabled - keep responses under 40 words."}
 ]
-\`\`\`
+```
 
-This is also the prompt-injection-safe replacement for embedding operator instructions as text inside a user turn (the \`<system-reminder>\` pattern): both have the same caching profile, but \`role: "system"\` is the non-spoofable operator channel, whereas text inside user/tool content can be forged by anything that writes to user-visible input.
+This is also the prompt-injection-safe replacement for embedding operator instructions as text inside a user turn (the `<system-reminder>` pattern): both have the same caching profile, but `role: "system"` is the non-spoofable operator channel, whereas text inside user/tool content can be forged by anything that writes to user-visible input.
 
-Must follow a \`role: "user"\` message (or an \`assistant\` message ending in server-tool use), and must be either the last entry in \`messages\` or be followed by an \`assistant\` turn; cannot be \`messages[0]\` - use top-level \`system\` for the initial prompt. Content is text-only. Unsupported models return a 400 (\`BadRequestError\`: \`role 'system' is not supported on this model\`); catch that error and fall back to putting the instruction in a user-turn \`<system-reminder>\` block.
+Must follow a `role: "user"` message (or an `assistant` message ending in server-tool use), and must be either the last entry in `messages` or be followed by an `assistant` turn; cannot be `messages[0]` - use top-level `system` for the initial prompt. Content is text-only. Unsupported models return a 400 (`BadRequestError`: `role 'system' is not supported on this model`); catch that error and fall back to putting the instruction in a user-turn `<system-reminder>` block.
 
-**Per-turn reminders in a tool loop: turn-scoped messages, never deleted.** A reminder injected into history and removed on the next request is a history edit - the cache misses from that point and, on {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, {{PREV_MYTHOS_NAME}}, {{OPUS_NAME}}, {{SONNET_NAME}}, and {{HAIKU_NAME}}, every later thinking block is invalidated. Instead give the \`role: "system"\` message \`clear_at: "next_user_message"\` (beta \`mid-conversation-system-clear-at-2026-08-21\`; same models and platforms as mid-conversation system messages): it renders for one turn, then stays in the transcript cleared - costing no input tokens, not cache-eligible (\`cache_control\` on it is a 400; put the breakpoint on the preceding user turn), and still part of the prefix. Append a fresh copy after each \`tool_result\` message and leave earlier copies in place; without the beta, a \`text\` block after the \`tool_result\` blocks in the same user message, earlier copies kept. Separately, per-message effort (beta \`mid-conversation-output-config-2026-07-01\`; {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, {{PREV_MYTHOS_NAME}}, {{PREV_OPUS_NAME}}, {{OPUS_NAME}}, {{SONNET_NAME}}, and {{HAIKU_NAME}} with thinking on; platforms: \`shared/platform-availability.md\`): a \`role: "system"\` message with \`content: []\` and \`output_config: {effort: ...}\` changes effort for later turns (a change placed after a turn of only \`tool_result\` blocks waits for the next user turn with new input) **without** the messages-cache invalidation that a top-level \`effort\` change causes, and on its own is exempt from the placement rules (it is accepted anywhere, but add it after everything already sent and keep it in place; next to a message with content, both follow them) - see the Invalidation hierarchy below and \`shared/model-migration.md\` -> Migrating to {{PREV_FABLE_NAME}} from Claude Fable 5 -> New API features.
+**Per-turn reminders in a tool loop: turn-scoped messages, never deleted.** A reminder injected into history and removed on the next request is a history edit - the cache misses from that point and, on {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, {{PREV_MYTHOS_NAME}}, {{OPUS_NAME}}, {{SONNET_NAME}}, and {{HAIKU_NAME}}, every later thinking block is invalidated. Instead give the `role: "system"` message `clear_at: "next_user_message"` (beta `mid-conversation-system-clear-at-2026-08-21`; same models and platforms as mid-conversation system messages): it renders for one turn, then stays in the transcript cleared - costing no input tokens, not cache-eligible (`cache_control` on it is a 400; put the breakpoint on the preceding user turn), and still part of the prefix. Append a fresh copy after each `tool_result` message and leave earlier copies in place; without the beta, a `text` block after the `tool_result` blocks in the same user message, earlier copies kept. Separately, per-message effort (beta `mid-conversation-output-config-2026-07-01`; {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, {{PREV_MYTHOS_NAME}}, {{PREV_OPUS_NAME}}, {{OPUS_NAME}}, {{SONNET_NAME}}, and {{HAIKU_NAME}} with thinking on; platforms: `shared/platform-availability.md`): a `role: "system"` message with `content: []` and `output_config: {effort: ...}` changes effort for later turns (a change placed after a turn of only `tool_result` blocks waits for the next user turn with new input) **without** the messages-cache invalidation that a top-level `effort` change causes, and on its own is exempt from the placement rules (it is accepted anywhere, but add it after everything already sent and keep it in place; next to a message with content, both follow them) - see the Invalidation hierarchy below and `shared/model-migration.md` -> Migrating to {{PREV_FABLE_NAME}} from Claude Fable 5 -> New API features.
 
 ### Prompts that change from the beginning every time
 
-Don't cache. If the first 1K tokens differ per request, there is no reusable prefix. Adding \`cache_control\` only pays the cache-write premium with zero reads. Leave it off.
+Don't cache. If the first 1K tokens differ per request, there is no reusable prefix. Adding `cache_control` only pays the cache-write premium with zero reads. Leave it off.
 
 ---
 
@@ -99,11 +99,11 @@ Don't cache. If the first 1K tokens differ per request, there is no reusable pre
 
 These are the decisions that matter more than marker placement. Fix these first.
 
-**Keep the system prompt frozen.** Don't interpolate "current date: X", "mode: Y", "user name: Z" into the system prompt - those sit at the front of the prefix and invalidate everything downstream. Inject dynamic context later in \`messages\` instead - as a \`{"role": "system", ...}\` message where supported (see § Mid-conversation system messages above), or as text in a user message otherwise. A message at turn 5 invalidates nothing before turn 5.
+**Keep the system prompt frozen.** Don't interpolate "current date: X", "mode: Y", "user name: Z" into the system prompt - those sit at the front of the prefix and invalidate everything downstream. Inject dynamic context later in `messages` instead - as a `{"role": "system", ...}` message where supported (see § Mid-conversation system messages above), or as text in a user message otherwise. A message at turn 5 invalidates nothing before turn 5.
 
 **Don't change tools or model mid-conversation.** Tools render at position 0; adding, removing, or reordering a tool invalidates the entire cache. Same for switching models (caches are model-scoped). If you need "modes", don't swap the tool set - give Claude a tool that records the mode transition, or pass the mode as message content. Serialize tools deterministically (sort by name).
 
-**Fork operations must reuse the parent's exact prefix.** Side computations (summarization, compaction, sub-agents) often spin up a separate API call. If the fork rebuilds \`system\` / \`tools\` / \`model\` with any difference, it misses the parent's cache entirely. Copy the parent's \`system\`, \`tools\`, and \`model\` verbatim, then append fork-specific content at the end.
+**Fork operations must reuse the parent's exact prefix.** Side computations (summarization, compaction, sub-agents) often spin up a separate API call. If the fork rebuilds `system` / `tools` / `model` with any difference, it misses the parent's cache entirely. Copy the parent's `system`, `tools`, and `model` verbatim, then append fork-specific content at the end.
 
 ---
 
@@ -113,12 +113,12 @@ When reviewing code, grep for these inside anything that feeds the prompt prefix
 
 | Pattern | Why it breaks caching |
 |---|---|
-| \`datetime.now()\` / \`Date.now()\` / \`time.time()\` in system prompt | Prefix changes every request |
-| \`uuid4()\` / \`crypto.randomUUID()\` / request IDs early in content | Same - every request is unique |
-| \`json.dumps(d)\` without \`sort_keys=True\` / iterating a \`set\` | Non-deterministic serialization -> prefix bytes differ |
+| `datetime.now()` / `Date.now()` / `time.time()` in system prompt | Prefix changes every request |
+| `uuid4()` / `crypto.randomUUID()` / request IDs early in content | Same - every request is unique |
+| `json.dumps(d)` without `sort_keys=True` / iterating a `set` | Non-deterministic serialization -> prefix bytes differ |
 | f-string interpolating session/user ID into system prompt | Per-user prefix; no cross-user sharing |
-| Conditional system sections (\`if flag: system += ...\`) | Every flag combination is a distinct prefix |
-| \`tools=build_tools(user)\` where set varies per user | Tools render at position 0; nothing caches across users |
+| Conditional system sections (`if flag: system += ...`) | Every flag combination is a distinct prefix |
+| `tools=build_tools(user)` where set varies per user | Tools render at position 0; nothing caches across users |
 
 Fix by moving the dynamic piece after the last breakpoint, making it deterministic, or deleting it if it's not load-bearing.
 
@@ -126,16 +126,16 @@ Fix by moving the dynamic piece after the last breakpoint, making it determinist
 
 ## API reference
 
-\`\`\`json
+```json
 "cache_control": {"type": "ephemeral"}              // 5-minute TTL (default)
 "cache_control": {"type": "ephemeral", "ttl": "1h"} // 1-hour TTL
-\`\`\`
+```
 
-- Max **4** \`cache_control\` breakpoints per request.
-- Goes on any content block: system text blocks, tool definitions, message content blocks (\`text\`, \`image\`, \`tool_use\`, \`tool_result\`, \`document\`).
-- Top-level \`cache_control\` on \`messages.create()\` auto-places on the last cacheable block - simplest option when you don't need fine-grained placement (§ Automatic vs explicit breakpoints).
+- Max **4** `cache_control` breakpoints per request.
+- Goes on any content block: system text blocks, tool definitions, message content blocks (`text`, `image`, `tool_use`, `tool_result`, `document`).
+- Top-level `cache_control` on `messages.create()` auto-places on the last cacheable block - simplest option when you don't need fine-grained placement (§ Automatic vs explicit breakpoints).
 - Caches are isolated per workspace on the Claude API, Claude Platform on AWS, and Microsoft Foundry (per organization on Amazon Bedrock and Google Cloud), and never shared across organizations. Traffic for the same prompt split across workspaces writes and reads separate entries - check this before blaming a low hit rate on the prompt.
-- Minimum cacheable prefix is model-dependent. Shorter prefixes silently won't cache even with a marker - no error, just \`cache_creation_input_tokens: 0\`:
+- Minimum cacheable prefix is model-dependent. Shorter prefixes silently won't cache even with a marker - no error, just `cache_creation_input_tokens: 0`:
 
 | Model | Minimum |
 |---|---:|
@@ -160,7 +160,7 @@ A cache read refreshes the entry's timer at no additional cost, on either TTL. T
 | 5-60 minutes (a user who replies after 20 minutes; an agentic side-task or a generation that runs past 5 minutes between reads) | 1-hour - the only window where the 2× write pays off |
 | Over an hour | Neither helps directly - re-warm on a schedule (§ Pre-warming the cache) or accept the cold miss |
 
-**{{FABLE_NAME}} / {{PREV_FABLE_NAME}} (and the Mythos counterparts): a keep-alive is usually cheaper than the 1-hour TTL.** With cache reads at 0.025x on these models (versus 0.05x on {{OPUS_NAME}} and {{SONNET_NAME}} and 0.1x elsewhere - see Economics above) a miss is much more expensive *relative to a hit*, and a read is nearly free - so for the 5-60 minute gap, instead of paying the 2x write for the 1-hour TTL, stay on the default 5-minute TTL and, while idle, re-send the previous request with \`max_tokens: 0\` shortly before the entry would expire. That request refreshes the entry's timer and bills only a cheap cache read (no output tokens). At their prices this beats the 1-hour TTL unless pauses regularly approach an hour. \`max_tokens: 0\` follows § Pre-warming's rejected combinations; on these models the ones that can arise are \`stream: true\`, structured outputs, Batches, and the top-level \`compaction\` parameter (forced \`tool_choice\` and \`thinking.type: "enabled"\` are already 400s here). Send the keep-alive with \`stream\` off - streaming is a transport option, not part of the cached prefix, so dropping it for this one request costs nothing - and where the request can't be reshaped that way, with structured outputs (\`output_config.format\`) or inside a Message Batches request, use the 1-hour TTL instead. The Cost Optimization page (\`shared/live-sources.md\`) has a cost comparison on a sample workload and an example keep-alive request.
+**{{FABLE_NAME}} / {{PREV_FABLE_NAME}} (and the Mythos counterparts): a keep-alive is usually cheaper than the 1-hour TTL.** With cache reads at 0.025x on these models (versus 0.05x on {{OPUS_NAME}} and {{SONNET_NAME}} and 0.1x elsewhere - see Economics above) a miss is much more expensive *relative to a hit*, and a read is nearly free - so for the 5-60 minute gap, instead of paying the 2x write for the 1-hour TTL, stay on the default 5-minute TTL and, while idle, re-send the previous request with `max_tokens: 0` shortly before the entry would expire. That request refreshes the entry's timer and bills only a cheap cache read (no output tokens). At their prices this beats the 1-hour TTL unless pauses regularly approach an hour. `max_tokens: 0` follows § Pre-warming's rejected combinations; on these models the ones that can arise are `stream: true`, structured outputs, Batches, and the top-level `compaction` parameter (forced `tool_choice` and `thinking.type: "enabled"` are already 400s here). Send the keep-alive with `stream` off - streaming is a transport option, not part of the cached prefix, so dropping it for this one request costs nothing - and where the request can't be reshaped that way, with structured outputs (`output_config.format`) or inside a Message Batches request, use the 1-hour TTL instead. The Cost Optimization page (`shared/live-sources.md`) has a cost comparison on a sample workload and an example keep-alive request.
 
 On the Claude API, cache reads also do not count toward input-token rate limits on most models (Haiku 3.5 is the documented exception - see the rate-limits doc), so keeping entries alive across gaps can raise effective throughput as well as cut cost.
 
@@ -168,51 +168,51 @@ On the Claude API, cache reads also do not count toward input-token rate limits 
 
 ## Automatic vs explicit breakpoints
 
-Automatic caching is a top-level \`cache_control\` field on the request, not on any content block. The system places the breakpoint on the last cacheable block and moves it forward as the conversation grows; if the last block isn't an eligible target it silently walks backward to the nearest eligible one, and skips caching if none is found. The automatic breakpoint defaults to the 5-minute TTL (the top-level field accepts \`ttl: "1h"\`) and consumes one of the 4 breakpoint slots. It composes with explicit markers in the same request, with two documented 400s: all 4 slots already taken by explicit markers, and an explicit marker on the last block whose TTL differs from the top-level field's (an explicit marker there with the same TTL makes automatic caching a no-op).
+Automatic caching is a top-level `cache_control` field on the request, not on any content block. The system places the breakpoint on the last cacheable block and moves it forward as the conversation grows; if the last block isn't an eligible target it silently walks backward to the nearest eligible one, and skips caching if none is found. The automatic breakpoint defaults to the 5-minute TTL (the top-level field accepts `ttl: "1h"`) and consumes one of the 4 breakpoint slots. It composes with explicit markers in the same request, with two documented 400s: all 4 slots already taken by explicit markers, and an explicit marker on the last block whose TTL differs from the top-level field's (an explicit marker there with the same TTL makes automatic caching a no-op).
 
 Automatic is the right default for multi-turn conversations - the multi-turn placement pattern above with no marker bookkeeping. Use explicit breakpoints when:
 
 | Situation | Why automatic is the wrong tool |
 |---|---|
-| The prompt ends in unique per-request content (retrieved rows, per-request context, the one-off question) | The automatic breakpoint lands after the unique tail, so every request pays the write premium on bytes that are never read back - a pure surcharge. The signature: \`cache_creation_input_tokens\` on every request while \`cache_read_input_tokens\` never covers the full shared prefix. Put an explicit marker at the end of the shared portion instead (§ Shared prefix, varying suffix). |
+| The prompt ends in unique per-request content (retrieved rows, per-request context, the one-off question) | The automatic breakpoint lands after the unique tail, so every request pays the write premium on bytes that are never read back - a pure surcharge. The signature: `cache_creation_input_tokens` on every request while `cache_read_input_tokens` never covers the full shared prefix. Put an explicit marker at the end of the shared portion instead (§ Shared prefix, varying suffix). |
 | Sections change at different frequencies (tools never, context daily, conversation per-turn) | Automatic places exactly one breakpoint; multiple stability boundaries need explicit markers. |
 | One block should be 1-hour TTL and another 5-minute | Per-block TTL requires explicit markers - and entries with the longer TTL must appear before shorter ones (a 1-hour entry must appear before any 5-minute entries). |
 | A single turn appends more than 20 positions (consecutive tool_use runs, and tool_result runs, each collapse to one position) | The lookback can miss the previous entry - § 20-block lookback window. |
-| A model or platform without automatic caching (check \`shared/platform-availability.md\`) | The top-level field is rejected there - use explicit markers only. |
+| A model or platform without automatic caching (check `shared/platform-availability.md`) | The top-level field is rejected there - use explicit markers only. |
 
-**The robust combination for agent loops:** one explicit breakpoint on the last block of the static system prefix - the expensive shared part gets a guaranteed read point that survives whatever happens later in \`messages\` - plus top-level automatic caching for the growing conversation tail (where automatic caching is available - \`shared/platform-availability.md\`). If § Choosing the TTL puts you on the 1-hour TTL, set \`ttl: "1h"\` on the explicit marker as well as on the top-level field. Both default to 5 minutes, and a 1-hour automatic entry after a 5-minute marker breaks the ordering rule above: longer TTLs must come first. The reverse, a 1-hour marker with a 5-minute tail, is allowed.
+**The robust combination for agent loops:** one explicit breakpoint on the last block of the static system prefix - the expensive shared part gets a guaranteed read point that survives whatever happens later in `messages` - plus top-level automatic caching for the growing conversation tail (where automatic caching is available - `shared/platform-availability.md`). If § Choosing the TTL puts you on the 1-hour TTL, set `ttl: "1h"` on the explicit marker as well as on the top-level field. Both default to 5 minutes, and a 1-hour automatic entry after a 5-minute marker breaks the ordering rule above: longer TTLs must come first. The reverse, a 1-hour marker with a 5-minute tail, is allowed.
 
 ---
 
 ## Verifying cache hits
 
-The response \`usage\` object reports cache activity:
+The response `usage` object reports cache activity:
 
 | Field | Meaning |
 |---|---|
-| \`cache_creation_input_tokens\` | Tokens written to cache this request (you paid the ~1.25× write premium) |
-| \`cache_read_input_tokens\` | Tokens served from cache this request (you paid ~0.1×) |
-| \`input_tokens\` | Tokens processed at full price (not cached) |
+| `cache_creation_input_tokens` | Tokens written to cache this request (you paid the ~1.25× write premium) |
+| `cache_read_input_tokens` | Tokens served from cache this request (you paid ~0.1×) |
+| `input_tokens` | Tokens processed at full price (not cached) |
 
-If \`cache_read_input_tokens\` is zero across repeated requests with identical prefixes, a silent invalidator is at work - diff the rendered prompt bytes between two requests to find it.
+If `cache_read_input_tokens` is zero across repeated requests with identical prefixes, a silent invalidator is at work - diff the rendered prompt bytes between two requests to find it.
 
-**\`input_tokens\` is the uncached remainder only.** Total prompt size = \`input_tokens + cache_creation_input_tokens + cache_read_input_tokens\`. If your agent ran for hours but \`input_tokens\` shows 4K, the rest was served from cache - check the sum, not the single field.
+**`input_tokens` is the uncached remainder only.** Total prompt size = `input_tokens + cache_creation_input_tokens + cache_read_input_tokens`. If your agent ran for hours but `input_tokens` shows 4K, the rest was served from cache - check the sum, not the single field.
 
-Language-specific access: \`response.usage.cache_read_input_tokens\` (Python/TS/Ruby), \`$message->usage->cacheReadInputTokens\` (PHP), \`resp.Usage.CacheReadInputTokens\` (Go/C#), \`.usage().cacheReadInputTokens()\` (Java).
+Language-specific access: `response.usage.cache_read_input_tokens` (Python/TS/Ruby), `$message->usage->cacheReadInputTokens` (PHP), `resp.Usage.CacheReadInputTokens` (Go/C#), `.usage().cacheReadInputTokens()` (Java).
 
-**Verify after every change, not just at setup.** The costliest caching failure in production is silent: requests keep succeeding, the bill is just higher - no error, nothing announces it. The typical shape is a regression, not a bad first implementation: caching works when written, then a later change to prompt assembly (a new dynamic field in the system prompt, a history-rewriting feature, a tool list that stopped being deterministic) misses on every request and goes unnoticed for months. The \`usage\` fields are the only ground truth that caching is working. Re-check them whenever prompt-assembly code changes, and prefer a standing check - an integration-test assertion that a second identical request shows \`cache_read_input_tokens > 0\`, or monitoring on the usage fields - over a one-time look.
+**Verify after every change, not just at setup.** The costliest caching failure in production is silent: requests keep succeeding, the bill is just higher - no error, nothing announces it. The typical shape is a regression, not a bad first implementation: caching works when written, then a later change to prompt assembly (a new dynamic field in the system prompt, a history-rewriting feature, a tool list that stopped being deterministic) misses on every request and goes unnoticed for months. The `usage` fields are the only ground truth that caching is working. Re-check them whenever prompt-assembly code changes, and prefer a standing check - an integration-test assertion that a second identical request shows `cache_read_input_tokens > 0`, or monitoring on the usage fields - over a one-time look.
 
 **The healthy-loop signature.** Writes bill only the delta past the highest cache hit, so in a steady multi-turn loop each request should read everything accumulated so far and write only what the last turn added:
 
-- \`cache_read_input_tokens\` - the whole prior prefix; grows turn over turn
-- \`cache_creation_input_tokens\` - roughly the previous assistant output plus the newly appended input; small relative to the conversation
-- \`input_tokens\` - just the tail after the last breakpoint
+- `cache_read_input_tokens` - the whole prior prefix; grows turn over turn
+- `cache_creation_input_tokens` - roughly the previous assistant output plus the newly appended input; small relative to the conversation
+- `input_tokens` - just the tail after the last breakpoint
 
-If \`cache_creation_input_tokens\` is instead near the full conversation size on every request, either the prefix is being rewritten upstream of the breakpoint, or the write is happening for a reason payload diffing and cache diagnostics can't localize - with thinking enabled on a model that strips prior-turn thinking blocks the invalidation is server-side (§ Invalidation hierarchy), and a single turn that appends more than 20 positions (parallel tool-call runs collapse to one position - § 20-block lookback window) pushes the previous entry out of the lookback so every request rewrites the whole conversation with byte-identical payloads (§ 20-block lookback window). Rule both show-nothing cases out first from the model and the turn shape. Reads can only land on positions where a previous request wrote a breakpoint, so the usage fields say *that* the prefix broke (reads collapse, often to zero) but not where - the payload diff or cache diagnostics below localizes the exact point.
+If `cache_creation_input_tokens` is instead near the full conversation size on every request, either the prefix is being rewritten upstream of the breakpoint, or the write is happening for a reason payload diffing and cache diagnostics can't localize - with thinking enabled on a model that strips prior-turn thinking blocks the invalidation is server-side (§ Invalidation hierarchy), and a single turn that appends more than 20 positions (parallel tool-call runs collapse to one position - § 20-block lookback window) pushes the previous entry out of the lookback so every request rewrites the whole conversation with byte-identical payloads (§ 20-block lookback window). Rule both show-nothing cases out first from the model and the turn shape. Reads can only land on positions where a previous request wrote a breakpoint, so the usage fields say *that* the prefix broke (reads collapse, often to zero) but not where - the payload diff or cache diagnostics below localizes the exact point.
 
-**Finding the invalidator.** Log several consecutive request payloads (the full JSON body) and diff adjacent pairs. In a growing conversation, adjacent payloads legitimately differ at the end (the newly appended turn); what must be byte-identical is the overlap - the previous request's prompt should reappear unchanged as a prefix of the next. Strip \`cache_control\` markers before diffing: the moving marker always differs between adjacent requests and is not an invalidator (previously-marked blocks are still cache hits). The first remaining divergence inside the overlapping region is the invalidation point. This catches the class of bug code review misses - nondeterministic serialization, a library reordering keys or fields, a value that changes between requests but not within one. On the Claude API, cache diagnostics (beta header \`cache-diagnosis-2026-04-07\`) does this comparison server-side once you opt in: send the header on **every** request - fingerprints are stored only for requests that carried it, so a one-shot retrofit fails with \`previous_message_not_found\` - then pass the previous response's \`id\` as \`diagnostics.previous_message_id\` and the response's \`diagnostics\` object names where the two requests diverged (model, system, tools, or message history). No payload logging needed. Availability: \`shared/platform-availability.md\`.
+**Finding the invalidator.** Log several consecutive request payloads (the full JSON body) and diff adjacent pairs. In a growing conversation, adjacent payloads legitimately differ at the end (the newly appended turn); what must be byte-identical is the overlap - the previous request's prompt should reappear unchanged as a prefix of the next. Strip `cache_control` markers before diffing: the moving marker always differs between adjacent requests and is not an invalidator (previously-marked blocks are still cache hits). The first remaining divergence inside the overlapping region is the invalidation point. This catches the class of bug code review misses - nondeterministic serialization, a library reordering keys or fields, a value that changes between requests but not within one. Where the platform has it, cache diagnostics does this comparison server-side once you opt in: include a `diagnostics` object on **every** request, with `previous_message_id: null` on the first and the previous response's `id` after that. On later turns, `diagnostics.cache_miss_reason.type` names where the two requests diverged (model, system, tools, or message history). `previous_message_not_found` (typically because the previous request left the object out, ran in another workspace, or is too old) and `unavailable` mean no comparison was made. `diagnostics: null` means nothing diverged before the last breakpoint, not that the cache hit, and `{"cache_miss_reason": null}` means the comparison wasn't ready, so check the next turn. No payload logging needed. Availability: `shared/platform-availability.md`.
 
-**Unexplained writes:** \`usage.cache_creation\` breaks \`cache_creation_input_tokens\` down by TTL (\`ephemeral_5m_input_tokens\` / \`ephemeral_1h_input_tokens\`). Server tools such as web search automatically insert a 5-minute cache write after tool results when the request already uses caching - writes at a position you didn't mark; expected behavior, not an invalidator.
+**Unexplained writes:** `usage.cache_creation` breaks `cache_creation_input_tokens` down by TTL (`ephemeral_5m_input_tokens` / `ephemeral_1h_input_tokens`). Server tools such as web search automatically insert a 5-minute cache write after tool results when the request already uses caching - writes at a position you didn't mark; expected behavior, not an invalidator.
 
 ---
 
@@ -224,33 +224,33 @@ Not every parameter change invalidates everything. The API has three cache tiers
 |---|:---:|:---:|:---:|
 | Tool definitions (add/remove/reorder) | No | No | No |
 | Model switch | No | No | No |
-| \`speed\`, web-search, citations toggle | Yes | No | No |
+| `speed`, web-search, citations toggle | Yes | No | No |
 | System prompt content | Yes | No | No |
-| \`tool_choice\`, images | Yes | Yes | No |
-| \`thinking\` or \`effort\` change | model-specific | model-specific | No |
+| `tool_choice`, images | Yes | Yes | No |
+| `thinking` or `effort` change | model-specific | model-specific | No |
 | Message content | Yes | Yes | No |
 
-Implication: you can change \`tool_choice\` per-request without losing the tools+system cache, and message-content changes never touch it. Thinking and \`effort\` changes always invalidate the messages cache, and on models that render the thinking configuration ahead of tools and system they invalidate those caches too - pin thinking and effort settings per route rather than varying them per request. Only tool-definition and model changes force a full rebuild on every model.
+Implication: you can change `tool_choice` per-request without losing the tools+system cache, and message-content changes never touch it. Thinking and `effort` changes always invalidate the messages cache, and on models that render the thinking configuration ahead of tools and system they invalidate those caches too - pin thinking and effort settings per route rather than varying them per request. Only tool-definition and model changes force a full rebuild on every model.
 
-**Three of these rows have a cache-preserving escape hatch** - the tools row, the system-prompt row, and (on {{FABLE_NAME}} / {{MYTHOS_NAME}} / {{PREV_FABLE_NAME}} / {{PREV_MYTHOS_NAME}} / {{OPUS_NAME}} / {{PREV_OPUS_NAME}} / {{SONNET_NAME}} / {{HAIKU_NAME}}) the \`effort\` row - each by moving the change out of the top-level request and into a system message inside \`messages[]\`, after the cached prefix. The inject-then-delete reminder pattern has its own hatch: a text block appended after the \`tool_result\` blocks in the user message, never deleted. **Availability differs per row** - they are not gated together:
+**Three of these rows have a cache-preserving escape hatch** - the tools row, the system-prompt row, and (on {{FABLE_NAME}} / {{MYTHOS_NAME}} / {{PREV_FABLE_NAME}} / {{PREV_MYTHOS_NAME}} / {{OPUS_NAME}} / {{PREV_OPUS_NAME}} / {{SONNET_NAME}} / {{HAIKU_NAME}}) the `effort` row - each by moving the change out of the top-level request and into a system message inside `messages[]`, after the cached prefix. The inject-then-delete reminder pattern has its own hatch: a text block appended after the `tool_result` blocks in the user message, never deleted. **Availability differs per row** - they are not gated together:
 
 | Top-level change that invalidates | Cache-preserving form | Available on |
 |---|---|---|
-| Tool definitions (add/remove) | \`tool_addition\` / \`tool_removal\` blocks - see \`shared/tool-use-concepts.md\` § Mid-conversation tool changes | {{PREV_OPUS_NAME}}, {{OPUS_NAME}}, Claude Opus 4.8, Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, {{SONNET_NAME}}, {{HAIKU_NAME}} (not {{PREV_SONNET_NAME}}), behind \`mid-conversation-tool-changes-2026-07-01\` or \`inline-tools-2026-09-15\` |
-| System prompt content | A \`{"role": "system", "content": "..."}\` message - see § Mid-conversation system messages above | {{PREV_OPUS_NAME}}, {{OPUS_NAME}}, Claude Opus 4.8, Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, {{SONNET_NAME}}, {{HAIKU_NAME}}, no beta header |
-| Per-turn reminder (inject, then delete next request) | A turn-scoped \`clear_at: "next_user_message"\` system message, left in the transcript - see § Mid-conversation system messages above (without the beta: a text block after the \`tool_result\` blocks, earlier copies kept) | Same models as mid-conversation system messages, behind \`mid-conversation-system-clear-at-2026-08-21\` |
-| \`effort\` change | A \`{"role": "system", "content": [], "output_config": {"effort": ...}}\` message - see \`shared/model-migration.md\` -> Migrating to {{PREV_FABLE_NAME}} from Claude Fable 5 | {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, {{PREV_MYTHOS_NAME}}, {{OPUS_NAME}}, {{PREV_OPUS_NAME}}, {{SONNET_NAME}} and {{HAIKU_NAME}} (thinking on only), behind \`mid-conversation-output-config-2026-07-01\` |
-| Dropped thinking blocks (any block the API drops on that request: for example one replayed to a model that can't read it - no model released earlier reads {{FABLE_NAME}}'s or {{MYTHOS_NAME}}'s, and \`shared/model-migration.md\` says who reads the others' - or a history-editing-check \`drop_block\`) | None - the API drops the block on that request and the messages cache changes from its position onward; tools and system caches are intact. Blocks the receiving model can read, passed back unchanged, keep the cache intact | - |
+| Tool definitions (add/remove) | `tool_addition` / `tool_removal` blocks - see `shared/tool-use-concepts.md` § Mid-conversation tool changes | {{PREV_OPUS_NAME}}, {{OPUS_NAME}}, Claude Opus 4.8, Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, {{SONNET_NAME}}, {{HAIKU_NAME}} (not {{PREV_SONNET_NAME}}), behind `mid-conversation-tool-changes-2026-07-01` or `inline-tools-2026-09-15` |
+| System prompt content | A `{"role": "system", "content": "..."}` message - see § Mid-conversation system messages above | {{PREV_OPUS_NAME}}, {{OPUS_NAME}}, Claude Opus 4.8, Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, {{SONNET_NAME}}, {{HAIKU_NAME}}, no beta header |
+| Per-turn reminder (inject, then delete next request) | A turn-scoped `clear_at: "next_user_message"` system message, left in the transcript - see § Mid-conversation system messages above (without the beta: a text block after the `tool_result` blocks, earlier copies kept) | Same models as mid-conversation system messages, behind `mid-conversation-system-clear-at-2026-08-21` |
+| `effort` change | A `{"role": "system", "content": [], "output_config": {"effort": ...}}` message - see `shared/model-migration.md` -> Migrating to {{PREV_FABLE_NAME}} from Claude Fable 5 | {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, {{PREV_MYTHOS_NAME}}, {{OPUS_NAME}}, {{PREV_OPUS_NAME}}, {{SONNET_NAME}} and {{HAIKU_NAME}} (thinking on only), behind `mid-conversation-output-config-2026-07-01` |
+| Dropped thinking blocks (any block the API drops on that request: for example one replayed to a model that can't read it - no model released earlier reads {{FABLE_NAME}}'s or {{MYTHOS_NAME}}'s, and `shared/model-migration.md` says who reads the others' - or a history-editing-check `drop_block`) | None - the API drops the block on that request and the messages cache changes from its position onward; tools and system caches are intact. Blocks the receiving model can read, passed back unchanged, keep the cache intact | - |
 
-Model switch has no escape hatch: caches are model-scoped. Keep the main loop on one model and spawn a subagent for cheaper sub-tasks (see \`agent-design.md\` § Caching for Agents).
+Model switch has no escape hatch: caches are model-scoped. Keep the main loop on one model and spawn a subagent for cheaper sub-tasks (see `agent-design.md` § Caching for Agents).
 
-**Thinking blocks and the messages cache (model-specific).** On Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, Mythos Preview, Opus 4.5 and later ({{OPUS_NAME}} included), Sonnet 4.6 and later, and {{HAIKU_NAME}}, previous-turn thinking blocks are preserved by default, so passing a regular (non-tool-result) user message with thinking enabled leaves the messages cache valid. On earlier Opus and Sonnet models and Haiku models through Haiku 4.5, that same request strips previously-cached thinking blocks from context, and every message after the first stripped block falls out of cache - in an agent loop this shows up as a \`cache_creation_input_tokens\` spike on turns where a plain user message follows tool use. (Toggling thinking on/off between requests is a separate, all-models invalidator of the messages cache - see the hierarchy table above. Changing \`output_config.effort\` behaves the same as changing thinking parameters; setting the model's default effort explicitly is equivalent to omitting it, so pinning the default costs nothing.)
+**Thinking blocks and the messages cache (model-specific).** On Claude Fable 5, {{PREV_FABLE_NAME}}, {{FABLE_NAME}}, Claude Mythos 5, {{PREV_MYTHOS_NAME}}, {{MYTHOS_NAME}}, Mythos Preview, Opus 4.5 and later ({{OPUS_NAME}} included), Sonnet 4.6 and later, and {{HAIKU_NAME}}, previous-turn thinking blocks are preserved by default, so passing a regular (non-tool-result) user message with thinking enabled leaves the messages cache valid. On earlier Opus and Sonnet models and Haiku models through Haiku 4.5, that same request strips previously-cached thinking blocks from context, and every message after the first stripped block falls out of cache - in an agent loop this shows up as a `cache_creation_input_tokens` spike on turns where a plain user message follows tool use. (Toggling thinking on/off between requests is a separate, all-models invalidator of the messages cache - see the hierarchy table above. Changing `output_config.effort` behaves the same as changing thinking parameters; setting the model's default effort explicitly is equivalent to omitting it, so pinning the default costs nothing.)
 
 ---
 
 ## 20-block lookback window
 
-Each breakpoint walks backward **at most 20 positions** to find a prior cache entry. On the Claude API a run of consecutive \`tool_use\` blocks counts as one position, and so does a run of consecutive \`tool_result\` blocks, so a turn with many *parallel* tool calls doesn't push the previous request's entry out of the window; a turn that adds more than 20 positions of other content (long sequential tool loops, many text/image blocks) still can - the next request's breakpoint won't find the previous cache and silently misses.
+Each breakpoint walks backward **at most 20 positions** to find a prior cache entry. On the Claude API a run of consecutive `tool_use` blocks counts as one position, and so does a run of consecutive `tool_result` blocks, so a turn with many *parallel* tool calls doesn't push the previous request's entry out of the window; a turn that adds more than 20 positions of other content (long sequential tool loops, many text/image blocks) still can - the next request's breakpoint won't find the previous cache and silently misses.
 
 Fix: place an intermediate breakpoint every ~15 positions in long turns, or put the marker on a block that's within 20 positions of the previous turn's last cached block.
 
@@ -266,7 +266,7 @@ The same arithmetic shapes multi-agent designs: N parallel workers each assembli
 
 ## Pre-warming the cache
 
-To eliminate the cache-miss latency on the *first* real request, send a **\`max_tokens: 0\`** request at startup (or on an interval). The API runs prefill - writing the cache at your \`cache_control\` breakpoint - and returns immediately with \`content: []\`, \`stop_reason: "max_tokens"\`, and a populated \`usage\` block (zero output tokens billed; normal cache-write charge on \`cache_creation_input_tokens\`).
+To eliminate the cache-miss latency on the *first* real request, send a **`max_tokens: 0`** request at startup (or on an interval). The API runs prefill - writing the cache at your `cache_control` breakpoint - and returns immediately with `content: []`, `stop_reason: "max_tokens"`, and a populated `usage` block (zero output tokens billed; normal cache-write charge on `cache_creation_input_tokens`).
 
 **When to pre-warm** - pre-warming trades a cache-write charge *now* for lower TTFT on the *next* real request. It's worth it when all three hold: (a) first-request latency is user-visible (chat/voice/interactive - not background jobs), (b) the shared prefix is large enough that a cold write is noticeably slow, and (c) there's a moment *before* traffic to fire it - app startup, worker boot, post-deploy, start of a scheduled window.
 
@@ -277,9 +277,9 @@ To eliminate the cache-miss latency on the *first* real request, send a **\`max_
 | The prefix varies per request/user | Nothing shared to pre-warm |
 | You'd pre-warm many distinct prefixes speculatively | Each is a ~1.25× write; cost can exceed the latency you save |
 
-**Scheduled re-warms:** only needed when traffic has gaps longer than the TTL. If real requests arrive more often than every 5 minutes, they keep the cache warm on their own - don't add an interval re-warm. For bursty traffic with long idle gaps, either re-warm just under the TTL or switch to \`ttl: "1h"\` and re-warm less often.
+**Scheduled re-warms:** only needed when traffic has gaps longer than the TTL. If real requests arrive more often than every 5 minutes, they keep the cache warm on their own - don't add an interval re-warm. For bursty traffic with long idle gaps, either re-warm just under the TTL or switch to `ttl: "1h"` and re-warm less often.
 
-\`\`\`python
+```python
 client.messages.create(
     model="{{OPUS_ID}}",
     max_tokens=0,
@@ -293,12 +293,12 @@ client.messages.create(
     }],
     messages=[{"role": "user", "content": "warmup"}],
 )
-\`\`\`
+```
 
-**Breakpoint placement:** put \`cache_control\` on the **last block shared with the real request** (the system prompt or tool definitions) - **not** on the placeholder user message, and **not** via top-level automatic caching (which would key the cache to the placeholder). The placeholder can be any non-whitespace string; it's read during prefill but never answered.
+**Breakpoint placement:** put `cache_control` on the **last block shared with the real request** (the system prompt or tool definitions) - **not** on the placeholder user message, and **not** via top-level automatic caching (which would key the cache to the placeholder). The placeholder can be any non-whitespace string; it's read during prefill but never answered.
 
-**Match the real traffic's thinking and effort settings.** Both are rendered into the prompt (see § Invalidation hierarchy), so a pre-warm with different settings can write a cache entry your real traffic never hits. For adaptive-thinking traffic, send the same \`thinking\` and \`effort\` values in the pre-warm. Traffic that uses extended thinking (\`thinking.type: "enabled"\`, accepted only on Claude 4.6 and earlier models and on Claude Mythos Preview) can't be matched, because \`max_tokens: 0\` rejects that setting (see Rejected combinations below). Whether a pre-warm still helps that traffic depends on where the model renders the thinking configuration, which the docs don't state per model - check \`cache_read_input_tokens\` on the first real request.
+**Match the real traffic's thinking and effort settings.** Both are rendered into the prompt (see § Invalidation hierarchy), so a pre-warm with different settings can write a cache entry your real traffic never hits. For adaptive-thinking traffic, send the same `thinking` and `effort` values in the pre-warm. Traffic that uses extended thinking (`thinking.type: "enabled"`, accepted only on Claude 4.6 and earlier models and on Claude Mythos Preview) can't be matched, because `max_tokens: 0` rejects that setting (see Rejected combinations below). Whether a pre-warm still helps that traffic depends on where the model renders the thinking configuration, which the docs don't state per model - check `cache_read_input_tokens` on the first real request.
 
-**Rejected combinations:** \`max_tokens: 0\` is an \`invalid_request_error\` with \`stream: true\`, \`thinking.type: "enabled"\`, \`output_config.format\`, \`tool_choice\` of \`{"type":"tool"}\` or \`{"type":"any"}\`, the top-level \`compaction\` parameter, or inside a Message Batches request.
+**Rejected combinations:** `max_tokens: 0` is an `invalid_request_error` with `stream: true`, `thinking.type: "enabled"`, `output_config.format`, `tool_choice` of `{"type":"tool"}` or `{"type":"any"}`, the top-level `compaction` parameter, or inside a Message Batches request.
 
-**TTL still applies** - re-warm at least every 5 minutes for the default cache, or use the 1-hour TTL. This replaces the older \`max_tokens: 1\` workaround (no single-token reply to discard, no output tokens billed, intent is unambiguous).
+**TTL still applies** - re-warm at least every 5 minutes for the default cache, or use the 1-hour TTL. This replaces the older `max_tokens: 1` workaround (no single-token reply to discard, no output tokens billed, intent is unambiguous).

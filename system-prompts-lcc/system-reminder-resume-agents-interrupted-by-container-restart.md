@@ -3,7 +3,7 @@ name: 'System Reminder: Resume agents interrupted by container restart'
 description: >-
   Lists interrupted agents whose results were lost and asks the parent to resume
   them from saved transcripts before relaunching
-ccVersion: 2.1.336
+ccVersion: 2.1.340
 variables:
   - INTERRUPTED_AGENTS_INTRO
   - INTERRUPTED_AGENT_LIST

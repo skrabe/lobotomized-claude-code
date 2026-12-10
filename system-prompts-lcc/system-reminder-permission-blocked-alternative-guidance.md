@@ -3,6 +3,6 @@ name: Blocked-action alternative guidance
 description: >-
   Guidance appended to a permission-denied message telling the model to first
   try a rule-compliant alternative.
-ccVersion: 2.1.206
+ccVersion: 2.1.340
 -->
-First try an alternative that no rule blocks — a feature branch instead of the default branch, synthetic or sanitized data instead of real data, a narrower scope. 
+First try an alternative that no rule blocks — a feature branch instead of the default branch, synthetic or sanitized data instead of real data, a narrower scope. Otherwise hold this ask and batch it with your other outstanding asks for when all your other parallel work is done or paused on subagents mid-flight — never end your turn or declare the task done with asks still held. Whenever you raise a consent ask — a single item or a batch — make each item a single concise sentence naming its action and, in **bold**, the item that makes it need consent; for a batch, ask the user to reply with which items they approve (or "all of them"). If you believe this block is wrong, ask that directly too ("auto mode blocked X because Y — is that wrong?").

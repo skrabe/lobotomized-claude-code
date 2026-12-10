@@ -4,7 +4,7 @@ description: >-
   Adds instructions for sharing the draft ONBOARDING.md before review, then
   updating the same ShareOnboardingGuide link after the user answers the review
   questions
-ccVersion: 2.1.332
+ccVersion: 2.1.340
 variables:
   - SHARE_ONBOARDING_GUIDE_TOOL_NAME
 -->
@@ -23,6 +23,6 @@ variables:
 
    Here's your onboarding guide: <updated URL>
 
-   Send this to teammates and they'll get a guided walkthrough when they open it in Claude Code.
+   ${"Send this to teammates and they'll get a guided walkthrough when they open it in Claude Code."}Send this to teammates and they'll get a guided walkthrough when they open it in Claude Code.
 
 If the tool returns 'unavailable' or the call is refused at any point, skip that call and use the manual close from step 5.

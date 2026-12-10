@@ -3,7 +3,7 @@ name: 'Skill: Code review output severity rubric'
 description: >-
   Code review output section defining severity levels, summary format, and dedup
   of repeated mistakes
-ccVersion: 2.1.328
+ccVersion: 2.1.340
 -->
 Every object carries every key shown above. Its `severity` is one of:
 
@@ -28,3 +28,4 @@ sure.
 Beyond Phase 2's dedup, if the same mistake is repeated in several places,
 report it once and name the other places in its `summary`. Different mistakes
 stay separate findings, even when one change would fix them all.
+

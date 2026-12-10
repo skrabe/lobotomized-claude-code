@@ -4,6 +4,6 @@ description: >-
   checkPermissions deny message when the user opts into
   permissions.blockReadsOutsideWorkingDirectories; becomes the tool_result on
   deny.
-ccVersion: 2.1.257
+ccVersion: 2.1.340
 -->
-The user chose to block reads outside the working directories (permissions.blockReadsOutsideWorkingDirectories). Ask the user to add the directory with /add-dir, or to remove that setting.
+the permissions.blockWritesOutsideWorkingDirectories setting blocks writes outside the working directories. Ask the user to add the directory with /add-dir, or to remove that setting.

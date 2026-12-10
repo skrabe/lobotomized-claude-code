@@ -1,7 +1,7 @@
 <!--
 name: 'Data: file.prelude.js'
 description: Text asset file.prelude.js that Claude Code loads by path from its bundle.
-ccVersion: 2.1.334
+ccVersion: 2.1.340
 -->
 // Generated from src/tools/EvalTool/env/file.ts by bun scripts/generate-script-globals.ts: edit that file and run the script.
 'use strict';
@@ -60,8 +60,8 @@ const fail = (soft, message, replacements) => {
 async function edit(path, a, b, c) {
     let bad = badText(path, 'edit: the path');
     const p = str(path);
-    if (isArray(a) && typeof b !== 'string') {
-        const opts = (b !== null && typeof b === 'object' ? b : {});
+    if (isArray(a) && b !== null && !isArray(b) && badText(b, '') !== undefined) {
+        const opts = (b ?? {});
         const all = opts.all === true, soft = opts.soft === true;
         const pairs = a.map((pair, i) => {
             if (!isArray(pair) || pair.length !== 2) {
@@ -77,7 +77,7 @@ async function edit(path, a, b, c) {
         if (bad !== undefined) {
             return fail(soft, bad, 0);
         }
-        const r = await read(p);
+        const r = await read(p, undefined, undefined, false, true);
         if (r === null || typeof r !== 'object' || !('ok' in r)) {
             return fail(soft, 'edit: ' + p + ': ' + (r && r.error), 0);
         }
@@ -107,7 +107,7 @@ async function edit(path, a, b, c) {
                     pairs.length +
                     ': text not found in ' +
                     p +
-                    ' (after the edits before it); the file is untouched.\\nText: ' +
+                    ' (after the edits before it); the file is untouched.\nText: ' +
                     o, 0);
             }
             if (m > 1 && !all) {
@@ -194,18 +194,17 @@ function file(path) {
             return jsonParse((await whole()).content);
         },
         async lines() {
-            return (await whole()).content.split('\\n');
+            return (await whole()).content.split('\n');
         },
         async exists() {
             const r = await read(p, 0, 1, true);
-            if (r !== null && typeof r === 'object' && 'ok' in r) {
+            if (r !== null &&
+                typeof r === 'object' &&
+                ('ok' in r || r.present === true)) {
                 return true;
             }
             if (r && r.missing === true) {
                 return false;
-            }
-            if (r && r.present === true) {
-                return true;
             }
             throw new BuiltinError(str(r && r.error));
         },

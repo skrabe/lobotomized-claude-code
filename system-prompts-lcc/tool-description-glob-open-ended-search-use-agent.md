@@ -4,10 +4,12 @@ description: >-
   Full Glob tool description — the four base bullets plus the note to use the
   Agent tool for open-ended searches needing multiple rounds of globbing and
   grepping.
-ccVersion: 2.1.218
+ccVersion: 2.1.340
 variables:
-  - TOOL_DESCRIPTION_GLOB_OPEN_ENDED_SEARCH_USE_AGENT_VAR_0
   - TOOL_DESCRIPTION_GLOB_OPEN_ENDED_SEARCH_USE_AGENT_VAR_1
 -->
 
-${TOOL_DESCRIPTION_GLOB_OPEN_ENDED_SEARCH_USE_AGENT_VAR_0}
+- Fast file pattern matching tool that works with any codebase size
+- Supports glob patterns like "**/*.js" or "src/**/*.ts"
+- Returns matching file paths sorted by modification time
+- For multi-round open-ended search, use the ${TOOL_DESCRIPTION_GLOB_OPEN_ENDED_SEARCH_USE_AGENT_VAR_1} tool instead (if available)

@@ -3,7 +3,7 @@ name: 'Data: Data visualization anti-patterns'
 description: >-
   data-visualization reference (references/anti-patterns.md) the skill tells the
   model to Read.
-ccVersion: 2.1.314
+ccVersion: 2.1.340
 -->
 # Anti-patterns - what goes wrong
 
@@ -30,7 +30,7 @@ Why: indistinguishable from an existing slot under CVD; breaks the order check.
 Good: Fold the tail into "Other," facet into small multiples, or use composite encoding.
 
 **Bad: Eyeballing colorblind-safety.** "These look different enough."
-Good: Run \`scripts/validate_palette.js\`. Adjacent Delta E >= 8 (OKLab ×100), or 6-8 WITH secondary encoding.
+Good: Run `scripts/validate_palette.js`. Adjacent Delta E >= 8 (OKLab ×100), or 6-8 WITH secondary encoding.
 
 **Bad: A value-ramp on nominal categories.** Coloring each bar darker-where-bigger
 when the categories have no natural order (products, teams, endpoints).
@@ -38,7 +38,7 @@ Why: it double-encodes bar length as hue, burns the only free channel on
 information the chart already shows, and fails the categorical checks by design
 (a ramp spans the lightness band and drops below the chroma floor).
 Good: One series -> one color (slot 1) for every bar. Ordered categories (funnel,
-tiers, age bands) -> the ordinal ramp, validated with \`--ordinal\`.
+tiers, age bands) -> the ordinal ramp, validated with `--ordinal`.
 
 **Bad: Rainbow / non-neighbor sequential.** A multi-hue ramp for magnitude.
 Good: One hue, light->dark. (Analogous neighbors or semantic heat are the only multi-hue
@@ -63,7 +63,7 @@ Good: A stat tile. The number is the chart.
 
 **Bad: A donut/pie for comparing close values.**
 Good: Ranked bars, or the numbers. Part-to-whole at a glance only, <= 6 segments: the tall
-segmented bar (\`choosing-a-form.md\`).
+segmented bar (`choosing-a-form.md`).
 
 **Bad: More than ~7 color classes carrying meaning.**
 Good: A table, or table + chart. Past ~7 bins, adjacent classes blur.
@@ -74,21 +74,21 @@ Good: A table, or table + chart. Past ~7 bins, adjacent classes blur.
 childish, at scale.
 Good: Thin marks, hairline recessive grid/axes, generous padding. Saturated fills are
 for small marks and accents, never large blocks.
-**Exception:** the tall segmented bar (*Figures* in \`marks-and-anatomy.md\`).
+**Exception:** the tall segmented bar (*Figures* in `marks-and-anatomy.md`).
 
 **Bad: Dashed gridlines or axis rules.** Dashing adds visual noise and reads as
 "projection" or "threshold" when it's just a grid.
 Good: Gridlines and axes are solid hairlines, one shade off the surface.
 
 **Bad: A number on every data point.** A value beside every dot or segment is chaos and goes unread.
-Good: A legend is always present for >= 2 series; direct-label *selectively* (the endpoint, the extreme, the one series that matters) and let the axis + tooltip carry the rest.
-**Exception:** the tall segmented bar (*Figures* in \`marks-and-anatomy.md\`).
+Good: Direct-label *selectively* (the endpoint, the extreme, the one series that matters) and let the axis + tooltip carry the rest.
+**Exception:** the tall segmented bar (*Figures* in `marks-and-anatomy.md`).
 
 **Bad: A border drawn around marks to separate them.**
 Good: A 2px surface gap between fills (stacked segments and adjacent bars alike) and a 2px surface ring (on overlapping markers).
 
 **Bad: A label clipped by, or overflowing, a too-small bar or stacked segment** -
-including \`overflow: hidden\` cropping the first/last characters of an in-segment label.
+including `overflow: hidden` cropping the first/last characters of an in-segment label.
 Good: Only render a label inside a mark when it fits with padding; otherwise move it
 outside the bar end, or drop it to the tooltip/legend (the value stays in the table view).
 
@@ -100,9 +100,9 @@ or let the container grow with its content instead of fixing a height.
 **Bad: A display or serif face on the hero figure.** It reads as off-brand decoration.
 Good: The hero figure uses the same sans as everything else.
 
-**Bad: \`tabular-nums\` on a large standalone number.** Equal-width digits make \`121\`
+**Bad: `tabular-nums` on a large standalone number.** Equal-width digits make `121`
 look loose at display sizes.
-Good: Proportional figures on hero and stat-tile values; \`tabular-nums\` only where
+Good: Proportional figures on hero and stat-tile values; `tabular-nums` only where
 numbers align vertically (table rows, axis ticks).
 
 **Bad: Texture on by default, or as decoration.** Dense angled fields are a vestibular

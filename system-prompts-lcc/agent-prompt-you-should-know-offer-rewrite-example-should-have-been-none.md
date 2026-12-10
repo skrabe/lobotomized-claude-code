@@ -3,6 +3,6 @@ name: 'Agent Prompt: You Should Know Offer (Rewrite Example Should Have Been Non
 description: >-
   Observer prompt rewriting-example note that the suggestion may well have
   deserved learn: none
-ccVersion: 2.1.286
+ccVersion: 2.1.340
 -->
-It’s very possible this should have been learn: none.*
+thing to explore, and that the main session isn’t doing it! It’s very possible this should have been learn: none.*

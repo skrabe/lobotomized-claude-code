@@ -3,16 +3,15 @@ name: 'Workflow Script: deep-research'
 description: >-
   Bundled deep-research workflow — a multi-round scoped search pipeline with URL
   dedup, fetch/extract, vote-based verification, and a gap critic between rounds
-ccVersion: 2.1.332
+ccVersion: 2.1.340
 variables:
-  - WORKFLOW_NAME
   - WORKFLOW_DESCRIPTION
   - WORKFLOW_WHEN_TO_USE
   - JSON
   - WORKFLOW_PHASES
 -->
 export const meta = {
-  name: '${WORKFLOW_NAME}',
+  name: 'deep-research',
   description: '${WORKFLOW_DESCRIPTION}',
   whenToUse: '${WORKFLOW_WHEN_TO_USE}',
   phases: ${JSON.stringify(WORKFLOW_PHASES)},

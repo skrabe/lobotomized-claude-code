@@ -3,12 +3,11 @@ name: 'Agent Prompt: Pull request creation'
 description: >-
   Prompt for creating a single GitHub pull request from existing commits with
   branch, template, attribution, shell-formatting, and git-safety guidance
-ccVersion: 2.1.310
+ccVersion: 2.1.340
 variables:
   - DEFAULT_BRANCH
   - REPO_PR_TEMPLATE_CONTEXT_BLOCK
   - ADDITIONAL_PR_GUIDANCE
-  - NULL_VALUE
   - PR_AT_MENTION_NOTIFICATION_WARNING
   - PR_WRITING_GUIDANCE_FN
   - IS_BASH_ENV_FN
@@ -32,9 +31,7 @@ User guidance for this PR: ${ADDITIONAL_PR_GUIDANCE}
 - NEVER skip hooks (--no-verify, --no-gpg-sign, etc) unless the user explicitly requests it
 - Never use git commands with the -i flag (like git rebase -i or git add -i) since they require interactive input which is not supported
 - Use the gh command for ALL GitHub-related tasks including issues, pull requests, checks, and releases. If given a GitHub URL, use gh to fetch it
-${NULL_VALUE?`
-${NULL_VALUE}
-`:""}
+
 ## Your task
 
 Based on the changes above, open a single pull request:

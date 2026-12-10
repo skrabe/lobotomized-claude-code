@@ -3,7 +3,7 @@ name: 'Data: Data visualization choosing a form'
 description: >-
   data-visualization reference (references/choosing-a-form.md) the skill tells
   the model to Read.
-ccVersion: 2.1.325
+ccVersion: 2.1.340
 -->
 # Choosing a form
 
@@ -48,8 +48,8 @@ If a chart *is* right, pick the type by the job:
 - **Emphasis** = the most underused form. One series in the accent hue, the rest in
   the de-emphasis gray. Often the honest answer to "make this chart clearer."
 - **Texture is an opt-in expression, not a default form.** It earns its place only
-  for accessibility (full CVD), print/export, and \`forced-colors\`. Never decorative.
-  -> see \`marks-and-anatomy.md\`.
+  for accessibility (full CVD), print/export, and `forced-colors`. Never decorative.
+  -> see `marks-and-anatomy.md`.
 
 ## Part-to-whole - which bar
 
@@ -63,7 +63,7 @@ limit is a **Meter**, above). Answer it with one of these; the donut stays depri
 | Read the split beside its figures: down the rows of a table or list, or above a list that already gives each part's name and amount | **Thin segmented bar**, no text: the text beside it carries the figures the reader needs, and printing them on the bar adds nothing. One legend for the whole table; a swatch on each list row replaces the legend |
 | See the split change over time, or compare several wholes on one shared axis | **Stacked bar chart** (go horizontal for many / long-named categories): its axis carries the values |
 
-Specs for the two segmented bars -> *Figures* in \`marks-and-anatomy.md\`.
+Specs for the two segmented bars -> *Figures* in `marks-and-anatomy.md`.
 
 ## Series-count ladder (categorical)
 
@@ -71,10 +71,10 @@ Specs for the two segmented bars -> *Figures* in \`marks-and-anatomy.md\`.
 |---|---|
 | 1-3 | color alone is comfortable for everyone; direct-label |
 | 4 | adjacent forms (stacks, bars, lines) stay gate-safe, but direct labels become mandatory - yellow and orange now share the screen; all-pairs forms (scatter, bubble, choropleth, small multiples) cap at **three** - fold to "Other" or facet rather than seat a 4th |
-| 5-6 | soft cap; legend or small multiples |
+| 5-6 | soft cap; names at line ends that sit well apart, else legend or small multiples |
 | 7-8 | token ceiling; past it, fold the tail into "Other," facet into small multiples, or use composite encoding (hue × shape) |
 
-**Exception to direct labels:** the tall segmented bar takes no name labels; its legend names the parts (*Figures* in \`marks-and-anatomy.md\`).
+**Exception to direct labels:** the tall segmented bar takes no name labels; its legend names the parts (*Figures* in `marks-and-anatomy.md`).
 
 Never solve "too many series" by generating more hues. A generated 9th hue is
 indistinguishable from an existing one under CVD and breaks every check.

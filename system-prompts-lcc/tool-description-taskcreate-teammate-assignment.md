@@ -1,13 +1,11 @@
 <!--
 name: 'TaskCreate Description: Teammate Assignment Notes'
 description: >-
-  Conditional bullet block `t` built in Grp() and interpolated into the
-  TaskCreate tool description when teams are enabled, telling the model to write
-  descriptions another agent can act on and to assign owners via TaskUpdate.
-ccVersion: 2.1.326
-variables:
-  - TOOL_DESCRIPTION_TASKCREATE_TEAMMATE_ASSIGNMENT_VAR_0
+  Conditional bullet block built in the TaskCreate prompt builder and
+  interpolated into the TaskCreate tool description when teams are enabled
+  (Bs()): a slotted description-detail bullet (chosen by the description mode)
+  plus assigning owners via TaskUpdate.
+ccVersion: 2.1.340
 -->
-
-- ${TOOL_DESCRIPTION_TASKCREATE_TEAMMATE_ASSIGNMENT_VAR_0}
-- New tasks are created with status 'pending' and no owner - use TaskUpdate with the \`owner\` parameter to assign them
+- Include enough detail in the description for another agent to understand and complete the task
+- New tasks are created with status 'pending' and no owner - use TaskUpdate with the `owner` parameter to assign them

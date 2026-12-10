@@ -4,11 +4,11 @@ description: >-
   Declarations of this build's built-in tool inputs (BuiltinToolInputs), laid
   beside mods as claude-code-tools/index.d.ts that the plugin-authoring skill
   tells the model to read.
-ccVersion: 2.1.336
+ccVersion: 2.1.340
 -->
 // The inputs of the built-in tools this build has, from each tool's
 // input schema. Merges into ToolCallInput (BuiltinToolInputs) so
-// \`e.tool === "Bash"\` narrows to the tool's arguments.
+// `e.tool === "Bash"` narrows to the tool's arguments.
 declare module 'claude-code' {
   interface BuiltinToolInputs {
     Agent: {
@@ -22,11 +22,6 @@ declare module 'claude-code' {
       team_name?: string
       mode?: "acceptEdits" | "auto" | "bypassPermissions" | "default" | "dontAsk" | "plan" | "bubble"
       isolation?: "worktree" | "remote"
-    }
-    AppifactRepl: {
-      skill?: string
-      artifact?: string
-      code: string
     }
     Artifact: {
       action?: "publish" | "list" | "read" | "list_types" | "describe_type" | "quickstart" | "comments" | "reply" | "resolve" | "watch" | "unwatch" | "status" | "resume_replies" | "read_db" | "write_db" | "list_files" | "read_file" | "pin" | "unpin"
@@ -154,10 +149,6 @@ declare module 'claude-code' {
       description?: string
       run_in_background?: boolean
       dangerouslyDisableSandbox?: boolean
-    }
-    ClaudeDesign: {
-      operation: string
-      arguments: {}
     }
     CronCreate: {
       cron: string
@@ -287,6 +278,10 @@ declare module 'claude-code' {
       line: number
       character: number
       query?: string
+    }
+    MarkChapter: {
+      title: string
+      summary?: string
     }
     McpTaskCheck: {
       task_id: string
@@ -651,6 +646,7 @@ declare module 'claude-code' {
       query: string
       max_results?: number
     }
+    wait: {}
     WaitForMcpServers: {
       servers?: string[]
     }
@@ -693,7 +689,7 @@ declare module 'claude-code' {
 
 // The structured results of the same tools, from each tool's output
 // schema. Merges into ToolCallResult (BuiltinToolResults) so after
-// \`e.tool === "Bash"\` the \`result\` of \`next(e)\` is the tool's record.
+// `e.tool === "Bash"` the `result` of `next(e)` is the tool's record.
 declare module 'claude-code' {
   interface BuiltinToolResults {
     Agent: {
@@ -794,21 +790,6 @@ declare module 'claude-code' {
       description: string
       prompt: string
       outputFile: string
-    }
-    AppifactRepl: {
-      output: string
-      stderr: string
-      exitCode: number | null
-      signal: string | null
-      note?: string
-      seen?: Array<{
-        text: string
-        images: Array<{
-          media_type: "image/png" | "image/jpeg"
-          data: string
-        }>
-      }>
-      toolsUsed?: string[]
     }
     Artifact: {
       created_from_type: true
@@ -934,6 +915,7 @@ declare module 'claude-code' {
       iconDropped?: true
       audience?: string
       folder_audience?: "others" | "unknown"
+      outsiders_invited?: true
       seq?: number
       unchanged?: true
       merged_over?: {
@@ -1192,7 +1174,6 @@ declare module 'claude-code' {
           }
           skill_in_result: boolean
           capabilities_skill: boolean
-          repl_tool?: boolean
         }
       }
     } | {
@@ -1202,6 +1183,7 @@ declare module 'claude-code' {
       foreign?: true
       cursor?: string
       outside_org?: boolean
+      outsiders_invited?: true
       page_owns_threads?: boolean
       names?: {}
       threads: {
@@ -1554,6 +1536,7 @@ declare module 'claude-code' {
         public_read?: true
         narrowed?: true
         single_page?: true
+        assets_undeclared?: true
         from_type?: true
         type?: {
           url: string
@@ -1692,19 +1675,6 @@ declare module 'claude-code' {
         }[]
         issuesDropped?: number
         renderError?: string
-      }
-    } | {
-      emulatorPreview: {
-        file: string
-        outcome: string
-        pictures: {
-          path: string
-          base64?: string
-        }[]
-        marks?: string[]
-        errors?: string[]
-        outline?: string
-        stopped?: string
       }
     }
     ArtifactCheck: {
@@ -1831,6 +1801,7 @@ declare module 'claude-code' {
       iconDropped?: true
       audience?: string
       folder_audience?: "others" | "unknown"
+      outsiders_invited?: true
       seq?: number
       unchanged?: true
       merged_over?: {
@@ -2089,7 +2060,6 @@ declare module 'claude-code' {
           }
           skill_in_result: boolean
           capabilities_skill: boolean
-          repl_tool?: boolean
         }
       }
     } | {
@@ -2099,6 +2069,7 @@ declare module 'claude-code' {
       foreign?: true
       cursor?: string
       outside_org?: boolean
+      outsiders_invited?: true
       page_owns_threads?: boolean
       names?: {}
       threads: {
@@ -2451,6 +2422,7 @@ declare module 'claude-code' {
         public_read?: true
         narrowed?: true
         single_page?: true
+        assets_undeclared?: true
         from_type?: true
         type?: {
           url: string
@@ -2589,19 +2561,6 @@ declare module 'claude-code' {
         }[]
         issuesDropped?: number
         renderError?: string
-      }
-    } | {
-      emulatorPreview: {
-        file: string
-        outcome: string
-        pictures: {
-          path: string
-          base64?: string
-        }[]
-        marks?: string[]
-        errors?: string[]
-        outline?: string
-        stopped?: string
       }
     }
     ArtifactComments: {
@@ -2728,6 +2687,7 @@ declare module 'claude-code' {
       iconDropped?: true
       audience?: string
       folder_audience?: "others" | "unknown"
+      outsiders_invited?: true
       seq?: number
       unchanged?: true
       merged_over?: {
@@ -2986,7 +2946,6 @@ declare module 'claude-code' {
           }
           skill_in_result: boolean
           capabilities_skill: boolean
-          repl_tool?: boolean
         }
       }
     } | {
@@ -2996,6 +2955,7 @@ declare module 'claude-code' {
       foreign?: true
       cursor?: string
       outside_org?: boolean
+      outsiders_invited?: true
       page_owns_threads?: boolean
       names?: {}
       threads: {
@@ -3348,6 +3308,7 @@ declare module 'claude-code' {
         public_read?: true
         narrowed?: true
         single_page?: true
+        assets_undeclared?: true
         from_type?: true
         type?: {
           url: string
@@ -3486,19 +3447,6 @@ declare module 'claude-code' {
         }[]
         issuesDropped?: number
         renderError?: string
-      }
-    } | {
-      emulatorPreview: {
-        file: string
-        outcome: string
-        pictures: {
-          path: string
-          base64?: string
-        }[]
-        marks?: string[]
-        errors?: string[]
-        outline?: string
-        stopped?: string
       }
     }
     ArtifactData: {
@@ -3625,6 +3573,7 @@ declare module 'claude-code' {
       iconDropped?: true
       audience?: string
       folder_audience?: "others" | "unknown"
+      outsiders_invited?: true
       seq?: number
       unchanged?: true
       merged_over?: {
@@ -3883,7 +3832,6 @@ declare module 'claude-code' {
           }
           skill_in_result: boolean
           capabilities_skill: boolean
-          repl_tool?: boolean
         }
       }
     } | {
@@ -3893,6 +3841,7 @@ declare module 'claude-code' {
       foreign?: true
       cursor?: string
       outside_org?: boolean
+      outsiders_invited?: true
       page_owns_threads?: boolean
       names?: {}
       threads: {
@@ -4245,6 +4194,7 @@ declare module 'claude-code' {
         public_read?: true
         narrowed?: true
         single_page?: true
+        assets_undeclared?: true
         from_type?: true
         type?: {
           url: string
@@ -4384,19 +4334,6 @@ declare module 'claude-code' {
         issuesDropped?: number
         renderError?: string
       }
-    } | {
-      emulatorPreview: {
-        file: string
-        outcome: string
-        pictures: {
-          path: string
-          base64?: string
-        }[]
-        marks?: string[]
-        errors?: string[]
-        outline?: string
-        stopped?: string
-      }
     }
     AskUserQuestion: {
       questions: Array<{
@@ -4499,11 +4436,6 @@ declare module 'claude-code' {
       }
       viewedImagePaths?: string[]
       hiddenRunFailure?: "tests" | "other"
-    }
-    ClaudeDesign: {
-      operation: string
-      content: {}[]
-      isError?: boolean
     }
     CronCreate: {
       id: string
@@ -4856,6 +4788,7 @@ declare module 'claude-code' {
       resultCount?: number
       fileCount?: number
     }
+    MarkChapter: {}
     McpTaskCheck: {
       message: string
       isError: boolean
@@ -5008,12 +4941,14 @@ declare module 'claude-code' {
     Projects: {
       method: "project_info"
       notice?: string
+      dates_notice?: string
       name: string
       description: string
       instructions: string
       docs: Array<{
         path: string
         created_at: string | null
+        updated_at?: string
       }>
       files?: Array<{
         path: string
@@ -5038,6 +4973,8 @@ declare module 'claude-code' {
       local_file?: string
       size_bytes?: number
       created_at: string | null
+      updated_at?: string
+      dates_notice?: string
     } | {
       method: "project_search"
       notice?: string
@@ -5046,6 +4983,7 @@ declare module 'claude-code' {
         name?: string
         doc_uuid?: string
         text?: string
+        updated_at?: string
         image_attached?: boolean
         page?: number
       }[]
@@ -5173,6 +5111,7 @@ declare module 'claude-code' {
         name: string
         mimeType?: string
       }>
+      leftOut?: number
       error?: string
     }
     ReadMcpResourceTool: {
@@ -5327,6 +5266,7 @@ declare module 'claude-code' {
       log_path: string
       health_port: number
       command: string
+      locked_to_account?: string
     }
     self_hosted_runner_tail_log: {
       lines: string
@@ -5566,6 +5506,9 @@ declare module 'claude-code' {
         errorCode?: string
         error?: string
       }[]
+    }
+    wait: {
+      said: string
     }
     WaitForMcpServers: {
       ready: boolean

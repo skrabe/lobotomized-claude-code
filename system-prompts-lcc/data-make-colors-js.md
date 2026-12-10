@@ -1,12 +1,12 @@
 <!--
 name: 'Data: make-colors.js'
 description: Text asset make-colors.js that Claude Code loads by path from its bundle.
-ccVersion: 2.1.336
+ccVersion: 2.1.340
 -->
 // make-colors.js: copy this file into your mod's hooks folder, and leave it as it is.
 // Generated from the design system's theme code. Don't edit it.
-// sources-sha256: e3d77cf60fae5d81e900a2ee8f29a3d43c96d772d45de3e57a9c5b82c065b20b
-// body-sha256: 1dcb4414489a6b42d988bd109889b8a68c650d0d6bf58f3c25a49c7fa0c3c3d9
+// sources-sha256: e559575ab5a3479b384feda46bb1443b7ebc02a0b32575eb494497667b668b84
+// body-sha256: fc2b7f2d7ce1f601fe6b3788eca821190b2cee9714cc3950f69b1358ccdbba0b
 var THEME_GRAPH = {
   border: "alpha-2",
   "alpha-2": "@neutral-900/10",
@@ -37,11 +37,13 @@ var THEME_GRAPH = {
   "shadow-drop-glow": "inset 0 0 24px -2px {@fill-accent/20}",
   "shadow-drop-glow-danger": "inset 0 0 24px -2px {@fill-danger/20}",
   "ring-color": "border",
-  "focus-shadow": ["inset 0 0 0 1px {page-bg}, 0 0 0 1px {fill-accent}, 0 0 6px 1px {bg-accent}", "inset 0 0 0 1px {page-bg}, 0 0 0 1px {fill-accent}, 0 0 6px 1px {@role-accent-600/60}"],
+  "focus-shadow": "inset 0 0 0 1px {page-bg}, 0 0 0 1px {fill-accent}, 0 0 6px 1px {bg-accent-halo}",
   "page-bg": "surface-0",
   "surface-0": ["gray-20", "gray-900"],
+  "bg-accent-halo": ["bg-accent", "@role-accent-600/60"],
   "bg-accent": "@role-accent-450/12",
-  "focus-shadow-danger": ["inset 0 0 0 1px {page-bg}, 0 0 0 1px {fill-danger}, 0 0 6px 1px {bg-danger}", "inset 0 0 0 1px {page-bg}, 0 0 0 1px {fill-danger}, 0 0 6px 1px {@role-danger-600/60}"],
+  "focus-shadow-danger": "inset 0 0 0 1px {page-bg}, 0 0 0 1px {fill-danger}, 0 0 6px 1px {bg-danger-halo}",
+  "bg-danger-halo": ["bg-danger", "@role-danger-600/60"],
   "bg-danger": ["@role-danger-450/12", "@role-danger-450/20"],
   "pictogram-highlight-default": ["gray-80", "gray-650"],
   "neutral-0": ["gray-0", "gray-900"],
@@ -467,13 +469,13 @@ function readColor(literal) {
   }
   if (v === "transparent")
     return [0, 0, 0, 0];
-  if (m = v.match(/^rgba?\\(\\s*([\\d.]+)[,\\s]+([\\d.]+)[,\\s]+([\\d.]+)(?:\\s*[,/]\\s*([\\d.]+%?))?\\s*\\)$/))
+  if (m = v.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/))
     return [Number(m[1]), Number(m[2]), Number(m[3]), alphaOf(m[4])];
-  if (m = v.match(/^hsl\\(\\s*0\\s+0%\\s+([\\d.]+)%\\s*\\/\\s*([\\d.]+%?)\\s*\\)$/)) {
+  if (m = v.match(/^hsl\(\s*0\s+0%\s+([\d.]+)%\s*\/\s*([\d.]+%?)\s*\)$/)) {
     let c = Math.round(Number(m[1]) * 2.55);
     return [c, c, c, alphaOf(m[2])];
   }
-  if (m = v.match(/^color-mix\\(in srgb,\\s*(#[0-9a-f]{6})\\s+([\\d.]+)%,\\s*transparent\\)$/i)) {
+  if (m = v.match(/^color-mix\(in srgb,\s*(#[0-9a-f]{6})\s+([\d.]+)%,\s*transparent\)$/i)) {
     let c = readColor(m[1] ?? "");
     return c && [c[0], c[1], c[2], Number(m[2]) / 100];
   }
@@ -494,7 +496,7 @@ function evaluatePairing(colorOf, pairing, mode) {
   let { token, against } = pairing, ink = colorOf(token, pairing.darkScope ? "dark" : mode), ground = colorOf(against, mode), results = planesOf(pairing, ground[3] === 1).map((plane) => {
     let under = colorOf(plane, mode);
     if (under[3] !== 1)
-      throw Error(plane === pairing.over ? \`\${token}, pair against "\${against}": "\${plane}" is see-through in \${mode} mode, so the check does not know what is under it. Name an opaque token in \\\`over\\\`.\` : \`\${plane} is see-through in \${mode} mode, so a see-through color laid over it (\${token} on \${against}) cannot be checked. Make \${plane} opaque, or name an opaque token in the pair's \\\`over\\\`.\`);
+      throw Error(plane === pairing.over ? `${token}, pair against "${against}": "${plane}" is see-through in ${mode} mode, so the check does not know what is under it. Name an opaque token in \`over\`.` : `${plane} is see-through in ${mode} mode, so a see-through color laid over it (${token} on ${against}) cannot be checked. Make ${plane} opaque, or name an opaque token in the pair's \`over\`.`);
     let background = over(ground, under), foreground = over(ink, background);
     return {
       ratio: contrastRatio2(foreground, background),
@@ -503,7 +505,7 @@ function evaluatePairing(colorOf, pairing, mode) {
     };
   });
   if (results.some((r) => !Number.isFinite(r.ratio)))
-    throw Error(\`\${token} on \${against} (\${mode} mode): the ratio is not a number. One of the colors involved, or the plane under them, has a number the contrast check could not read; check how each is written.\`);
+    throw Error(`${token} on ${against} (${mode} mode): the ratio is not a number. One of the colors involved, or the plane under them, has a number the contrast check could not read; check how each is written.`);
   return results.reduce((low, r) => r.ratio < low.ratio ? r : low);
 }
 
@@ -512,7 +514,7 @@ function checkThemeWith(rows, themed, unthemed) {
   let nameOf = (written) => written.split("=")[0] ?? written, reader = (literals) => (written, mode) => {
     let [name = written, fixed] = written.split("="), [light = "", dark] = (fixed ?? "").split("|"), value = fixed === void 0 ? literals(name, mode) : mode === "dark" ? dark ?? light : light, color = value === void 0 ? void 0 : readColor(value);
     if (color === void 0)
-      throw Error(value === void 0 ? \`The contrast table names "\${name}", which is neither a token a theme moves nor a fixed color. This is a bug in make-colors.js.\` : \`\${name} resolves to \${JSON.stringify(value)} in \${mode} mode, which the contrast check cannot read as a color.\`);
+      throw Error(value === void 0 ? `The contrast table names "${name}", which is neither a token a theme moves nor a fixed color. This is a bug in make-colors.js.` : `${name} resolves to ${JSON.stringify(value)} in ${mode} mode, which the contrast check cannot read as a color.`);
     return color;
   }, issues = [];
   for (let [token, against, target, over, darkScope] of rows) {
@@ -527,7 +529,7 @@ function checkThemeWith(rows, themed, unthemed) {
       let stock = evaluatePairing(reader(unthemed), pairing, mode).ratio, got = evaluatePairing(reader(themed), pairing, mode), floor = Math.min(TARGET_RATIO[target], oneDecimalDown(stock));
       if (Math.round(got.ratio * 100) / 100 >= floor)
         continue;
-      let ground = got.over === against ? nameOf(against) : \`\${nameOf(against)} over \${nameOf(got.over)}\`;
+      let ground = got.over === against ? nameOf(against) : `${nameOf(against)} over ${nameOf(got.over)}`;
       issues.push({
         level: target === "AAA" ? "warning" : "error",
         mode,
@@ -539,7 +541,7 @@ function checkThemeWith(rows, themed, unthemed) {
         ratio: got.ratio,
         floor,
         stock,
-        message: \`\${nameOf(token)} on \${ground} is \${got.ratio.toFixed(2)}:1 in \${mode} mode; it needs \${floor}:1\` + (floor < TARGET_RATIO[target] ? \` (the design system's own pair is \${stock.toFixed(2)}:1, itself under \${TARGET_RATIO[target]}:1).\` : \` (the design system's own pair: \${stock.toFixed(2)}:1).\`) + (darkScope === 1 ? " The tooltip uses the dark half's colors in both modes, so change them there." : "")
+        message: `${nameOf(token)} on ${ground} is ${got.ratio.toFixed(2)}:1 in ${mode} mode; it needs ${floor}:1` + (floor < TARGET_RATIO[target] ? ` (the design system's own pair is ${stock.toFixed(2)}:1, itself under ${TARGET_RATIO[target]}:1).` : ` (the design system's own pair: ${stock.toFixed(2)}:1).`) + (darkScope === 1 ? " The tooltip uses the dark half's colors in both modes, so change them there." : "")
       });
     }
   }
@@ -550,7 +552,7 @@ var RGB = [0, 1, 2];
 function channelsOf(fn, name, hex) {
   let digits = /^#([0-9a-fA-F]{6})$/.exec(hex)?.[1];
   if (digits === void 0)
-    throw Error(\`\${fn}: ref "\${name}" resolved to \${JSON.stringify(hex)} — \` + "expected a 6-digit hex. Chain through a palette stop.");
+    throw Error(`${fn}: ref "${name}" resolved to ${JSON.stringify(hex)} — ` + "expected a 6-digit hex. Chain through a palette stop.");
   let n = parseInt(digits, 16);
   return [n >> 16 & 255, n >> 8 & 255, n & 255];
 }
@@ -559,10 +561,10 @@ function evalExpr(expr, literalOf, nameOf) {
     case "ref":
       return literalOf(expr.ref);
     case "alpha":
-      return \`rgba(\${channelsOf("atAlpha", nameOf(expr.ref), literalOf(expr.ref)).join(", ")}, \${+(expr.pct / 100).toFixed(6)})\`;
+      return `rgba(${channelsOf("atAlpha", nameOf(expr.ref), literalOf(expr.ref)).join(", ")}, ${+(expr.pct / 100).toFixed(6)})`;
     case "over": {
       let c = channelsOf("over", nameOf(expr.ref), literalOf(expr.ref));
-      return \`#\${RGB.map((i) => Math.round((expr.top[i] * expr.pct + c[i] * (100 - expr.pct)) / 100).toString(16).padStart(2, "0")).join("")}\`;
+      return `#${RGB.map((i) => Math.round((expr.top[i] * expr.pct + c[i] * (100 - expr.pct)) / 100).toString(16).padStart(2, "0")).join("")}`;
     }
     case "css": {
       let out = expr.strings[0] ?? "";
@@ -589,7 +591,7 @@ function parseForm(text) {
     return { op: "css", strings: [text.slice(1)], parts: [] };
   if (NAME.test(text) || /^[@^]/.test(text))
     return part(text);
-  let pieces = text.split(/\\{([^}]*)\\}/);
+  let pieces = text.split(/\{([^}]*)\}/);
   return {
     op: "css",
     strings: pieces.filter((_, i) => i % 2 === 0),
@@ -603,7 +605,7 @@ function evaluator(graph, inputs, dark) {
       return seen;
     let entry = Object.hasOwn(graph, name) ? graph[name] : void 0, form = typeof entry === "string" ? entry : entry?.[dark ? 1 : 0], value = form === void 0 ? Object.hasOwn(inputs, name) ? inputs[name] : void 0 : evalExpr(parseForm(form), literalOf, (r) => r);
     if (value === void 0)
-      throw Error(\`The theme graph reads \${name}, which is neither a theme input nor in the graph. This is a bug in make-colors.js.\`);
+      throw Error(`The theme graph reads ${name}, which is neither a theme input nor in the graph. This is a bug in make-colors.js.`);
     return known.set(name, value), value;
   };
   return (name) => Object.hasOwn(graph, name) || Object.hasOwn(inputs, name) ? literalOf(name) : void 0;
@@ -667,11 +669,11 @@ function shown(v) {
 }
 function assertThemeId(id) {
   if (!isThemeId(id))
-    throw Error(\`A theme id starts with a lowercase letter and uses only lowercase letters, digits and hyphens, 32 characters at most; got \${shown(id)}.\`);
+    throw Error(`A theme id starts with a lowercase letter and uses only lowercase letters, digits and hyphens, 32 characters at most; got ${shown(id)}.`);
 }
 function assertHexColor(v, what) {
   if (!isHexColor(v))
-    throw Error(\`\${what} is \${shown(v)}. Theme colors are six-digit hex, like #1e1e2e.\`);
+    throw Error(`${what} is ${shown(v)}. Theme colors are six-digit hex, like #1e1e2e.`);
 }
 
 var DATA = {
@@ -684,7 +686,7 @@ function themeInputValues(theme, mode) {
     let value = savedUnder(given, name);
     if (value !== void 0) {
       if (!isHexColor(value))
-        assertHexColor(value, \`\${name} (\${mode}) in the theme \${shown(theme?.id)}\`);
+        assertHexColor(value, `${name} (${mode}) in the theme ${shown(theme?.id)}`);
       inputs[name] = value;
     }
   }
@@ -698,7 +700,7 @@ function literalsFor(theme) {
 function checkTheme(theme) {
   let inputs = Object(theme).inputs, isObject = (v) => typeof v === "object" && v !== null;
   if (!isObject(theme) || !isObject(inputs) || !isObject(Object(inputs).light) || !isObject(Object(inputs).dark))
-    throw Error(\`checkTheme takes the object defineTheme or parseTheme returns, with its light and dark inputs; got \${shown(theme)}.\`);
+    throw Error(`checkTheme takes the object defineTheme or parseTheme returns, with its light and dark inputs; got ${shown(theme)}.`);
   return checkThemeWith(THEME_PAIRS, literalsFor(theme), literalsFor(null));
 }
 
@@ -721,7 +723,7 @@ var RAMP_STOPS = "0 10 20 30 40 50 60 70 80 90 100 150 200 250 300 350 400 450 5
 
 var isFields = (v) => typeof v === "object" && v !== null && !Array.isArray(v), fieldsOf = (v) => isFields(v) ? v : {};
 function part(v, where) {
-  return v === void 0 || isFields(v) ? fieldsOf(v) : fail(\`\${where} is \${shown(v)}; it has to be an object.\`);
+  return v === void 0 || isFields(v) ? fieldsOf(v) : fail(`${where} is ${shown(v)}; it has to be an object.`);
 }
 var LIGHTNESS_SLACK = 0.0001, NEUTRAL_CHROMA = 0.004, MATCH_CHROMA = 0.03, MAX_GAIN = 3;
 function fail(message) {
@@ -730,35 +732,35 @@ function fail(message) {
 function onlyKeys(from, known, where) {
   for (let key of Object.keys(from))
     if (!known.includes(key))
-      fail(\`\${where} has \${shown(key)}, which is not something it can set. It takes: \${known.join(", ")}.\`);
+      fail(`${where} has ${shown(key)}, which is not something it can set. It takes: ${known.join(", ")}.`);
 }
 function colorsAt(from, keys, where, why) {
   return Object.fromEntries(keys.map((k) => {
-    let hex = from[k] ?? fail(\`\${where} has no \${k}. \${why}: \${keys.join(", ")}.\`);
-    return assertHexColor(hex, \`\${where}[\${k}]\`), [k, hex];
+    let hex = from[k] ?? fail(`${where} has no ${k}. ${why}: ${keys.join(", ")}.`);
+    return assertHexColor(hex, `${where}[${k}]`), [k, hex];
   }));
 }
-var pick = (ramp, stop) => ramp[stop] ?? fail(\`defineTheme looked up stop \${stop} on a ramp that has none. This is a bug in make-colors.js.\`);
+var pick = (ramp, stop) => ramp[stop] ?? fail(`defineTheme looked up stop ${stop} on a ramp that has none. This is a bug in make-colors.js.`);
 function grayFromAnchors(stopOf, stops, stock, mode, anchors) {
-  let where = \`\${mode}.gray.anchors\`, placed = /* @__PURE__ */ new Map;
+  let where = `${mode}.gray.anchors`, placed = /* @__PURE__ */ new Map;
   for (let [anchor, hex] of Object.entries(anchors)) {
     if (hex === void 0)
       continue;
-    let stop = Object.hasOwn(stopOf, anchor) ? stopOf[anchor] ?? 0 : fail(\`\${where} names \${shown(anchor)}. A gray ramp can be anchored on: \${Object.keys(stopOf).join(", ")}.\`);
-    assertHexColor(hex, \`\${where}[\${shown(anchor)}]\`);
+    let stop = Object.hasOwn(stopOf, anchor) ? stopOf[anchor] ?? 0 : fail(`${where} names ${shown(anchor)}. A gray ramp can be anchored on: ${Object.keys(stopOf).join(", ")}.`);
+    assertHexColor(hex, `${where}[${shown(anchor)}]`);
     let other = placed.get(stop);
     if (other !== void 0 && other.hex.toLowerCase() !== hex.toLowerCase())
-      fail(\`In \${mode} mode the design system paints \${other.anchor} and \${anchor} with the same gray (gray-\${stop}), so they need the same color; got \${other.hex} and \${hex}. Give them one color, or leave one out.\`);
+      fail(`In ${mode} mode the design system paints ${other.anchor} and ${anchor} with the same gray (gray-${stop}), so they need the same color; got ${other.hex} and ${hex}. Give them one color, or leave one out.`);
     placed.set(stop, { hex, anchor });
   }
   for (let required of ["surface-0", "text-primary"])
     if (anchors[required] === void 0)
-      fail(\`\${where} needs "\${required}": the ramp is laid out between the page and the text on it.\`);
+      fail(`${where} needs "${required}": the ramp is laid out between the page and the text on it.`);
   let order = [...placed].sort(([a], [b]) => a - b);
   order.forEach(([stop, { hex, anchor }], i) => {
     let [prevStop, prev] = order[i - 1] ?? [];
     if (prev !== void 0 && hexToLab(hex)[0] > hexToLab(prev.hex)[0] + LIGHTNESS_SLACK)
-      fail(\`In \${mode} mode \${anchor} (gray-\${stop}, \${hex}) is lighter than \${prev.anchor} (gray-\${prevStop}, \${prev.hex}). The gray ramp runs from lightest at gray-0 to darkest at gray-900, so \${anchor} has to be the darker of the two, or the same.\`);
+      fail(`In ${mode} mode ${anchor} (gray-${stop}, ${hex}) is lighter than ${prev.anchor} (gray-${prevStop}, ${prev.hex}). The gray ramp runs from lightest at gray-0 to darkest at gray-900, so ${anchor} has to be the darker of the two, or the same.`);
   });
   let ladder = (s) => hexToLab(pick(stock, s))[0], knots = order.map(([s, { hex }]) => ({
     t: ladder(s),
@@ -774,18 +776,18 @@ function grayFromAnchors(stopOf, stops, stock, mode, anchors) {
 }
 function roleSpec(v, where, grid) {
   if (typeof v !== "string" && v !== void 0 && !isFields(v))
-    fail(\`\${where} is \${shown(v)}. Give a color like "#1e66f5", or an object with seed, stops or fillShade.\`);
+    fail(`${where} is ${shown(v)}. Give a color like "#1e66f5", or an object with seed, stops or fillShade.`);
   let spec = typeof v === "string" ? { seed: v } : fieldsOf(v);
   if (onlyKeys(spec, ["seed", "stops", "fillShade"], where), spec.seed !== void 0)
-    assertHexColor(spec.seed, \`\${where}.seed\`);
-  let byHand = part(spec.stops, \`\${where}.stops\`);
-  onlyKeys(byHand, grid.map(String), \`\${where}.stops\`);
+    assertHexColor(spec.seed, `${where}.seed`);
+  let byHand = part(spec.stops, `${where}.stops`);
+  onlyKeys(byHand, grid.map(String), `${where}.stops`);
   for (let [stop, hex] of Object.entries(byHand))
     if (hex !== void 0)
-      assertHexColor(hex, \`\${where}.stops[\${stop}]\`);
+      assertHexColor(hex, `${where}.stops[${stop}]`);
   let { fillShade } = spec;
   if (fillShade !== void 0 && (typeof fillShade !== "number" || !grid.includes(fillShade)))
-    fail(\`\${where}.fillShade is \${shown(fillShade)}. It names the stop filled controls use: \${grid.join(", ")}.\`);
+    fail(`${where}.fillShade is ${shown(fillShade)}. It names the stop filled controls use: ${grid.join(", ")}.`);
   return Object.fromEntries(Object.entries({ ...spec, stops: byHand }).filter(([, value]) => value !== void 0));
 }
 function rampFromSeed(stops, stock, seed) {
@@ -804,41 +806,41 @@ function inkOn(fill, gray, stockEnd, floor) {
 }
 function deriveWith(data, def) {
   if (!isFields(def))
-    return fail(\`defineTheme takes an object like { id, label, roles, light, dark }; got \${shown(def)}.\`);
+    return fail(`defineTheme takes an object like { id, label, roles, light, dark }; got ${shown(def)}.`);
   onlyKeys(def, ["id", "label", "roles", "light", "dark", "codeTheme"], "The theme definition");
   let { id, label } = def;
   if (assertThemeId(id), typeof label !== "string" || label === "" || label.length > 64)
-    fail(\`The theme "\${id}" needs a label of 1 to 64 characters: the name people see in a picker.\`);
+    fail(`The theme "${id}" needs a label of 1 to 64 characters: the name people see in a picker.`);
   if (!def.roles && !def.light && !def.dark)
-    fail(\`The theme "\${id}" sets nothing. Give it "roles", a "light" half or a "dark" half.\`);
+    fail(`The theme "${id}" sets nothing. Give it "roles", a "light" half or a "dark" half.`);
   let stops = data.stops.split(" ").map(Number), names = inputNamesOf(data), roleNames = Object.keys(data.roles);
   onlyKeys(part(def.roles, "roles"), roleNames, "roles");
   let unpack = (packed) => Object.fromEntries(stops.map((s, i) => [s, "#" + packed.slice(i * 6, i * 6 + 6)])), gitKeys = names.flatMap((n) => n.startsWith("text-git-") ? [n.slice(9)] : []), build = (mode) => {
     let stock = stockInputsOf(data, mode), half = def[mode] === void 0 ? void 0 : part(def[mode], mode), out = {};
     if (half !== void 0)
-      onlyKeys(half, ["gray", "roles", "git"], mode), onlyKeys(part(half.roles, \`\${mode}.roles\`), roleNames, \`\${mode}.roles\`);
-    let stockGray = Object.fromEntries(stops.map((s) => [s, stock[\`gray-\${s}\`] ?? ""])), g = part(half?.gray, \`\${mode}.gray\`);
-    if (onlyKeys(g, ["anchors", "stops"], \`\${mode}.gray\`), half?.gray !== void 0 && !g.stops && !g.anchors)
-      fail(\`\${mode}.gray needs "anchors" (a few colors named after what they paint, with "stops" for single stops set by hand) or "stops" alone (all \${stops.length} stops).\`);
-    let byHand = g.anchors ? part(g.stops, \`\${mode}.gray.stops\`) : {};
+      onlyKeys(half, ["gray", "roles", "git"], mode), onlyKeys(part(half.roles, `${mode}.roles`), roleNames, `${mode}.roles`);
+    let stockGray = Object.fromEntries(stops.map((s) => [s, stock[`gray-${s}`] ?? ""])), g = part(half?.gray, `${mode}.gray`);
+    if (onlyKeys(g, ["anchors", "stops"], `${mode}.gray`), half?.gray !== void 0 && !g.stops && !g.anchors)
+      fail(`${mode}.gray needs "anchors" (a few colors named after what they paint, with "stops" for single stops set by hand) or "stops" alone (all ${stops.length} stops).`);
+    let byHand = g.anchors ? part(g.stops, `${mode}.gray.stops`) : {};
     if (g.anchors) {
-      onlyKeys(byHand, stops.map(String), \`\${mode}.gray.stops\`);
+      onlyKeys(byHand, stops.map(String), `${mode}.gray.stops`);
       for (let [stop, hex] of Object.entries(byHand))
         if (hex !== void 0)
-          assertHexColor(hex, \`\${mode}.gray.stops[\${stop}]\`);
+          assertHexColor(hex, `${mode}.gray.stops[${stop}]`);
     }
     let gray = {
-      ...half?.gray === void 0 ? stockGray : g.anchors ? grayFromAnchors(data.anchorStops[mode], stops, stockGray, mode, part(g.anchors, \`\${mode}.gray.anchors\`)) : colorsAt(part(g.stops, \`\${mode}.gray.stops\`), stops, \`\${mode}.gray.stops\`, "A full ramp sets every stop"),
+      ...half?.gray === void 0 ? stockGray : g.anchors ? grayFromAnchors(data.anchorStops[mode], stops, stockGray, mode, part(g.anchors, `${mode}.gray.anchors`)) : colorsAt(part(g.stops, `${mode}.gray.stops`), stops, `${mode}.gray.stops`, "A full ramp sets every stop"),
       ...Object.fromEntries(Object.entries(byHand).flatMap(([stop, hex]) => typeof hex === "string" ? [[Number(stop), hex]] : []))
     };
     for (let s of stops)
-      out[\`gray-\${s}\`] = pick(gray, s);
+      out[`gray-${s}`] = pick(gray, s);
     for (let [role, defaults] of Object.entries(data.roles)) {
-      let own = fieldsOf(half?.roles)[role], base = roleSpec(fieldsOf(def.roles)[role], \`roles.\${role}\`, stops), over = roleSpec(own, \`\${mode}.roles.\${role}\`, stops), spec = over.seed !== void 0 ? over : {
+      let own = fieldsOf(half?.roles)[role], base = roleSpec(fieldsOf(def.roles)[role], `roles.${role}`, stops), over = roleSpec(own, `${mode}.roles.${role}`, stops), spec = over.seed !== void 0 ? over : {
         ...base,
         ...over,
         stops: { ...fieldsOf(base.stops), ...fieldsOf(over.stops) }
-      }, prefix = \`role-\${role}-\`, reads = names.flatMap((n) => {
+      }, prefix = `role-${role}-`, reads = names.flatMap((n) => {
         let stop = n.startsWith(prefix) ? Number(n.slice(prefix.length)) : NaN;
         return Number.isNaN(stop) ? [] : [stop];
       }), ramp = {
@@ -857,15 +859,15 @@ function deriveWith(data, def) {
       let isStockFill = fill.toLowerCase() === stock[prefix + "fill"], stockFloor = (mode === "dark" ? defaults.darkFloor : void 0) ?? defaults.floor;
       out[prefix + "on"] = isStockFill && defaults.hueInk ? stock[prefix + "on"] ?? "" : inkOn(fill, gray, defaults.ink, isStockFill ? stockFloor : 4.5);
     }
-    let git = part(half?.git, \`\${mode}.git\`);
+    let git = part(half?.git, `${mode}.git`);
     for (let key of Object.keys(git))
       if (!gitKeys.includes(key))
-        fail(\`\${mode}.git names \${shown(key)}. The git state colors are: \${gitKeys.join(", ")}.\`);
+        fail(`${mode}.git names ${shown(key)}. The git state colors are: ${gitKeys.join(", ")}.`);
     for (let key of gitKeys) {
       let hex = git[key];
       if (hex !== void 0)
-        assertHexColor(hex, \`\${mode}.git.\${key}\`);
-      out[\`text-git-\${key}\`] = hex ?? stock[\`text-git-\${key}\`] ?? "";
+        assertHexColor(hex, `${mode}.git.${key}`);
+      out[`text-git-${key}`] = hex ?? stock[`text-git-${key}`] ?? "";
     }
     for (let [fill, ink, light, dark] of data.gitFills) {
       let shift = mode === "light" ? light : dark, inkHex = out[ink] ?? "", [l, c, h] = hexToLch(inkHex);
@@ -879,7 +881,7 @@ function deriveWith(data, def) {
     out
   }) => Object.fromEntries(names.map((name) => [
     name,
-    out[name]?.toLowerCase() ?? fail(\`defineTheme has no rule for the theme input \${name}. This is a gap in make-colors.js, not in the theme.\`)
+    out[name]?.toLowerCase() ?? fail(`defineTheme has no rule for the theme input ${name}. This is a gap in make-colors.js, not in the theme.`)
   ])), code = part(def.codeTheme, "codeTheme");
   onlyKeys(code, ["light", "dark"], "codeTheme");
   let codeTheme = {};
@@ -888,7 +890,7 @@ function deriveWith(data, def) {
     if (name === void 0)
       continue;
     if (!isCodeThemeName(name))
-      fail(\`codeTheme.\${mode} is \${shown(name)}. A code theme's name is 1 to 64 letters, digits, dots, hyphens or underscores, starting with a letter or digit, like "github-dark".\`);
+      fail(`codeTheme.${mode} is ${shown(name)}. A code theme's name is 1 to 64 letters, digits, dots, hyphens or underscores, starting with a letter or digit, like "github-dark".`);
     codeTheme[mode] = String(name);
   }
   return {
@@ -977,23 +979,23 @@ var LEAST_TEXT_CONTRAST = 3, MESSAGE_COLOR_NAMES = [
 function undefinedIn(value, path) {
   if (value === void 0)
     return [path];
-  return isRecord2(value) ? Object.entries(value).flatMap(([key, inner]) => undefinedIn(inner, \`\${path}.\${key}\`)) : [];
+  return isRecord2(value) ? Object.entries(value).flatMap(([key, inner]) => undefinedIn(inner, `${path}.${key}`)) : [];
 }
 function halfProblems(mode, half, known) {
   if (half === void 0)
     return [];
   if (mode !== "light" && mode !== "dark")
     return [
-      \`inputs.\${mode} isn't a mode, so nothing paints there: use light or dark.\`
+      `inputs.${mode} isn't a mode, so nothing paints there: use light or dark.`
     ];
   if (!isRecord2(half))
-    return [\`inputs.\${mode} must be an object, so nothing paints there.\`];
+    return [`inputs.${mode} must be an object, so nothing paints there.`];
   return Object.entries(half).filter(([, value]) => value !== void 0).flatMap(([name, value]) => [
     ...known.has(name) ? [] : [
-      \`inputs.\${mode}.\${name} isn't a theme color name, so it paints nothing.\`
+      `inputs.${mode}.${name} isn't a theme color name, so it paints nothing.`
     ],
     ...isHexColor(value) ? [] : [
-      \`inputs.\${mode}.\${name} is not six-digit hex, so it paints nothing.\`
+      `inputs.${mode}.${name} is not six-digit hex, so it paints nothing.`
     ]
   ]);
 }
@@ -1002,7 +1004,7 @@ function shapeProblems(colors) {
     return ["colors must be an object, so nothing paints."];
   let { v, label, inputs } = colors, known = /* @__PURE__ */ new Set([...themeInputNames(), ...MESSAGE_COLOR_NAMES]);
   return [
-    ...undefinedIn(colors, "colors").map((path) => \`\${path} is undefined, and $.theme.set refuses that: leave the key out.\`),
+    ...undefinedIn(colors, "colors").map((path) => `${path} is undefined, and $.theme.set refuses that: leave the key out.`),
     ...v === 1 ? [] : ["v must be 1, so nothing paints."],
     ...typeof label === "string" && label !== "" && label.length <= 64 ? [] : ["label must be 1 to 64 characters, so nothing paints."],
     ...isRecord2(inputs) ? Object.entries(inputs).flatMap(([mode, half]) => halfProblems(mode, half, known)) : ["inputs must be an object, so nothing paints."]
@@ -1014,7 +1016,7 @@ function contrastProblems(colors) {
     return [];
   let issues = checkTheme(theme), isRefused = (issue) => issue.target >= 4.5 && issue.ratio < LEAST_TEXT_CONTRAST && !issue.token.startsWith("text-git-");
   return [
-    ...issues.filter(isRefused).map((issue) => \`Desktop won't paint this theme, because this text is under 3:1: \${issue.message}\`),
+    ...issues.filter(isRefused).map((issue) => `Desktop won't paint this theme, because this text is under 3:1: ${issue.message}`),
     ...issues.filter((issue) => issue.level === "error" && !isRefused(issue)).map((issue) => issue.message)
   ];
 }
@@ -1023,7 +1025,7 @@ function checkColors(colors) {
 }
 function makeColors({ only, contrast, ...definition }) {
   if (only !== void 0 && only !== "light" && only !== "dark")
-    throw Error(\`only is "\${only}": use 'light' or 'dark', or leave it out.\`);
+    throw Error(`only is "${only}": use 'light' or 'dark', or leave it out.`);
   let asJson = JSON.parse(JSON.stringify(definition)), whole = JSON.parse(JSON.stringify(defineTheme({ id: "mod-theme", ...asJson }))), theme = {
     ...whole,
     ...only !== void 0 && { inputs: { [only]: whole.inputs[only] } },

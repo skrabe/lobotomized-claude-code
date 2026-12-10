@@ -5,6 +5,6 @@ name: >-
 description: >-
   Remedy telling the plugin author to set privacyPolicyUrl in plugin.json if the
   plugin connects to a remote service.
-ccVersion: 2.1.308
+ccVersion: 2.1.340
 -->
-set `privacyPolicyUrl` in plugin.json if the plugin connects to a remote service
+; and set `privacyPolicyUrl` in plugin.json if the plugin connects to a remote service

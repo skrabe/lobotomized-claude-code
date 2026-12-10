@@ -4,11 +4,11 @@ description: >-
   claude-api skill reference file (Message Batches API — TypeScript) inlined as
   <doc> or extracted for the model to Read when the skill's Reading Guide points
   to it.
-ccVersion: 2.1.322
+ccVersion: 2.1.340
 -->
 # Message Batches API - TypeScript
 
-The Batches API (\`POST /v1/messages/batches\`) processes Messages API requests asynchronously at 50% of standard prices.
+The Batches API (`POST /v1/messages/batches`) processes Messages API requests asynchronously at 50% of standard prices.
 
 ## Key Facts
 
@@ -16,13 +16,13 @@ The Batches API (\`POST /v1/messages/batches\`) processes Messages API requests 
 - Most batches complete within 1 hour; maximum 24 hours
 - Results available for 29 days after creation
 - 50% cost reduction on all token usage
-- Most Messages API features supported (vision, tools, caching, etc.); a batch request can't set \`stream\`, \`speed\`, \`fallbacks\` or \`max_tokens: 0\`
+- Most Messages API features supported (vision, tools, caching, etc.); a batch request can't set `stream`, `speed`, `fallbacks` or `max_tokens: 0`
 
 ---
 
 ## Create a Batch
 
-\`\`\`typescript
+```typescript
 import Anthropic from "@anthropic-ai/sdk";
 
 const client = new Anthropic();
@@ -52,67 +52,70 @@ const messageBatch = await client.messages.batches.create({
   ],
 });
 
-console.log(\`Batch ID: \${messageBatch.id}\`);
-console.log(\`Status: \${messageBatch.processing_status}\`);
-\`\`\`
+console.log(`Batch ID: ${messageBatch.id}`);
+console.log(`Status: ${messageBatch.processing_status}`);
+```
 
 ---
 
 ## Poll for Completion
 
-\`\`\`typescript
+```typescript
 let batch;
 while (true) {
   batch = await client.messages.batches.retrieve(messageBatch.id);
   if (batch.processing_status === "ended") break;
   console.log(
-    \`Status: \${batch.processing_status}, processing: \${batch.request_counts.processing}\`,
+    `Status: ${batch.processing_status}, processing: ${batch.request_counts.processing}`,
   );
   await new Promise((resolve) => setTimeout(resolve, 60_000));
 }
 
 console.log("Batch complete!");
-console.log(\`Succeeded: \${batch.request_counts.succeeded}\`);
-console.log(\`Errored: \${batch.request_counts.errored}\`);
-\`\`\`
+console.log(`Succeeded: ${batch.request_counts.succeeded}`);
+console.log(`Errored: ${batch.request_counts.errored}`);
+```
 
 ---
 
 ## Retrieve Results
 
-\`\`\`typescript
+```typescript
 for await (const result of await client.messages.batches.results(
   messageBatch.id,
 )) {
   switch (result.result.type) {
-    case "succeeded": {
-      const text = result.result.message.content
-        .flatMap((block) => (block.type === "text" ? [block.text] : []))
-        .join("");
-      console.log(
-        \`[\${result.custom_id}] \${text.slice(0, 100)}\`,
-      );
-      break;
-    }
-    case "errored":
-      if (result.result.error.error.type === "invalid_request_error") {
-        console.log(\`[\${result.custom_id}] Validation error - fix and retry\`);
-      } else {
-        console.log(\`[\${result.custom_id}] Server error - safe to retry\`);
+    case "succeeded":
+      for (const block of result.result.message.content) {
+        if (block.type === "text") {
+          console.log(`[${result.custom_id}] ${block.text.slice(0, 100)}`);
+        }
       }
       break;
+    case "errored": {
+      const apiError = result.result.error.error;
+      if (apiError.type === "invalid_request_error") {
+        console.log(`[${result.custom_id}] Validation error - fix and retry`);
+      } else {
+        console.log(`[${result.custom_id}] Server error - safe to retry`);
+      }
+      break;
+    }
+    case "canceled":
+      console.log(`[${result.custom_id}] Canceled`);
+      break;
     case "expired":
-      console.log(\`[\${result.custom_id}] Expired - resubmit\`);
+      console.log(`[${result.custom_id}] Expired - resubmit`);
       break;
   }
 }
-\`\`\`
+```
 
 ---
 
 ## Cancel a Batch
 
-\`\`\`typescript
+```typescript
 const cancelled = await client.messages.batches.cancel(messageBatch.id);
-console.log(\`Status: \${cancelled.processing_status}\`); // "canceling"
-\`\`\`
+console.log(`Status: ${cancelled.processing_status}`); // "canceling"
+```

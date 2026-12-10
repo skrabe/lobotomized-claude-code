@@ -4,7 +4,7 @@ description: >-
   Opening paragraph of the Claude in Chrome browser-automation system prompt:
   the heading (now inline in the prompt constant) followed by the tool-access
   sentence that introduces the guidelines
-ccVersion: 2.1.325
+ccVersion: 2.1.340
 -->
 # Claude in Chrome browser automation
 

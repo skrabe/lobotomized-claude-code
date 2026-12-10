@@ -3,7 +3,7 @@ name: 'Data: kernel.prelude.js'
 description: >-
   REPL kernel prelude run in the REPL VM; throws model-visible REPL errors (call
   too large, wall clock, placeholders).
-ccVersion: 2.1.334
+ccVersion: 2.1.340
 -->
 'use strict';
 (link, settings, parts) => {
@@ -185,7 +185,7 @@ function stop(message) {
 function nextStride() {
     if (rest <= 0) {
         toldOfBudget ||= tell('budget');
-        stop(\`REPL: a turn ran \${budget} steps, its budget (a step is one pass through a loop or one call of a function), and was stopped. \${TURN} End the loop, or await a tool call or a timer in it.\`);
+        stop(`REPL: a turn ran ${budget} steps, its budget (a step is one pass through a loop or one call of a function), and was stopped. ${TURN} End the loop, or await a tool call or a timer in it.`);
     }
     const read = clock();
     began ??= lastRead = read;
@@ -199,7 +199,7 @@ function nextStride() {
     if (read - began > bound) {
         holdLateFirstRun();
         toldOfClock ||= tell('clock');
-        stop(\`REPL: a turn ran past \${bound} ms, its wall clock, and was stopped. \${TURN} Slow built-in calls, such as a regular expression match over a long input, use that time up: give such calls less to do, or await a tool call or a timer between them.\`);
+        stop(`REPL: a turn ran past ${bound} ms, its wall clock, and was stopped. ${TURN} Slow built-in calls, such as a regular expression match over a long input, use that time up: give such calls less to do, or await a tool call or a timer between them.`);
     }
     if (memory !== undefined &&
         (overMemory || (read >= memoryReadAt && readMemory(memory.readMs)))) {
@@ -316,7 +316,7 @@ const PROMISE_WORDS = '[a promise that was not awaited: add await to get its val
 const UNDEFINED = { $: 'u' };
 const MOST_CHARS_OF_64_BITS = 21;
 const LEAST_LONG_CHARS = 64;
-const MARK = '\\0';
+const MARK = '\0';
 function put(target, key, value, enumerable = true) {
     defineProperty(target, key, {
         value,
@@ -722,7 +722,7 @@ function createCodec(realm) {
         const bigIntNode = (digits) => {
             digitsLeft -= digits.length;
             return whole === true && digitsLeft < 0
-                ? refuseAll(new Builtin.TypeError(\`REPL: the call was not made, because its BigInts have over \${mostDigits} digits together. Pass them as text.\`))
+                ? refuseAll(new Builtin.TypeError(`REPL: the call was not made, because its BigInts have over ${mostDigits} digits together. Pass them as text.`))
                 : { $: 'b', v: digits };
         };
         const writeObject = (value, depth) => {
@@ -731,7 +731,7 @@ function createCodec(realm) {
                 return { $: 'j', t: json.text, p: json.printsAsJson };
             }
             if (whole === true && depth > mostDepth) {
-                refuseAll(new Builtin.TypeError(\`REPL: the call was not made, because an argument nests more than \${mostDepth} levels deep. Pass a flatter value.\`));
+                refuseAll(new Builtin.TypeError(`REPL: the call was not made, because an argument nests more than ${mostDepth} levels deep. Pass a flatter value.`));
             }
             if (hides(value) || depth > mostDepth) {
                 return UNDEFINED;
@@ -763,7 +763,7 @@ function createCodec(realm) {
                             seen.delete(each);
                         }
                     });
-                    const words = \`[\${WORDS[kind] ?? 'a value'} that could not be copied out of the script]\`;
+                    const words = `[${WORDS[kind] ?? 'a value'} that could not be copied out of the script]`;
                     notCopied.add(words);
                     return words;
                 }
@@ -843,7 +843,7 @@ function createCodec(realm) {
                 case 'b':
                     digitsLeft -= textOf(node.v).length;
                     return digitsLeft < 0
-                        ? \`[a BigInt left out: the BigInts here have over \${mostDigits} digits together]\`
+                        ? `[a BigInt left out: the BigInts here have over ${mostDigits} digits together]`
                         : toBigInt(node.v);
                 case 'y':
                     return toSymbol(typeof node.v === 'string' ? node.v : undefined);
@@ -933,7 +933,7 @@ function createCodec(realm) {
             const long = [];
             const text = typeof value === 'string' || (!inPlace && isPlain(value, shown))
                 ? stringify(withoutLong(value, long))
-                : \`~\${stringify(withoutLong(treeOf(value, shown, whole, inPlace), long))}\`;
+                : `~${stringify(withoutLong(treeOf(value, shown, whole, inPlace), long))}`;
             return { text, long };
         },
         decode: (text, long) => {
@@ -1052,7 +1052,7 @@ const { lastIndexOf, slice } = String.prototype;
 const { isFrozen } = Object;
 function withoutHostFrames(stack) {
     for (const start of settings.hostFrames) {
-        const at = apply(lastIndexOf, \`\\n\${stack}\`, [start]);
+        const at = apply(lastIndexOf, `\n${stack}`, [start]);
         if (at >= 0) {
             return at === 0 ? '' : apply(slice, stack, [0, at - 1]);
         }
@@ -1708,7 +1708,7 @@ function newHelpers(log) {
         btoa: (text) => ops.btoa({ text }),
         $,
         preview,
-        ...preludes.file((path, offset, limit, probe = false) => ops.readFile({ path, offset, limit, probe }), (path, text) => ops.writeFile({ path, text }), (path, old, next, all, notesMiss) => ops.editOnce({ path, old, next, all, notesMiss }), line => ops.note({ line }), (path, text, old) => ops.noteMissedEdit({ path, text, old }), wait),
+        ...preludes.file((path, offset, limit, probe = false, isHelpersRead = false) => ops.readFile({ path, offset, limit, probe, isHelpersRead }), (path, text) => ops.writeFile({ path, text }), (path, old, next, all, notesMiss) => ops.editOnce({ path, old, next, all, notesMiss }), line => ops.note({ line }), (path, text, old) => ops.noteMissedEdit({ path, text, old }), wait),
         ...preludes.staff(ops),
         ...preludes.running(ops.running, id => ops.abort({ id }), ops.toolNames, name => ops.hasTool({ name })),
     };
