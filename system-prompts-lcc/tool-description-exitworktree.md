@@ -1,7 +1,7 @@
 <!--
 name: 'Tool Description: ExitWorktree'
 description: 'Roughly, the reverse of the ExitWorktree'
-ccVersion: 2.1.330
+ccVersion: 2.1.345
 variables:
   - IS_WORKING_COPY_BACKEND
 -->
@@ -11,7 +11,7 @@ Call only when the user asks to exit/leave/end the worktree session; don't call 
 
 ## Parameters
 
-- \`action\` (required): \`"keep"\` leaves the worktree directory ${IS_WORKING_COPY_BACKEND?"":"and branch "}intact (use to return later or preserve changes); \`"remove"\` deletes the worktree directory${IS_WORKING_COPY_BACKEND?", and its branch too where Claude Code made one":", and its branch too unless a hook made the worktree or git refuses the delete"} (use for a clean exit when work is done or abandoned).
+- \`action\` (required): \`"keep"\` leaves the worktree directory ${IS_WORKING_COPY_BACKEND?"":"and branch "}intact (use to return later or preserve changes); \`"remove"\` deletes the worktree directory${IS_WORKING_COPY_BACKEND?", and its branch too where Claude Code made one; the result says if the branch could not be deleted":", and its branch too unless a hook made the worktree or git refuses the delete; the result says if the branch could not be deleted"} (use for a clean exit when work is done or abandoned).
 - \`discard_changes\` (optional, default false): only meaningful with \`action: "remove"\`. If the worktree has uncommitted files or ${IS_WORKING_COPY_BACKEND?"unpublished work, or its state is unknown":"commits not on the original branch"}, removal is refused unless this is \`true\`. When the tool returns an error listing changes, confirm with the user before re-invoking with \`discard_changes: true\`. The tool also refuses while a task may be running in the worktree: wait for the task, or ask the user before stopping it, then call the tool again, or use \`keep\`.
 
 ## Behavior

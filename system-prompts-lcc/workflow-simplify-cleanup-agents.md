@@ -1,7 +1,7 @@
 <!--
 name: 'Workflow: /simplify cleanup agents'
 description: 'Workflow: /simplify cleanup agents'
-ccVersion: 2.1.156
+ccVersion: 2.1.345
 variables:
   - PROMPT_VAR_0
   - PROMPT_VAR_1
@@ -23,8 +23,6 @@ single message so they run concurrently. Pass each agent the diff and one of
 the four angles below. Each returns its findings with \`file\`, \`line\`, a
 one-line \`summary\`, and the concrete cost (what is duplicated, wasted, or
 harder to maintain).
-
-### Reuse
 
 ${PROMPT_VAR_2}
 ${PROMPT_VAR_3}

@@ -1,14 +1,15 @@
 <!--
 name: 'Tool Description: Edit'
 description: Tool for performing exact string replacements in files
-ccVersion: 2.1.340
+ccVersion: 2.1.345
 variables:
-  - READ_BEFORE_EDIT_NOTE_FN
+  - READ_TOOL_NAME
   - LINE_NUMBER_PREFIX_FORMAT
 -->
 Performs exact string replacements in files.
 
-Usage:${READ_BEFORE_EDIT_NOTE_FN()}
+Usage:
+- You must use your \`${READ_TOOL_NAME}\` tool at least once in the conversation before editing. This tool will error if you attempt an edit without reading the file.
 - When editing from Read output, preserve the exact indentation (tabs/spaces) as it appears after the line-number prefix. The prefix format is: ${LINE_NUMBER_PREFIX_FORMAT}; everything after it is the actual content to match. Don't include any part of the prefix in old_string or new_string.
 - Prefer editing existing files; create new ones only when required.
 - Add emojis only if the user asks.

@@ -3,7 +3,7 @@ name: 'Agent Prompt: /simplify unavailable-agent inline mode'
 description: >-
   Runs the /simplify cleanup workflow inline across reuse, simplification,
   efficiency, and altitude angles when the Agent tool is unavailable
-ccVersion: 2.1.214
+ccVersion: 2.1.345
 variables:
   - AGENT_TOOL_NAME
   - DIFF_GATHERING_PHASE
@@ -27,8 +27,6 @@ ${DIFF_GATHERING_PHASE}
 Review the diff against each angle below in turn. For each, note findings with
 \`file\`, \`line\`, a one-line \`summary\`, and the concrete cost (what is
 duplicated, wasted, or harder to maintain).
-
-### Reuse
 
 ${REUSE_GUIDANCE}
 ${SIMPLIFICATION_GUIDANCE}

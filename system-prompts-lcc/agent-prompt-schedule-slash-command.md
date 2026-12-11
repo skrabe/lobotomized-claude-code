@@ -3,7 +3,7 @@ name: 'Agent Prompt: /schedule slash command'
 description: >-
   Guides the user through scheduling, updating, listing, or running remote
   Claude Code agents on cron triggers via the Anthropic cloud API
-ccVersion: 2.1.336
+ccVersion: 2.1.345
 variables:
   - USER_REQUEST
   - ASK_USER_QUESTION_TOOL_NAME
@@ -107,7 +107,7 @@ Infer which services the agent needs from the user's description (e.g. "check Da
 
 ${ENVIRONMENT_SELECTION_GUIDANCE}
 ${NEW_ENVIRONMENT_OBJECT?`
-Note: a new environment (id: \`${ESCAPE_MARKDOWN_INLINE_CODE_FN(NEW_ENVIRONMENT_OBJECT.environment_id)}\`) was just created for the user because they had none. Use this id for \`job_config.ccr.environment_id\` and mention the creation when you confirm the config.
+Note: a new environment (id: \`${ESCAPE_MARKDOWN_INLINE_CODE_FN(NEW_ENVIRONMENT_OBJECT.environment_id)}\`) was just created for the user because they had none they could use. Use this id for \`job_config.ccr.environment_id\` and mention the creation when you confirm the config.
 `:""}
 
 ## API Field Reference

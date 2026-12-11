@@ -4,13 +4,13 @@ description: >-
   claude-api skill reference file (Managed Agents environments and resources)
   inlined as <doc> or extracted for the model to Read when the skill's Reading
   Guide points to it.
-ccVersion: 2.1.314
+ccVersion: 2.1.345
 -->
 # Managed Agents - Environments & Resources
 
 ## Environments
 
-Creating a session requires an \`environment_id\`. Environments are **reusable configuration templates** for spinning up containers in Anthropic's infrastructure.
+Creating a session requires an \`environment_id\`. Environments are **reusable configuration templates** for spinning up containers in Anthropic's infrastructure
 
 ### Networking
 
@@ -107,6 +107,7 @@ for await (const f of client.beta.files.list({
   scope_id: session.id,
   betas: ["managed-agents-2026-04-01"],
 })) {
+  if (!f.downloadable) continue; // the list also holds the files you mounted
   console.log(f.filename, f.size_bytes);
   const resp = await client.beta.files.download(f.id);
   const text = await resp.text();

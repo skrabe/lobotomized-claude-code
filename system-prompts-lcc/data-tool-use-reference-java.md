@@ -4,12 +4,11 @@ description: >-
   claude-api skill reference file (Tool use reference — Java) inlined as <doc>
   or extracted for the model to Read when the skill's Reading Guide points to
   it.
-ccVersion: 2.1.340
+ccVersion: 2.1.345
 -->
 # Tool Use - Java
 
 For conceptual overview (tool definitions, tool choice, tips), see [shared/tool-use-concepts.md](../../shared/tool-use-concepts.md).
-
 
 ## Tool Use (Beta)
 
@@ -113,6 +112,8 @@ MessageCreateParams params = MessageCreateParams.builder()
 ```
 
 For manual tool loops, handle `tool_use` blocks in the response, send `tool_result` back, loop until `stop_reason` is `"end_turn"`. See [shared tool use concepts](../../shared/tool-use-concepts.md).
+
+Async tools need a manual loop, because the tool runner doesn't support them, and their loop doesn't stop at `end_turn` while a call is running. Follow `shared/async-tools.md`.
 
 ### Building `MessageParam` with Content Blocks (Tool Result Round-Trip)
 

@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Managed Agents endpoint reference) inlined as
   <doc> or extracted for the model to Read when the skill's Reading Guide points
   to it.
-ccVersion: 2.1.336
+ccVersion: 2.1.345
 -->
 # Managed Agents - Endpoint Reference
 
@@ -293,6 +293,7 @@ Immutable per-mutation snapshots (\`memver_...\`) - the audit and rollback surfa
 {
   "agent": "agent_abc123 (required - string shorthand for latest version, or {type: \\"agent\\", id, version} object)",
   "environment_id": "env_abc123 (required)",
+  "async_tools": { "type": "enabled" },
   "title": "string (optional)",
   "resources": [
     {
@@ -349,6 +350,7 @@ Immutable per-mutation snapshots (\`memver_...\`) - the audit and rollback surfa
   "name": "Weekly compliance scan",
   "agent": "agent_abc123 (required - same shapes as CreateSession)",
   "environment_id": "env_abc123 (required)",
+  "async_tools": { "type": "enabled" },
   "initial_events": [
     { "type": "user.message", "content": [{ "type": "text", "text": "Run the weekly compliance scan." }] }
   ],
