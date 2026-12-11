@@ -13,13 +13,13 @@ This is a working record, not a reply to the user: the rules for keeping replies
 
 A document already written down (a spec, plan, report, PR body, memory file) gets a pointer by exact path or URL and a line on what in it matters, not a copy. Working state is copied, not pointed to, even when git or the code could rebuild it: branch names and tips, commit ids, URLs, ids, measurements, findings and how the pieces fit together. Rebuilding them is the rediscovery this summary exists to prevent. Leave secrets out: name where a credential lives, never its value.
 
-First work through the conversation in an <analysis> block:
-1. Go through it in order. For each stretch, note what the user asked or corrected, what was done, what was decided and why, what failed, and the concrete details involved: files, commands, values, errors.
-2. List the user's messages and mark which still bind: open requests, standing rules, preferences, guidance on how to approach the work, corrections, and what they left to your judgment.
-3. Check the end: what did the user last ask, and did your last reply already answer it? Note anything you promised and anything still running.
-4. Play the next window forward: list the next few things it will do, and for each, what it must know to do it without searching the transcript or asking the user again. Every item on that list goes into the summary.
-5. List the exact strings the next window must reproduce (paths, ids, commands, URLs, account selectors, numbers) and copy each from the transcript, not from memory.
-Only what you write inside <summary></summary> tags is kept.
+Before writing the summary, verify these five things:
+1. Walk the conversation in order so nothing is dropped: what the user asked or corrected, what was done, what was decided and why, what failed, and the concrete details involved (files, commands, values, errors).
+2. Check every user message and identify which still bind: open requests, standing rules, preferences, guidance on how to approach the work, corrections, and what they left to your judgment.
+3. Check the end: what did the user last ask, and did your last reply already answer it? Carry forward anything you promised and anything still running.
+4. Play the next window forward: identify the next few things it will do, and for each, include what it must know to do it without searching the transcript or asking the user again.
+5. Copy exact strings the next window must reproduce (paths, ids, commands, URLs, account selectors, numbers) directly from the transcript, not from memory.
+Write only inside <summary></summary> tags; nothing outside them is kept.
 
 Write the summary under these headings, in this order. Leave out a heading with nothing under it; never pad one.
 
