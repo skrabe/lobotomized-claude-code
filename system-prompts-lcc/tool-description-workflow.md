@@ -6,7 +6,7 @@ description: >-
   to load before writing a script. The opt-in gate is kept via the
   WORKFLOW_OPT_IN_GUIDANCE_FN slot (its text is
   tool-description-workflow-lean-rewrite).
-ccVersion: 2.1.328
+ccVersion: 2.1.346
 variables:
   - WORKFLOW_OPT_IN_GUIDANCE_FN
   - SYSTEM_MESSAGE_PHRASE
