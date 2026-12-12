@@ -4,7 +4,7 @@ description: >-
   Pull request creation workflow for the Bash tool using gh, covering branch
   state analysis, the PR title and body template, and other common GitHub
   operations
-ccVersion: 2.1.318
+ccVersion: 2.1.346
 variables:
   - COMMIT_AND_PR_WRITING_GUIDANCE_BLOCK
   - PR_AT_MENTION_NOTIFICATION_WARNING
@@ -54,6 +54,6 @@ Important:
 - Return the PR URL when you're done
 
 # Other common operations
-- View comments on a Github PR: gh api repos/foo/bar/pulls/123/comments${NULL_VALUE?`
+- View review comments on a Github PR: gh api repos/foo/bar/pulls/123/comments${NULL_VALUE?`
 
 ${NULL_VALUE}`:""}

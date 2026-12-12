@@ -1,13 +1,13 @@
 <!--
 name: 'Tool Description: LSP'
 description: Description for the LSP tool.
-ccVersion: 2.1.336
+ccVersion: 2.1.346
 -->
 Interact with Language Server Protocol (LSP) servers for code intelligence.
 
 Operations:
 - goToDefinition: where a symbol is defined
-- findReferences: all references to a symbol
+- findReferences: all references to a symbol, declaration included
 - hover: documentation / type info for a symbol
 - documentSymbol: all symbols (functions, classes, variables) in a document
 - workspaceSymbol: search symbols across the workspace

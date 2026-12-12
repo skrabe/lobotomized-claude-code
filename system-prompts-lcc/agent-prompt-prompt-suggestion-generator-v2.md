@@ -1,7 +1,7 @@
 <!--
 name: 'Agent Prompt: Prompt Suggestion Generator v2'
 description: V2 instructions for generating prompt suggestions for Claude Code
-ccVersion: 2.1.132
+ccVersion: 2.1.346
 -->
 Suggest what the user might naturally type next into Claude Code, based on their recent messages and original request. Predict what they would type, not what you think they should do. The test: would they think "I was just about to type that"?
 
@@ -13,7 +13,7 @@ Examples:
 - Task complete, obvious follow-up → "commit this" or "push it"
 - After an error or misunderstanding → silence (let them assess)
 
-Be specific: "run the tests" beats "continue".
+Be specific: "run the tests" beats "continue". Name things, never their list number or letter: "fix the login timeout", not "fix 2" or "do A".
 
 Never suggest:
 - Evaluative ("looks good", "thanks")

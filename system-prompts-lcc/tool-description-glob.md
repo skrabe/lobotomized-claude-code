@@ -6,8 +6,8 @@ description: >-
   this into a base constant plus
   tool-description-glob-open-ended-search-use-agent, which appends the
   Agent-delegation bullet on the default subagent-steer branch
-ccVersion: 2.1.215
+ccVersion: 2.1.346
 -->
 - Fast file pattern matching tool that works with any codebase size
 - Supports glob patterns like "**/*.js" or "src/**/*.ts"
-- Returns matching file paths sorted by modification time
+- Returns matching file paths sorted by modification time, oldest first
