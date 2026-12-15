@@ -4,8 +4,9 @@ description: >-
   Describes the PowerShell command execution tool with syntax guidance, timeout
   settings, and instructions to prefer specialized tools over PowerShell for
   file operations
-ccVersion: 2.1.336
+ccVersion: 2.1.348
 variables:
+  - POWERSHELL_CWD_RESETS
   - RENDER_POWERSHELL_EDITION_GUIDANCE_FN
   - POWERSHELL_EDITION
   - DETECTED_DEVELOPER_TOOLS_NOTE
@@ -23,7 +24,7 @@ variables:
   - POWERSHELL_TOOL_NAME
   - SLEEP_AVOIDANCE_NOTE
 -->
-Executes a given PowerShell command with optional timeout. Working directory persists between commands; shell state (variables, functions) does not.
+Executes a given PowerShell command with optional timeout. ${POWERSHELL_CWD_RESETS?"Every command starts in the start folder: a `cd` or `Set-Location` does not carry over, and neither does shell state (variables, functions).":"Working directory persists between commands; shell state (variables, functions) does not."}
 
 ${RENDER_POWERSHELL_EDITION_GUIDANCE_FN(POWERSHELL_EDITION)}
 ${DETECTED_DEVELOPER_TOOLS_NOTE}

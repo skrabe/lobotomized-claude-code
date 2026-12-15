@@ -3,12 +3,13 @@ name: 'Agent Prompt: Quick PR creation'
 description: >-
   Streamlined prompt for creating a commit and pull request with pre-populated
   context
-ccVersion: 2.1.340
+ccVersion: 2.1.348
 variables:
   - SAFE_USER_VALUE
   - WHOAMI_VALUE
   - DEFAULT_BRANCH
   - IS_BASH_ENV_FN
+  - DIFF_ORIGIN_FALLBACK
   - REPO_PR_TEMPLATE_CONTEXT_BLOCK
   - COMMIT_ATTRIBUTION_TEXT
   - PR_AT_MENTION_NOTIFICATION_WARNING
@@ -27,7 +28,7 @@ variables:
 - \`git status\`: !\`git status\`
 - \`git diff HEAD --\`: !\`git diff HEAD --\`
 - \`git branch --show-current\`: !\`git branch --show-current\`
-- \`git diff ${DEFAULT_BRANCH}...HEAD\`: !\`git diff ${DEFAULT_BRANCH}...HEAD\`
+- \`git diff ${DEFAULT_BRANCH}...HEAD\`: !\`git diff ${DEFAULT_BRANCH}...HEAD${DIFF_ORIGIN_FALLBACK}\`
 - \`gh pr view --json number\`: !\`${IS_BASH_ENV_FN()?"gh pr view --json number 2>/dev/null || true":'gh pr view --json number 2>$null; if (-not $?) { "" }'}\`${REPO_PR_TEMPLATE_CONTEXT_BLOCK}
 
 ## Git safety

@@ -1,8 +1,28 @@
 {
+  "000aba4f42b5cc1695970da03e854a64f862b1d457d1a962b32e1c928aacbc71": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "002c2e1f18dd368c03ba5c268bc75433ce9ec46dbb7ae4183002d18fc10a1e1c": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "code-review skill output/format contract (conditional); functional"
+  },
+  "00720779c7dd59f3503020d56a757a779321c4a046dc64b67e330cdd80681095": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "00855db1d2894fee54f181964250b5b33a10c8d92a746967e388890596591dd0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "self-hosted runner CLI help / metrics / log text, not model-facing"
+  },
+  "00960a2715b2f0bfd2ff3750106b9f6e6f7fe9ce29bc1cefa347c8bc407ab66f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally-loaded reference doc; no CAPS theater, facts load-bearing, leave pristine"
   },
   "00d5cc8da85593cbc3ccece9b16b0a89b76cfb94105390bf3af32d5a1b41636c": {
     "observedContext": "binary-only",
@@ -24,6 +44,16 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "01613e16135f56d1c05dec41e8381a68944d9b44af8715dc4f2da09f7940c5dd": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal error/log/validation string, not model-facing prose"
+  },
+  "0170c76c83b2cf8931010b676ea846fbb6823a9edb5aa10e6c44972e98147f6e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "01ad677a1293f9bfb81990778432d30a069825ef85045300c7bec6de221f0b42": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -38,6 +68,16 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
+  },
+  "01fa1c66fc15b3b74bd951521308776252a1455e0c191b7972ad934f816b4c7a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "020a1e90c90a26f02125cd5c83921867e589b4667a7784bcf7982c095ba597f2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "020f80ccf22c940d60b881f3fbad9f5e8956dfc501d8349e52faf1fceeb48001": {
     "observedContext": "binary-only",
@@ -54,6 +94,11 @@
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
   },
+  "026bee4efaae1cb8320346841d11c48ed9514fab71af14d0060b62ef6fff302c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal error/log/validation string, not model-facing prose"
+  },
   "0275ad04ee5c934a75b998442138d4019da87df3e9d0b665eeba9cc4b1bcc764": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -69,6 +114,11 @@
     "ccVersion": "2.1.345",
     "reason": "bundled JS code"
   },
+  "0356932981700bebe1285d8cc58a9f7a7769c882c79a4d3d2d981d45d4c4452a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "039f9b07545015be8163bff939804c5acf0cd5a68379002e59f66f1fcd561302": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -78,6 +128,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "CLI help / metrics text, not sent to the model"
+  },
+  "0440619d70f98cefc59dcbacb47f162147980eaa94856f4729606f7f28c51b81": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled token-usage prompt with path contract: conditionally loaded"
   },
   "046cff988fbdef5d57b42e7a7e8f9c28891cffb832f276d1a742bf757ecd5206": {
     "observedContext": "wire-tools",
@@ -124,6 +179,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
   },
+  "0633a72afd20351825aeb289dc56f4619eba911979840c97653048392a412df9": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "065d5e7c35934d6f433423d8dd238b7fdbb228c944667072771552327f010230": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -149,6 +209,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional functional contract (tool usage mechanics, paths, limits); no bloat"
   },
+  "06f1dd2246d5b1d628424d4969825323f6d6a9275d3aca79db0c99857c00d262": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
   "070eb6de782d31653c61f2da1b04eff27d9da73f80b7489c885a3b775051fe36": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -158,6 +223,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "072040c4ca964c09559731752a9712cd23bb4ed250feb20e42770c6ef15b348a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "079a79c2e05e4f8d02fdd49170f4609f4d93435064f8d610ec7b9a03db32df85": {
     "observedContext": "binary-only",
@@ -178,6 +248,21 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally loaded artifact-design skill; unchanged stock, no bloat"
+  },
+  "07cc94fbc39ed049e72e0866cacf02fa53c4e758f448e53dcdd0539e17c251e1": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "08013c2f73d2d6003d97adc760aa2a9a70d3e3a77190f2a411773f25da8c826f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
+  "0840b289750ebd446b148fc32c6b39d539cfdb48aa457fb1460cb21af1677a97": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
   },
   "089da3d3ec30cbdae6f892033da1520e87b914cd4d9783cabe51063458a857b0": {
     "observedContext": "wire-system",
@@ -209,10 +294,25 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "0a85ee6fa745a1747ff58abcd7a5dbed7e436c72b064be136f893bcd17c841a9": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "0aa8251a7a0a79e0bbec080c43485ea4c539b26dc6bb2e994897214d0f928269": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
   "0b461af2d0d747aab89b7b819b9077d148eea3f00ed27ad4c2974845ecc39dff": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "0b4dca6f032c8f7f9daae221ebc9f15c079e92d94ddb99d95a31a44961e46032": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
   },
   "0b5c8976f545ecd0be21030ddda1d714f1767411c6d79a2edd7ddb4805c9c014": {
     "observedContext": "binary-only",
@@ -228,6 +328,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional memory-system reminder/tool result; functional data-provenance contract"
+  },
+  "0cb832c0755f63dfa8591e922f095ef9dc989432aea39ede6c144d2ce0fcc26c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "0cf5d8316b3d1b85eda237a8586ca66d6ef311be47d7075ace40eb229ebd29ad": {
     "observedContext": "binary-only",
@@ -259,15 +364,60 @@
     "ccVersion": "2.1.345",
     "reason": "@internal SDK/protocol schema doc string; not model-facing prompt"
   },
+  "0ed70549a04641b6d7d868cebb5261c644ea8244445da956d3aaacd12b7b2e51": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "0f7acfa0720ee8ee3ec99559ef800db0214782a4d934f05f2df1a47bb3d7b55a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "0f82d5ee6a2431cc7c7bba6be6bd881b9458e8446aabccdb522f02c1e6663277": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "0fc61afe0d9a9305c9d84d92bec8ef06dd411762a89c9562270153afeeba1950": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional reference; load-bearing rename/removal tables"
+  },
+  "10364a25c6d48a2e8c2192dc8300454681dce2ba9b6ae3d924920ce8c689a482": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "10393746b26d7451340d24e6aec1e1cd8a2a1e2dc369ab0feafdac33a62a1a4d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "10655500ed225f7d997ff055a92a99ebe984d9698693d3eb8f310fc6e90c3897": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "1099654387c05e4aa8ed0e92cf546fe8a6158013d135c85a42327c9334e422e7": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "110bc10f0284bfc3b36afcb3342e1743b554ce3f5e72cf858f920c170ba1af6a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal SDK/metrics doc, not model-facing"
+  },
   "111b859ee46f9229f247df6bd03d33868076e2c3d1d627cb2dedffa6c123f4ba": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "1129a04a0fc1e0b8f1899c8df410b0a5a76c60e3caca3c4793b1dff8c7d76ea6": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "11505187137fe8a8b346f35f114448e0167dd210d539d3f411cf2b5fd263b668": {
     "observedContext": "wire-tools",
@@ -289,6 +439,11 @@
     "ccVersion": "2.1.345",
     "reason": "rendered session-guidance block; shell-prefix bullet covered by inline-session-shell-prefix, skill bullet is a short contract"
   },
+  "11b5b70632f0e15005a66e2d094a33aa5275428ec247b7f820aa238589f28e27": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "11ca66896b3453be482023e3fd41b23feaf4e923522c71a30a99e09339809fb8": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -298,6 +453,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "bundled code/script asset or runtime JS (executable, not prompt text)"
+  },
+  "1279303311028495cd68d9a3d5508961bf808888415c7fd3d4f95fe83bae43db": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional one-off memory-restore notice; load-bearing consent gate"
   },
   "128319a7c5aeee973e78baefdb78a9ae8ff0eec0e49fc94d1527c759efa63738": {
     "observedContext": "binary-only",
@@ -314,6 +474,11 @@
     "ccVersion": "2.1.345",
     "reason": "CLI help / metrics text, not sent to the model"
   },
+  "12aa2130974ea65f1ae8bab8b39999fe2b1a94d4a52e9f46428f5e3d480d2f3e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
   "12cc4ad70d75cff6c81245c6444ac8cceaf423bb0d171a7739b2b0ee4c2f46d1": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -324,10 +489,25 @@
     "ccVersion": "2.1.345",
     "reason": "conditionally-loaded skill/data reference asset; 0 tokens when off, no glaring bloat"
   },
+  "13258ec3c9dbddae81a88bfa8ea744a10b9dd47c05916b507538ba982b99cf09": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "136151335a0e39fd0fbf1161844dfa8c586ea9b494d4a254b4244c652d1b116b": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
   "1373fa9862827a99764a97fa8c1b54d0984bdf27681db33803377251de5010c1": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "1399e4ce0d98e367b44aaacc9aff62e0e38fdc4410e49fccfe91b536d52b2920": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally loaded reference asset; facts not inferable, no CAPS/anti-laziness bloat"
   },
   "13b7e3e3579d6f93633079a350a98d4cf35890147d807fbe624da65f6bae7e7c": {
     "observedContext": "binary-only",
@@ -348,6 +528,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "149c4bbefecbeef50835ce1d97d169c0714c205ec09e05f8f8ba8dfeab4ca383": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "14ba5aefb8e0c8104cf7e88110c7c779976eb800ef8817d6578e3677218a3403": {
     "observedContext": "binary-only",
@@ -373,6 +558,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "15ca60e6784b31381586f217b3b369d19dfaff72ea1d8445ee9cc092aab322e4": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "15d52b12b9ae88577c49c654886a09b66242a5b40e32f2403a1ed3c8e70f20d0": {
     "observedContext": "binary-only",
@@ -409,6 +599,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "17cf870b25af5ba9ece7b37a0136d1d14526d9150e6ad9fc91ba71f42800dc6f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "183193d481c4d94101cc79adebd21c2848e5db90fb21d34e77712d59d0162f9b": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -418,6 +613,11 @@
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "rendered Skill tool description; covered by tool-description-invoke-skill"
+  },
+  "187a401b4ddb370c02ae548f5d3bc54e707912e7dc570f0531daacaa01bd76b7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "18ba232c69447bb756209b0289f71b80e78f5565f7ffd824804afcbfcbb01317": {
     "observedContext": "binary-only",
@@ -429,6 +629,16 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "18d580455394bf7e3961dc5df1515111ecc98b33740730a007c781b02c3faeda": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "19d8568d5bab24f6ccb182fe3cb76ae92b4ed9b8b2be7eb8ec0fed90716d99ca": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "19e4d3fd7bcb68754541cef279a7fbd865196b225d416343aee32bbe8ff2ddef": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -438,6 +648,16 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "1a42ca545fb874e97af4cfb12f5312fbd4d7a5e893eadd714c4f83a0739f3400": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "1a63cbc48ed979c4f1e24a25cabd62145e47d77d79dc46f899e4d61d5364fa3a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
   },
   "1a9f10ee0060a40e9fae11dbc021403e5689af57059a6e8569e6af77b76e2753": {
     "observedContext": "binary-only",
@@ -449,6 +669,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
   },
+  "1ac457de2d3b7aecc88292bcc0e6f6da128a938b0f1d1f166d140d73398f744e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "1ae469e9f4dc777b3dbece5e387731844415439c0770da8c83565a1e8db2ee88": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -459,25 +684,75 @@
     "ccVersion": "2.1.345",
     "reason": "part of Track A drifted prompt skill-code-review-phase-2-verify-3-state"
   },
+  "1b9d66e8b4ddd4250a1f77f7171b6add2e6a15c9402ff169aa8f8084f7cdf456": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional text owned by tool-description-poll override"
+  },
+  "1bcbd2dbe6eb13f485b75c462ae5f7f14cb3e86cfc1c9a0bf8c6c5f456536f7c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
+  "1be9b8750c61e090a3e1872268d49aa5553710fb83bf518a189edc8d50af8a71": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "1c9fa39e519f458da2056fcc778912d0ace55fb28afdf04d896d3032fb773c72": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "1d358701245809d9f52ef1524572924fe80992c0d8c75fa9937a669bc834d220": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "1d51f3a9f8a24c132524388676f70a900acff30588bc8ad4209ff185a9899623": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally loaded eval-builder skill; no CAPS or CTAs"
+  },
+  "1d615c4439820a0592af6e9396395f34d5a3536ca288e543d55e880f08775e06": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
   },
   "1db2ccedf7c65fb993b198a75b8cdf3cdb2cf34bd6053eb3ae787d5414eb8a52": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional memory-system reminder/tool result; functional data-provenance contract"
   },
+  "1dd5f973a92bd9bc18955f6cfc7f3ad8ab76682b96d56f0bd9f78a3e695e3e96": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally-loaded reference doc; no CAPS theater, facts load-bearing, leave pristine"
+  },
   "1df4b0b9954bfaee9a8580d8f2af847c7c760518bdb3b2fb04af9e7b1816da44": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "short tool parameter description; functional contract"
   },
+  "1e02119e9c7fd37b96a7fa621e8108bd7299d85b333f4dd04aba846f18240ad3": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally-loaded reference doc; no CAPS theater, facts load-bearing, leave pristine"
+  },
   "1e5331500ee58529ab8d1e1adcb43b30be9d169708e941c1149a256a80848c4b": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "1eb21cc9b87395dc09164ad396710ff6750c9ce9da96c53b209688a9593da192": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "1ee2ae7b855b0411a68b5c07f945c8afe33784bfb7ef4a8580ee7d4e9c2bdd04": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "executable code / shell snippet, not prompt prose"
   },
   "1f0de577b6797070c07fd9b335b4ca878dcd17dc37f6b1fdae6fee9014b3658c": {
     "observedContext": "binary-only",
@@ -489,10 +764,20 @@
     "ccVersion": "2.1.345",
     "reason": "bundled Python script in conditionally-loaded skill"
   },
+  "1f9c06c46c85fccfbc8a8da6ffe1e5228e00e205ef255869a6d5f3b9ebfe067b": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "1fed2786a0e964853b231eff063920610165bc907f3c5086a0e78b4654b8e73d": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "Track A drifted tool-description-artifact-title-first-8kb"
+  },
+  "20072dbfda30f90eb0d5ebce3ef031d4eae63856b2bb3b5d7e24c9f4c67017da": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
   },
   "2012af51d622387844f350a9e8d1feee1d86ef123e1b5b805cfdcda654f7ec3f": {
     "observedContext": "wire-tools",
@@ -503,6 +788,16 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "bundled code/script asset or runtime JS (executable, not prompt text)"
+  },
+  "211062eb8b2a5fd68b7d8fce6be70617f0f324cc3adc3a36a8e93a1c6a025e0c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "self-hosted runner CLI help / metrics / log text, not model-facing"
+  },
+  "211d3f77a7a7088834ca420e87e6f81252c6cd85e6f2ee082f7ee96fd4719a41": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "2126b6037f6f5f64a3c7f88197dca0e945c24ecee1a6c148acfe9d2716bdcda4": {
     "observedContext": "wire-tools",
@@ -519,6 +814,26 @@
     "ccVersion": "2.1.345",
     "reason": "Agent isolation param: enum contract"
   },
+  "21b47e29fbc357febc751165ec8692ebdba65efc658007ef914669dbf013e879": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "21cf73e08eede4ce70b029253de8439455c6680e2f5f87c011ba87785385892f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "21cfbaa0b39e24119986e16aa9bcc40027c2b0be687585fdd60eed740201eeb9": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
+  "21e829ff4bcd841e4f93b26bc6334273990f88423a707a3c5516de294cfe88b7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "executable code / shell snippet, not prompt prose"
+  },
   "21e97960f126f0f39eb16c54a728c51039f987458967d09be601d940711cad5f": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -533,6 +848,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "229008dbd55c02b203f14e36a4aa36b71f837611873f76c90edf623600fea3a2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
   },
   "22bcbcaf38f1840baaba26805a093eb220d6071cd32e655a2e851233b5881acd": {
     "observedContext": "binary-only",
@@ -554,6 +874,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "23e435fd237cc47dd50382f450a92e9dc80ed477a0aac23feaf24aaa606879c2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
   "23f56b14c7f60a4f7fdc0dfc13b9b4a1753f8fbd3efd302ea3031d40f19efaa5": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -564,6 +889,16 @@
     "ccVersion": "2.1.345",
     "reason": "code-review skill output/format contract (conditional); functional"
   },
+  "246cf0314e7089dd9f5a1956919692870be50c2bbe3e30973c482a488cb47c0a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "@internal SDK/protocol type docs, not model-facing"
+  },
+  "248a9508fafc72369f915d8a525dc9f148a096fdc688816a4cb03ec92ba20883": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "25116de6a3bcbe3b560e3de91ac8bfaa2248cf3e8734bd91c150831ab936cb62": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -573,6 +908,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "text of Track A drifted override agent-prompt-conversation-summarization; realigned there"
+  },
+  "25400613dcde3e8756f87ecf1bfdb87defd80399489126774b2411093c5a1bf8": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
   },
   "256f0f4f0a2b4528a859e5c7dc812e52138631ebfe1dd23c0b5f6040b5ba005a": {
     "observedContext": "wire-tools",
@@ -588,6 +928,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "25f5cfc51e5df0778ddba97603880d184a55970a41eca0fc0155bb6f838f025f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
   },
   "262169e84600e880121ae9d44f756e8751c640d174d92073ae20cfd9d83ebd6a": {
     "observedContext": "binary-only",
@@ -609,6 +954,11 @@
     "ccVersion": "2.1.345",
     "reason": "part of Track A drifted prompt system-prompt-self-hosted-runner-setup"
   },
+  "26bac8fa5ef03d614ab1e169127def0acd902f6fa0b87daa04c6e684931f199a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "26bb9f2c02d2cade71c3cdcbb5d72722953ea598341da9831270ce958f898258": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -624,6 +974,16 @@
     "ccVersion": "2.1.345",
     "reason": "conditional denied-call tool result; mechanics of end-turn approval flow"
   },
+  "274b372e5fe83ebbf74428e83904e03c73756612c18453baee89a687b8c85359": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
+  "27e0f088da97bb4556085ec8ef2768c2e85172ce65daca2ca77d54d2edecf005": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "2832349eec746b3601ca6fe3f7c465eab10d89e2b91434884b2721e8d24bdc6d": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -634,10 +994,40 @@
     "ccVersion": "2.1.346",
     "reason": "Conditional title generator safety constraint; functional, leave pristine"
   },
+  "28714f63dc9feafb8a90dd646d4b4c2f29f02162f914301b76e3eb66e7b817a2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "288e61bdaa079e60c28b98b29a93e6d40ae2b2b471ef6ab4e9c0dbb547555944": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "289b11309b4ca22e4a4354d26d33a887e64112011a28eec01074f8137cd919f7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
+  "28bb4212e99863a83b0705af7c19452069961ee491f083ec56111131d6b71232": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
   "291f211c9d6ed384a8b673d756e0fcf072c81b72352e285e33ea323df3b83ad6": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "2981c439fd44b1a5728fb0a20f997b0383d8454fde30a2ce3166d4754bff1e5c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "29b747df02463a6def618fdd447f1dc04c3225511390952f82d8e090745056f0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal error/log/validation string, not model-facing prose"
   },
   "2a23e909eb3184a874fad536d63ec08e282af3d889cb479fc9705b8acf8db809": {
     "observedContext": "binary-only",
@@ -689,6 +1079,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "2c19d7950d6fcaea37957b3174cc656383572931baa561f9b067222923b76d89": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "2c1b8f9f6a714e7f48c5c8fda97cf9bde77242fa6c9026b51125dfc891a2092b": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -698,6 +1093,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "event subscription mechanics"
+  },
+  "2c9f89c7f2fdf0c7a2da7e90e9a416417363be49fa5a0f1f226f8fba820eed43": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "executable docs discovery script asset"
   },
   "2d59eee1a58c0dfee9907201936c5a8f10c86b828b698c1cd1b803cdaacf3e2e": {
     "observedContext": "binary-only",
@@ -719,6 +1119,11 @@
     "ccVersion": "2.1.345",
     "reason": "bundled shell script"
   },
+  "2e1fb1318792eaafab20701282ce19fcd81f89f202507635cc715509e6ea9b8e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "2e6211daa2c337e0fd1c65ff8112c153cc8d4a67d43a6b7fdb122f7076d2e646": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -733,6 +1138,16 @@
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "compact Edit tool description: read-before-edit and match contracts only"
+  },
+  "2ec0c08e942008346b9c70675a8a9ad00bf5c7083b75c433a39df95dc4397616": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "design-sync package skill reference: conditionally loaded, fact-dense"
+  },
+  "2ec952a64bb9fa4f949879b73be539ae486e6f8ff366f639ef3d4ff777c48f07": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "@internal SDK/protocol type docs, not model-facing"
   },
   "2f20a8cef7079ffa602ca07a546a5bc350adfafc2d5c962c2a24d8b44cd077b7": {
     "observedContext": "binary-only",
@@ -749,25 +1164,60 @@
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "2fdb787d1b48b2d8d6fb6abdbc2f7dd1499fdce2439bea4eb87669bfc32f2376": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "300d1c848cd5e5f9e5e786a9dca006e4a682aaa89a6b970e62a9d00da9fb22a6": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "CLI help / metrics text, not sent to the model"
+  },
+  "309442e1984b05a0e2e5a3272eab72f014f2ab28ae7fd8476596e4be756fc1ca": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
   },
   "30cee3c6bc650fc72e626c19ae461ab390aafcca01d204cfed0dfcdf0958bd6f": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
   },
+  "310e61e89737eb89363d2d7dd1856d390b9c28f372a5eb1aea1bcfa2bbeb11f6": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
   "31242d9d4f1f9daaded45474755825c9ad68db49cbe05d87aa80ba80e86c1374": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "bundled TS source code, not prompt text"
   },
+  "3148f4403eb1f8a9a4544b5af9643e0744a1205ca438ccb2c07d908b0b5f571a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
   "317908bd864e4b77faf99ecd5d3d0bc4eae103cf859109746b7fccfa09e1d32b": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "3186db68bd3c5afa63771dc4a89445387cb8a46aff82e22a478f95c9bff4ba19": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
+  "3188bbf0e05d6caeee183ec1cbfb009175be7f591cb5bdfda90247075e319fb1": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "31907b1b99e0300347c683481c9af1e95202a9221ad33b843a1fe3a9d532904c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "admin API reference: conditionally loaded data, endpoint facts load-bearing"
   },
   "31c0908b0b90809cd2d04050033dac9736b361f9f4219a748912e860d612c18b": {
     "observedContext": "binary-only",
@@ -779,10 +1229,25 @@
     "ccVersion": "2.1.345",
     "reason": "conditionally-loaded skill/data reference asset; 0 tokens when off, no glaring bloat"
   },
+  "32c82b1b819e3361bb2583e0d35f00f05d7d5b5e3d0ad196e20833028001d827": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "331081851f40e85837861f523adc7f286e0e904bcc576714424b039280638cdb": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally loaded claude-api data reference; 0 tokens when off, no CAPS/CTA bloat"
+  },
+  "333e86f321ac8e084612c361988e806a9f84520f06768bb14a229ebf82870ba7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "335544afea68b6bd997874d80760e43410d1100d6f677e12bfce3cf774a3b484": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "33ac4b5a0d96a6070742ae14898c1e773bc87b4d1649dfc0711498f4a30fccdf": {
     "observedContext": "binary-only",
@@ -793,6 +1258,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "bundled code/script asset or runtime JS (executable, not prompt text)"
+  },
+  "3417a592b01b5bcd1f458f9ab2cf8b4723bc9326174ca70017e2c03191f47f9e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
   },
   "3490cf7fdffde77545510c0d617484f011ed78bf8726d90631ea10966dacb0ee": {
     "observedContext": "binary-only",
@@ -809,6 +1279,11 @@
     "ccVersion": "2.1.346",
     "reason": "Conditional eval-builder skill asset; zero cost when off, no CAPS/filler warranting a trim; leave pristine"
   },
+  "36021f78901e6d8d9545dc776003ab71f4eeb7c41596f898eb8a526247188904": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "362e211ee1e2fc24d5fe90e71a80b6591c025579cf45d38f34fee6cc751b9696": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -818,6 +1293,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "367464dcac786efe91c44ec70e74e69ec1a0b10ae4fc818a28f0356a2970f4c9": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "36dc8512d6b94f4849975542f07acb6f5dfaf4e449177d9aa7750b7d0408a96a": {
     "observedContext": "binary-only",
@@ -829,10 +1309,20 @@
     "ccVersion": "2.1.346",
     "reason": "self-hosted runner doctor skill text (drift-handled by Track A system-prompt-self-hosted-runner-doctor); conditional"
   },
+  "371ca4d4856011e19c9893e1e5a9908f85dc8b976aaaac26232aab7ff1b56012": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "37a94927a48632875111ba8cc66c17a7c7c35e9e6780e302df6e241c9bdaeeca": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "artifact tool parameter description supplied by server schema, not an AOT pool string; short functional contract"
+  },
+  "37b76ad10bfce4fd37b50f2bcc0e4720972a6ead6334d53dceb80de9e5f431bb": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "380a54b376821896849407e576bd55ae296dd172dac5914ec1807cf438e4913f": {
     "observedContext": "binary-only",
@@ -853,6 +1343,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "38c5195b1b9e471d7622de707799063658d4bbbb67caec114c8cbc899d1a2fb1": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
   },
   "38ed76ebfad8a63fdb96f855f28be887e07a342d85b03be375df16841f6e2a71": {
     "observedContext": "binary-only",
@@ -883,6 +1378,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "3a1f4790fa4c33b6d6f60804dbb596994c8a9586a961997174e21408e4db7130": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "artifact design reference: conditionally loaded skill guidance"
   },
   "3a7ce897122263eb816675dc8e311e62b18f4725ff9f18cf93579266ade7cf06": {
     "observedContext": "binary-only",
@@ -929,6 +1429,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
   },
+  "3ce2430edf25468198346af28c5fe97d8f3e79f84dcf142eec1d580ec20ba876": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "3d08cc87f5cafa4cfab16e1990934ad6872d274f3d17fd7aff2154d380ae6fca": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -938,6 +1443,21 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional memory-system reminder/tool result; functional data-provenance contract"
+  },
+  "3dced25150788bd11fd96aac13858b4f8ecaa5a1c4b4c89942e2da9c76261d22": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "3de8705e447db5937bb1686281394b642eda6b8a9d63240e7b3ae365e5947a36": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal SDK/metrics doc, not model-facing"
+  },
+  "3df4e514c16d6e5e697597c2003004d3bee611b59b8f0361229702d9989891bd": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
   },
   "3e01a4d6e9df55fda6e69899f06eb6f1cde5b56e4090cdb3afa763d734da53f7": {
     "observedContext": "binary-only",
@@ -959,6 +1479,16 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "3efcbf2ba4f949d3c983dc28a9cda24cdea0cd505cd4006e8e67bc0868f420ed": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "3f5f1f0fbee516a2b00d34b04eefa16a4621aec2332a32f32c65af87d24bcd97": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "3f8a0de36f68124e52f950fbeb0426e8bc719ff009b7101fb889b9766ed08f79": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -974,6 +1504,21 @@
     "ccVersion": "2.1.345",
     "reason": "executable code/script/regex, not prose"
   },
+  "405dc5b3dd54b163d524fbc51e55dae128c25a13cebb880f878dcf7eac76e553": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "@internal SDK/protocol type docs, not model-facing"
+  },
+  "406cce9b7155c65c926149f42987751a9dd9f10460eca64e69d80f1a96c96992": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "407ff29e5e7eceaa6db878d1270ea7e44f60473eba700bf3b444300a52497b22": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "4096a8cbf5e3a0f829ed028ed011808eb893f0d5d9b0f66ae136478b31a9d9a1": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -984,15 +1529,45 @@
     "ccVersion": "2.1.345",
     "reason": "settings/UI label or description; not model prompt"
   },
+  "40b421fde04162da33e3c60875dfe554d2fdcc38c78345c391eb7f864e8cae7c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "40b47ec3fddb870f2916b1a3748c6c10553bca5c3af11aa4dc9895cafb1fd69b": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "410e322e43140312ed67d9929b84b673f7581743c69d1d41bd00bbfc35d1557b": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "4117fe0f225718d2811b893a547130e509a8de348cd02ba2aaf59380905e3e6c": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "Agent effort param authorization rule (set only when asked); frozen contract"
   },
+  "4130c6931b10b09c29e4f2e9b48960574c1adb4e701b50ef22231f494607ee1d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "415e46e4928a7d263cc942bb7635f3391f1b89509f98f8133afaa347b241469b": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "embedded PowerShell code for PDF page rendering; code"
+  },
+  "4171b1bb30ed6718e25c87dd77e95d7d78cd44ebbda037e72b882e291b39c918": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "4173a237fcf186dfdbe2b40ba4fc5e852c62ed5291db0f4eef6dcd021df09475": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "4183830218a283db8b62373420a37a57994a1a3c196028b07610ae4e37e40d9d": {
     "observedContext": "binary-only",
@@ -1009,6 +1584,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
   },
+  "41d33b32b7f9ac28df832540c15959aa00bda4744c2a572f7615cc4692f70345": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "41e2642d9d6f3a1146b464fd6ce952affeb6205ed96464e16c8bcac623a0fd6f": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
@@ -1024,40 +1604,95 @@
     "ccVersion": "2.1.345",
     "reason": "conditionally-loaded skill/data reference asset; technical content, no glaring bloat"
   },
+  "4257b10a96d588d30c25a959a1dd4a0fe87d62a17b66ea7a9fe4646c79620a60": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "self-hosted runner CLI help / metrics / log text, not model-facing"
+  },
+  "4285279cb61ce2bb39aa2276a1f115c4ae86b70365dc13e380f445cd10f8fa72": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "429b6f54ba50f9f8236f7500dd04c9c3e77bb98300c69431735d0a8807e91b8b": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.346",
     "reason": "composite Bash tool description assembled from pooled pieces; tool-description contract (params, limits, failure modes); constituents are functional, no CAPS/filler to trim"
+  },
+  "42ea64c6bfcb6791c8f6237f1edc1c1403f7106c2f215ffbd74fed037a42a241": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "42fceab0d901d8c905d900e1860c166629c3617adb8aa9edf183dabfcc23aac1": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "43107b59138365c905326471b0726c6008b2a6ed0ba1f1b612aaaf4c89ac5d96": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "4322d7b19f92b85c2a4c02b9f608a20cfcf5cdaa2da5fc71b696c9ef750ac22a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "43dce789e7c72edb300b127aeff8eb2d652d49da8dbc18b02657a64cbb0f8d82": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "CLI help / metrics HELP text for self-hosted runner; UI, not prompt"
+  },
+  "43e5565de3e80c75625696265cde5bff5845037f9a4562d8c6a6113f3fafd11a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "fragment of existing override tool-description-powershell; Track A scope"
   },
   "43eea77beb2e346855ba9c8e13a1857c3cca1e989bd25e91bc61fa8eafdea41f": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally loaded workflow-authoring reference: script API/resume contract"
   },
+  "43f0f43409dccd1be40cb6631db975e7e3be9ea1f2bcbf956fa29cfacac2f7b9": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "444a6e9f16322475721ac7d4f56edbcbc13f0228e1208ef6a8735ad82ed49abb": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional denied-call tool result variant; sibling of Track A system-prompt-tool-execution-denied, leave to that owner"
+  },
+  "44d4e1868575dea2a49b6be963a5485cc2e2191fb630e7a1fe8a990e2fdfcfa1": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "44fecdb5cc6a0755af6d695ad0e65db006204b79595d128b9fb198a5c5720bf6": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "461310d05bf9bd29185feef5aa2b633fd9916364192c1f23cfa6e49442ae8315": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "4627a8a81d1ccc15691634d87933d679fd9ed71325eabbb9b8652f8580750e7c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "46407173e97df0b9912e91add3a589fdd9e2bd22acf2f0a9491a2b555c017949": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "CLI help / settings schema / runner log text, not model-facing prompt"
+  },
+  "46dda042cdf304a5c904ac0df8c43e263b3d50a14f9ba35e63a0d03bf139c12d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "46fe08d1bca8c439e92686b6c983ef7e3cecdb7bc75626eb235a5eb501fddeb6": {
     "observedContext": "wire-tools",
@@ -1069,35 +1704,80 @@
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "474a7a737c0c76dade3e152b25ac323f800476825ebaf5cabf6e69ae2da56539": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "self-hosted runner CLI help / metrics / log text, not model-facing"
+  },
   "4754c662f7623192773323e3ed51bdc5da445cf4526af384c0a28fca1ad6756e": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "SDK/protocol type documentation, not model-facing prompt"
+  },
+  "4763fa1add2e8cc4d93fd4d3b844839861c2bc3b68c429e49738d2adab63e00d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal error/log/validation string, not model-facing prose"
   },
   "47d073126877234baa1b45d18723353e6484d856fc105b99958727d0368b8c4a": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally-loaded skill/data reference asset; technical content, no glaring bloat"
   },
+  "47e01920a070415c52fc84e0d421edddcf94daf0bb413ac038255aa438f12819": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "48201713270138f352758763d223b7c763cf450bfb387ef0502e1f8412531f1c": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "part of Track A drifted prompt data-managed-agents-client-patterns"
+  },
+  "4882d304a1bb5cfb5311d0e97f201c3e2647579044d953a2649422d641354f6f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "artifact publish setting description: concise contract"
   },
   "490583fc0ac80a25c1d50ec16ebb2349eaf4a0bc6125032c5216518e60df7a87": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional artifact publish tool result with edit/publish mechanics"
   },
+  "49061daaa6a5ced58ce12b0d485472c334b5e9abc13c2c15e5a9dc0a361cbdd0": {
+    "observedContext": "wire-tools",
+    "ccVersion": "2.1.348",
+    "reason": "server-supplied MCP tool description (mcp__claude-artifacts__guide), absent from binary; ordering/topic contract, not patchable"
+  },
   "4952e7376e4dea77b8639d282c9711fbc3afba9810b6234799416948f9aed2b8": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "config-migration error message; UI/error text with version number"
   },
+  "495697fe7f847d045f5cbd3c7e304901825a9983ea8e0de8116a7689880b82ae": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "4999d20c9c4ac9a9cf7469738a1a0514016db67d6d8ca45a7cb504c0b192624e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "49aed8635e1bb9f30eea0685c720102fa7053e678cb7b418e2d6edd09299f1a5": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "memory-removal context notice; conditional, functional"
+  },
   "49c8f2e525a2ba4df5455af7d0914473edae74ef2fd4f52145962aad47ef1df9": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "CLI help / settings schema / runner log text, not model-facing prompt"
+  },
+  "49ef1745c24b88f59e1154dab5730be5e486b6b3ae14003e05666f3e90bd0abe": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "4a5cc630a3043971bdc66cbecce2f13cf2bf951f45009a94f905448097c6e8f5": {
     "observedContext": "binary-only",
@@ -1119,6 +1799,16 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "4b5d175147ed88248284a0c500fcead0f4425708eb306687adaaf4997c066da7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "side-question agent framing; concise, functional scope rules"
+  },
+  "4b5f760499136aa855c8880bfeab56554c443a3b9df1b1a8e311884a4a43cea4": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "4b6bc59924984bcf0f321bfdfa73a2882d4b892966dbf3e0d5d77caba8e7dde2": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1129,6 +1819,11 @@
     "ccVersion": "2.1.346",
     "reason": "proxy troubleshooting instruction fragment; conditional functional guidance"
   },
+  "4bdb94bbe4abb3e2a9af84876f154dcd8af4a2deacd1b2a5362bf753ecfaaedb": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
   "4be1ac39bebd3535515dc8b8fa2c51e59eb20c2f6037bde52c7d13812e1c9e17": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1138,6 +1833,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "4c85c7e6c147ef5f155ceb08918a6548d9c3b947048789df1b5de04e4229fc78": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "4c869533cf95c39c46a94a1a38c61e4b808e9b99320bf201788019314de50cdd": {
     "observedContext": "binary-only",
@@ -1164,6 +1864,11 @@
     "ccVersion": "2.1.345",
     "reason": "external MCP server tool/param text, not in CC binary"
   },
+  "4d5bbc2c18375c321daf2cd60b33f5b974062d62d4088b226adf729ef8e851be": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally loaded reference asset; facts not inferable, no CAPS/anti-laziness bloat"
+  },
   "4e5fd692cd3123084739919990e3326e7202eafcca04b3987fd96ffbbee0e6be": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1174,6 +1879,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional functional contract (tool usage mechanics, paths, limits); no bloat"
   },
+  "4e80d0602e44fb772aed2f09505402c8d4f37f2bd88b84d15e640d25226dec71": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally loaded reference asset; facts not inferable, no CAPS/anti-laziness bloat"
+  },
   "4e918a8dbd5e5b65caefbed09d7ccfdc896351ac0f587e5ef858fd2db520af5e": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1183,6 +1893,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "4ecbf9ddf2f7b267c49779c01734902ec10851a70d8dbe1ccfd2f0c630f4b78d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "4f7b3cb1dfd4051b09655d2f079e5afda3c8199ec1c2f82a8352526220d17dfc": {
     "observedContext": "binary-only",
@@ -1224,6 +1939,11 @@
     "ccVersion": "2.1.345",
     "reason": "part of Track A drifted prompt agent-prompt-code-review-analysis-tags"
   },
+  "51d5acd56c14d68fffa99a09718b98dabbb07e96628713302d87ed7ca94d12e7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "51d91fb2c9348cd9d4293c2385538c8cf57390170e85f3ab321282133eda37bd": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1244,10 +1964,40 @@
     "ccVersion": "2.1.346",
     "reason": "worktree symlink safety notice; functional mechanics, conditional"
   },
+  "52fa2c059ac329353aa96aaabaeba3ef29365d60a6c74405cdbb2b57137aa6bb": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "537426affac9ebeb8312a766767b83c84b482dbc7a93c5add9dde2945c981763": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
+  "538916e41d589c7b36565881dc07c00c4bec8d0d17ffe36d083bb88f0173b8a1": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "53b359b08b781795b1c3e415861ad7f5469aa21ed6a3fee88d917d60d0db219f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "53d1cb911e940f257bc43825a89a0e3c28f5f60b8d64f903388e10e17266003c": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally loaded workflow-authoring reference: script API/resume contract"
+  },
+  "5438214de6e996c4a71557f4b896154380ebb33eca75d81e8d5f2d3345053dcf": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "@internal SDK/protocol type docs, not model-facing"
+  },
+  "543f4eec68c6fd4e5331d508defba1a3f54db5dc108fe2281b19bdea850225e1": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
   },
   "544965d3b3d6633dcbc8abb9b5b1d5de5e30ed6591eb19d9ee9ce8bb63b76da5": {
     "observedContext": "binary-only",
@@ -1263,6 +2013,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "conditional background-task notification text; functional, short"
+  },
+  "550fa365dc706dcfe226e48c007a04fd42000a190954d09b6fae9304431ea4df": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
   },
   "55367093865e0e09eddb46b1cee258f53dcd34697e4164f7cda3c1b5194db1a5": {
     "observedContext": "wire-tools",
@@ -1309,6 +2064,16 @@
     "ccVersion": "2.1.345",
     "reason": "conditionally-loaded skill/data reference asset; technical content, no glaring bloat"
   },
+  "56b5dddd2eb5982139edc051906b57361a213beb01289492e044bb9f85009061": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "executable code / shell snippet, not prompt prose"
+  },
+  "56c0be015df19534e57f7502df39eaa553c955ab429ffc7f6666d71da435aba1": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "56d6d3a829bc2d6c9c8f3810bb86b0d938761bcaabab17cb03e547568f32307b": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1318,6 +2083,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "5720d8d89ec7f14ec7838e1a19dac415d0d206082c79d714bae9d550c9f3dcdd": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "new stock data-visualization SKILL body; owned by skill-data-visualization override (drift = realign track)"
   },
   "573a909b246b70a98e0bc59607ad86deb15b2bb0d4f64ad899ef13f13f65d117": {
     "observedContext": "binary-only",
@@ -1334,10 +2104,25 @@
     "ccVersion": "2.1.345",
     "reason": "short tool parameter description; contract only"
   },
+  "586aa959f09d014b4378c8c877518257b68fa0bcbc53fa43d8270817520d6f7b": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "5890d238f630a15e78ec65ab13a95d44fd12ea1104608d0a5e40dfc34d13392f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "58b0682e8b89963ca16440ce1cae2454dbfcb8087d157706fd718e03776f92b4": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
+  },
+  "58ea315f138339c56691b2f043b97fe7e2d8af1d9306d8a4df348b0d7ed9b12c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "59165146058bde60e799a240cf71657d5c3f3af7e9cb56773d910f0462cf7c60": {
     "observedContext": "binary-only",
@@ -1359,6 +2144,16 @@
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
   },
+  "5a3d766e805454af147198ac694b32a523e8fd9e5dc59e1f8c959139ec9bacce": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "5a43350e43e21d9b11073ceda754581d2504ca567366c2956fa9e3aa8acc4167": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "executable publish script asset; code not refactored"
+  },
   "5a905c1e2bc259b7db3d3072d56493aab7a14f5e5f6605148d1c67882869630f": {
     "observedContext": "wire-system",
     "ccVersion": "2.1.346",
@@ -1373,6 +2168,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "Conditional error/diagnostic message fragment about missing credentials; leave pristine"
+  },
+  "5b1fe9358b27adb3aa34cc720d3c8701903810c3e1ff082f5d1fdf0a5114fb1d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "5b4cc4c50e74636b941a5b3c2a3afaac7c4aafffb2a93b8ebfcf5683c88ca6d2": {
     "observedContext": "binary-only",
@@ -1409,10 +2209,30 @@
     "ccVersion": "2.1.345",
     "reason": "settings/UI label or description; not model prompt"
   },
+  "5c85a9c89a62309129a13be21b1a5d5753fbbf7898e52f3d1fa350facd106029": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "5c90f5eb97fd3d694982f816d9269e21ba73ed6d8871b86eb4c883139c2455a0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
+  "5cd469af3a6f421ef72dbef28674df4f0166f75f30eafeb12ec2aa83ab5c8c50": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "5d4959d14a1271b2d3cf966c88ef35c48d2c359b56c46dc7b4b1ce3b65cafc6d": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
+  },
+  "5d4f65be219ce67d030fba94f4673801e2a0def28d44ff72f1185c08b8045225": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "managed-agents tools reference: conditionally loaded data; existence default, facts load-bearing"
   },
   "5d5135f05185d6e1190fae1bb6b5ac83a40222369a69aaffe85b1c8d7510f75b": {
     "observedContext": "binary-only",
@@ -1454,6 +2274,11 @@
     "ccVersion": "2.1.345",
     "reason": "text of Track A drifted override skill-code-review-phase-3-sweep; realigned there"
   },
+  "5e585226d244640f0887b036b4b80467940285066e3ad095211842d948e6431a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "5ebf47c73a0f8aba5ea593cddcae0f3916760e05efaba1a5cde65fb94f4b4e7b": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1469,6 +2294,11 @@
     "ccVersion": "2.1.345",
     "reason": "exact Track A drift candidate for data-tool-use-reference-python (asset; Track A owns the Managed Agents CTA trim)"
   },
+  "5f84381b2425dfe5ef846dd562dba39866a9171828c80f19a81d634176461e2e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "5f9fe6d84581e0f7c9de5078394db4617353caf072dc458031a0b0d975861993": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1479,10 +2309,30 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "60fb7a04d9de37b86e517da53bfe3d2bcfa938b83eb8c86f6aecc695952c65d3": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "60fd558476fbf1d9b0ed732bb96160b226cd1f8288528ba0681b770fbc6e32aa": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "612fb890df030ae6a7ba3a02ce2af7bf645230878042c0bfed74b30296917e9a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "613a9520881e2ed51c18876d8b6d37002c7948f25f8c36db86dd2c2c9c78dcde": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "6152ca486087d08c9f3c65efa908cfd05e3cc33feee3b944c2306207306f5913": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
   },
   "618bfa8a81648c59cffdb4fb4b6cc0a081240fbdb1f957fef1a5f15cddb72632": {
     "observedContext": "binary-only",
@@ -1503,6 +2353,21 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "61fc3d4fe9899f7e55fac0c1722609d5ee22737e6538e9247ecdd0bef51434bc": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "621148cc6fd05689ff0e1b1f22dff18e96f21c736f384bacff62d5305e218a38": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "@internal SDK schema doc, not model-facing"
+  },
+  "629204c1c426e2d4fc1c567db8b31bd30a656e74ff273b7dbfa4af05349912af": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
   },
   "62dbbb8c95731fed8226259b4292906f477b232e10d8862fe76b932e32bf35b8": {
     "observedContext": "binary-only",
@@ -1554,6 +2419,11 @@
     "ccVersion": "2.1.345",
     "reason": "Agent isolation parameter contract"
   },
+  "643651f7914309cb68a5c96119b99865ad42d0d02c77c37917c94d868ed76817": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "6459f6dc043b2eda001d1ef3d10f0e1617466162158ef07a2090a04606f2b95a": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -1568,6 +2438,16 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "CLI help / settings schema / runner log text, not model-facing prompt"
+  },
+  "64a5b03fae1b075626a21d5501f64a429c45dcf30b46115c4d8971d620dd62da": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "64adc4c6ac7a2b50c2f345daf8be82d90137eeab4458a513d64dcbbc09cc20bc": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "design-sync storybook skill reference: conditionally loaded, fact-dense; no concrete CAPS/filler trim warranted"
   },
   "64b6ca50082afb3cf70828c6808b0733f9b7b5ed9745eac818e315080618883b": {
     "observedContext": "binary-only",
@@ -1588,6 +2468,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "bundled code/script asset or runtime JS (executable, not prompt text)"
+  },
+  "65c3a5e2576c1bc6b6ae970a1ac08e2c6ead7a1db35f2c53e9e5c83bda7818a0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
   },
   "65e9023525da646a96eea6e6528c2773ebe7c6ed889044911b0819bcdbaf8b3b": {
     "observedContext": "binary-only",
@@ -1619,10 +2504,30 @@
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "66ffcea9de3108244772930edb12ec00e098a2b3d6ae0af4d65f8c38f22e4e78": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
+  "6700ed805f68f75f625bcca2be2a321023b36469d0842cb770869e7b84053f90": {
+    "observedContext": "wire-system",
+    "ccVersion": "2.1.348",
+    "reason": "billing header, internal; not prompt content"
+  },
   "6707ac76e9863ce0d09004e527e8a65564c0fbb7861c6d966ed8fe7d7d844c74": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
+  },
+  "675ea523d4023efd690413faa720848e9b43ae6cc6d6fad4f750688132128ef0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "679bc54dce469762fb20958e277fa28347933aaea588bd32e3aa93218c030ef3": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "67e0339f693dfed4c5829cff9c9bcbac919348c530d4ac6551ef09831c29f6b9": {
     "observedContext": "wire-tools",
@@ -1639,6 +2544,16 @@
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
   },
+  "6872c60fb608b2e33c88c53c74513e9416dcdabac6d4bc360965b570a2885d6a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "689a67e0a0e6e58fa8b432246d31bb4c873ad45532bc7debd8175aef2fb0a4df": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "artifact composer output-format contract (JSON decision object), parser-bound"
+  },
   "68e8a05e579657dcdf70331d17067cfdd94e3d46233d9c7b131e9410a0fe823c": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1654,6 +2569,11 @@
     "ccVersion": "2.1.345",
     "reason": "executable code/script/regex, not prose"
   },
+  "69c76ebdc7e87798152e3eb40b55138068d712379f59b51df2b7ef4353551e7d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal error/log/validation string, not model-facing prose"
+  },
   "69d11216c665616cc0f06590f2a6e1fb9f90fedc5b7a19610aedfb88b973f23c": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1663,6 +2583,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "Conditional widget-message tool description; parameter contract; leave pristine"
+  },
+  "69fa1dc272170b493ca3f70919b3bfd6399c1cc16905dfbf6e2ff190fda16bf7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "6a4799e62782b52bccc5f769de02439a14800fa90fcd0dc72bcb4376814de106": {
     "observedContext": "binary-only",
@@ -1674,6 +2599,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
   },
+  "6a5e7ab923175e72af2bfbbea261e00618c164e3977fba7f7b4f1c75009d2718": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
   "6a70da902e57df95037bf18c1f6398ef516232fcab0c3ae3a9f0426dfde9453c": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1684,6 +2614,11 @@
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
   },
+  "6af41df178dcce8866bc59185ba99f3358ee1916697da32d77871006900350f2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "6b7b83e5b50d3ae85b37322587e696c809c8ed1935420aab608d61971123504b": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1693,6 +2628,21 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "6baa9c6750cf7bbb00534f7fd5fe875dd7f5df21a06745e45477539403d03771": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "6c11a4752f71be5c7d5b3e9b258c860cc6acfd02847cc60e1c33494783deffa1": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
+  "6c164059af77fb90884abc6e29adb69211e519298f7e4532f30fab91b03d8e37": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
   },
   "6c2745fa5636548cb4994b3d632bb261f18d0e06c5f9f7472d3c98403486be16": {
     "observedContext": "binary-only",
@@ -1714,20 +2664,65 @@
     "ccVersion": "2.1.346",
     "reason": "Shell snapshot/wrapper code string; executable runtime code, not prompt prose"
   },
+  "6d75b23a27edf3791d44cdec28376ca946224a918e85596c58ed1f2dd4601e6f": {
+    "observedContext": "wire-system",
+    "ccVersion": "2.1.348",
+    "reason": "stock wire composite of tracked env fragments (current-claude-models, cli-availability, fast-mode note); not one patchable string"
+  },
+  "6dc09c63aafe8c0a4e3ea327062e51d433e584154072e28cdd62896a1fb91da7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally-loaded reference doc; no CAPS theater, facts load-bearing, leave pristine"
+  },
+  "6dd5734ba268fe8fcfa8d8d78f009756a7503b786c5ccdc581f894c84dda06a8": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "aside reply contract; load-bearing"
+  },
+  "6df01ba38db4b29f362f74dfef44bce8b6987b1a6712a55e961d3aa393b216f0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
+  "6e056996609eb4ac42bf9385151de9694b57714a4db6352d8596ef29814c4018": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "6e09c0213ed420399a4ed451e1d9acbaa36058c52c30baaf34207697e94cb0d6": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional denied-call tool result; short functional rule"
+  },
+  "6e114e8cdbf331698d6205e8193945e74bda8c9597d8e36796d53db50ed5a7b0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "6e17573784506675222b6c37911d31a931c02998b75e92cca366f87c23ce4c05": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
   },
   "6e40d6361fba00f960bf25825b75a539ead136357527206c7a98dddf61f84320": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "Conditional auto-mode denied-action tool result with exact gate/ordering mechanics; leave pristine"
   },
+  "6e52229dd18727f8557e27a5c2fc4717103d9039cdc1e1f4060f430a6165b234": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "6e8ef29f389e5de3cfee18d5ded413e30788a4be876c8a94a1bd9ba568a4d4f5": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "short tool parameter description; contract only"
+  },
+  "6f780c5953c80a189e88dc832aaa3ef32363ec940d8be25ad07785acea75e4a3": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal error/log/validation string, not model-facing prose"
   },
   "700b94deb63068e3e2d218f42323096ca79ffe66a74fe213353cc45e039b995c": {
     "observedContext": "binary-only",
@@ -1739,10 +2734,20 @@
     "ccVersion": "2.1.346",
     "reason": "Part of drifted tool-description-grep handled by Track A (output mode parameter text)"
   },
+  "701dc0fe6b65f705f6f73da91b7d4446b6c0dd26f2ca1548b804f4b2dc854f62": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional elicitation contract with metadata sentinel"
+  },
   "7136135e665bc46b6aa8c985b7b5e84908278c9d8e3458681a96fda4dbbee10d": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "bundled TS source code, not prompt text"
+  },
+  "713f5b1dd122410b77672e3d7a6204569578eeb8c8dd38f256397c585fc9873b": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "71b9e946a5db036c9dff60b608e7c63bf138f2732fd2d64e72c34d8bccef4f9f": {
     "observedContext": "binary-only",
@@ -1784,6 +2789,21 @@
     "ccVersion": "2.1.345",
     "reason": "SDK/host protocol doc string, not sent to the model"
   },
+  "73fd58cf2b700c0c6696151358d4b439965691482dd633836957499076b4df5c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "743528fc55fa1832d963aa3fdc4294bcdc89588008697b5f95a037e47edf5b21": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "7441687cb324814de1c9d5ed462e95d94a5e1bf9ddd9f5e1327f23c6aed21440": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "747fb222b5ed6c76365b5f185fcce9a3b74510d3cc3799ef9be1cec39af74f6c": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1793,6 +2813,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "bundled TS source code, not prompt text"
+  },
+  "754bcf7d34b2df00c7518ba99371b47fd5ad38b10b2bdcd948f9dbcce5a8235f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
   },
   "75722950cff47203c7a87006dc6d83985285103b7b164c516bad2654325fbbb7": {
     "observedContext": "binary-only",
@@ -1814,6 +2839,16 @@
     "ccVersion": "2.1.345",
     "reason": "compaction prompt variant; Track A realigning system-prompt-partial-compaction-instructions"
   },
+  "761e9f7afec27256ec357247c9813f57006fb5d3a12e7b487d4ef25cba93605b": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional artifact-diagramming skill; concise mechanics"
+  },
+  "7626aad24a31610fc27ee7c11b3f0bdd0413e86d7bd93dcf125e1412452ef91d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "763e4c1af69f2793fe0e7755640da3fede4035c5228afba52389f9d783b920f7": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -1829,6 +2864,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "76fc2f1c9bf8db913666441a7beea4603f650ed40666dfbba8cb6477b766bf3c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "772d00b734e8e6cd3aae319a933bf78dc9df0cf51b8f5b6f02299bb0a7fe4ca3": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -1839,10 +2879,20 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "77ae6631f0944034c276e49d5d90444078bf4d194f170b0647c48a06d9ede49d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "eval-builder skill: conditionally loaded, procedural contract"
+  },
   "77b96375d5c2b4987b015ed8bd436d3f79d0211d146c22bac4d70478841c7f2f": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "conditional oversized-content tool-result notice; part of data-content-removed handling, short and functional"
+  },
+  "77e5dbee58790f6459ed2acb25e747560f377191fa6e4a463322bf51ef0536a2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "steward/ship code-host tool description; tool contract with enum actions and limits"
   },
   "7842f732b7539824d831889e28c94dd6d4f70f0e5ed92cf924d00562a0828e9b": {
     "observedContext": "binary-only",
@@ -1854,15 +2904,50 @@
     "ccVersion": "2.1.345",
     "reason": "bundled TS source code, not prompt text"
   },
+  "78e7ee44b938b1aca7513c65688dbd5c0c0b27630e3d6ed4eaf5f2c97376dac2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "798b5451d3661038dda09476ef328afacfca77d461e8932c88d3ef924d4753f0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "799b6d60dea1b334de19875277c1c90b3c4281d3ac6d95ca834d7c80d508878d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "79aa244885d107cc685feec43b86160d7473ad70aefd971fa7f12b2382a67d15": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "bundled JS code"
   },
+  "79d5403a7964e3136d9b842b96b000d45c03cfd6cdef9b3438957e91ec27a669": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal error/log/validation string, not model-facing prose"
+  },
   "7a01a2e2e74cd8a594a2d2b467ed1ddb2f0a12f95f59fe2753abaed9ec558636": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
+  },
+  "7a4ab82f6e0eeb5913db4fa322f798ed1bd21a925bd97db24eb60c938622430e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
+  "7aa1ba968a0205beb2db7fd25de9d49ca1dd665008f82a58c68ef949d444474b": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "preserved-thinking migration reference: conditionally loaded, fact-dense"
+  },
+  "7aed270cb3a73dfee059b46b4ecb307e1336191b32ade25f0974f95e8573d020": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "executable code / shell snippet, not prompt prose"
   },
   "7b906f83e32a5a1cc53c7f1eaf64c0d614a508939f71c41612059f5d6c1964a0": {
     "observedContext": "binary-only",
@@ -1909,20 +2994,45 @@
     "ccVersion": "2.1.345",
     "reason": "short tool parameter description; contract only"
   },
+  "7db9f23a7980502900a351c37810c08bc896617a9d7cf6114df27d0d9574d228": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "7e2c6ee16e75b3b22ee60235412ab557f7eb5a55ea0b3cab64f6a305c712c4c3": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "part of Track A drifted prompt data-managed-agents-core-concepts"
+  },
+  "7e4320d98fa81267def5e95928e0c52ee85f780a1768c3803d109bbff3487b1f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "7e54ad7282901b19f60420882ab6c861a054bee43b8e76d88dd943766fc814b2": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "Bash description parameter contract; concise, load-bearing for permission UI"
   },
+  "7e6aad646968e2ff74099cb2bd2c97b0c2e8d2aa2714c0511aec89df212b027e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "7e9b61636b82bdb4acaaf3e94b3debf7ea961731735e0db58837841e777f298a": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "short tool parameter description; functional contract"
+  },
+  "7ef15edd81d7e3e2896174251feecf0262f2807b9c69ec8538b09b4ded5c3dfa": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
+  "7f8bddf982e43a90f51ba56c505a23c6fa6d9b1d74e1032997a23b9d5b95c3cb": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally-loaded reference doc; no CAPS theater, facts load-bearing, leave pristine"
   },
   "7f968fec69ea2cc681c06f6de3db7592e35486838c560d3e96484b465dd6d46a": {
     "observedContext": "binary-only",
@@ -1949,10 +3059,35 @@
     "ccVersion": "2.1.345",
     "reason": "settings/UI label or description; not model prompt"
   },
+  "8058b084085fc9770ba891b565c8157fe051611d6179c7d4d8bebd9a861a26ab": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "self-hosted runner CLI help / metrics / log text, not model-facing"
+  },
+  "805ff8958e2989cc007af9463c74e52833b3590cced9c70582ffa448ac335353": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
   "8060c635be8c3c9b0d1b56dc6a36a68ea5eb53f4f38d552bb046775ba7013841": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "text of Track A drifted override system-prompt-partial-compaction-instructions; realigned there"
+  },
+  "80c64c4d1b6d54594a47d7ab54739dfed0dc33ed2ff85523fe23ab04b0a25752": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
+  "80e5ad9b56071d994683799eaadc9cd947372123d64e649477ccb7bbc2aff31f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "81262c298e10ce78563dab921f3280cfcc009d5108679217804d98baa96d4e16": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "8151b5f23d20a58692ddee1a63994b9dbb579b86a7c0834248c118e137bca366": {
     "observedContext": "binary-only",
@@ -1969,15 +3104,50 @@
     "ccVersion": "2.1.345",
     "reason": "single identity sentence; no bloat"
   },
+  "820966e0bdf9520742ed6533aa74ef2d029521d8cd5c36e4acb67861a4bcb40f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal SDK/metrics doc, not model-facing"
+  },
   "8218e852098866d6ca9eb80cf0a69198e832637c0d768681dc2af02f22ffca6f": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "code-review skill output/format contract (conditional); functional"
   },
+  "822096ea3a1641aa7f3d01a55be754f7fd1b8025792a77eb903c58ee7f3406d3": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
+  "825486ab137e4ba3c9c7ce0d86cb9c12c4ad51087b4e35419defa4e65d770f8e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "8255bf62d6b172e3d63383f63a2c08c990ed9965708fd4b14fdcfb9d982a29cf": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "82c18b9d17d88c2011cbac4cb83c1dc22cf31f0884f9db5d77b5e6e6a7fa824e": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "82e79f94110d6c811979fb321f5e030aef9b573aa414f4ce40b7cf750271fffa": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
+  "83000c912b0f1e277dd8cea61d3a6ec5164e05692bd07c1e65876066959afaa0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal error/log/validation string, not model-facing prose"
+  },
+  "83001600efa41af011ba7fa6c07c37d1594c585a834d0500f08a115d06c169c5": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
   },
   "83190194c62247b942a4a67d1fe104d75b095177713f65ec94098c7488ab9e30": {
     "observedContext": "binary-only",
@@ -1988,6 +3158,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional memory-system reminder/tool result; functional data-provenance contract"
+  },
+  "839556190d6c2d64e1889188e8f0133130e2db5d3c23718483ecf598bd39ddc5": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "@internal SDK type docs, not model-facing"
   },
   "839e670c1b9e8bbb42995b7b2e5ad6611c9f09a070d9ca7e9e3ab51ccef95552": {
     "observedContext": "binary-only",
@@ -2014,25 +3189,65 @@
     "ccVersion": "2.1.345",
     "reason": "bundled JS code"
   },
+  "84dd9bf2b8a2781ad40a66f4de403ea56464382f7b60c49c89d844016031779f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "84f4197ed25a867a30dee77197f0e2b37cbb1e5df7649521b18172f3d11fe2df": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "@internal SDK/protocol schema doc string; not model-facing prompt"
+  },
+  "8529c214db1cbfffeec6682baf05b20e87dd2f36cdb99b0a1fc59d40b88f0e98": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "853713ffabc0d99bb6f20b5ed89cad5183c960602efd5dcb24376a7e4a2043f1": {
     "observedContext": "wire-system",
     "ccVersion": "2.1.346",
     "reason": "Harness memory-system rule (credentials stay out of memory, update-all-copies on change); unique functional contract, no co-rendered duplicate; keep pristine"
   },
+  "85729274bbaec2c8600b4a7f18774246f6b339559ab68788f4feda7098529701": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "858a6132c04cf47d69f78f36b0f12d886b7fd4a5a1ebf5040ba730e4fdd84629": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "internal field-name list, not prose"
   },
+  "86a94e7ff793b8d99595a7bc6f7d8c5d0913736980296414bf4951db127e2e76": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal SDK/metrics doc, not model-facing"
+  },
+  "86cc080481aa8615f82aac53852edc2b8dbe5fc21d1016d89fadeecba62ec9bb": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "86fea868afcc6ef4c7f15951612d9fcf627cd490b6897f89b4b23c4e9ae784f2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "872ade40473ed6646b343406a48f7f3d5d2e7615e3e995ebf1873790ea5da4f5": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
   "8752c9e2900f28a1238826e993f46c1e7f663c93bb262186aa0e95dabc8c1ff8": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "piece of drifted tool-description-grep (Track A)"
+  },
+  "877cc23a36d7793f5218b42d43d0c3ec9d99ff2ee79207d49fa41e7f134c0e9e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "87bb334fd0e2abb8255511d7dfe5756994e924a92b5d9a622393a0918a3cee9d": {
     "observedContext": "wire-tools",
@@ -2048,6 +3263,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "8829811cf4b29e60e1ab12bb3aa5ec39cc1425c707d3ae89538258fb25b5bae9": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "design-sync skill asset owned by skill-design-sync-artifact override"
   },
   "887bf7e948bfc31298378792b3314d9e310ada1bbccaa9ce7cd90c0326c3fd67": {
     "observedContext": "wire-tools",
@@ -2099,6 +3319,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "8abdc51006e5060bd3d254c921657490be543e306f7c4cb3c68907248582cc45": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "8ad30aa6cf1e0c204a93814116ea9ee8f87d37afd0d1de90a34c5e6f237df8ca": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2108,6 +3333,26 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "part of Track A drifted prompt agent-prompt-code-review-analysis-tags"
+  },
+  "8ae8c3f69589baf017795b2cb2888ce7b1dade470f8170bd67e1279bd49793f0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
+  "8afdda0762b44205aac73a89e2560307381889e6d81776cbff89f43435bc7907": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
+  "8b085fb1e1a03baefed3acd37aa3f5343e62793f376d8243f32de2ecacff931f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal SDK/metrics doc, not model-facing"
+  },
+  "8b61600e45cf17e0630a6354f78262e177e8f5c442e801ebdd5aa4de144908d0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "8b61d1d518508a711e505ecb33251c62bb8b0c45bfa5a9c00923208e5fdbb5cb": {
     "observedContext": "binary-only",
@@ -2129,20 +3374,40 @@
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
   },
+  "8c95acc2944518d1ae032e526a5a2b355014a082c1e66d98f93ee7f78fa984ae": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "eval-builder classifier section: conditionally loaded procedure"
+  },
   "8cbb29ac3fbc8a0a0237873e9c77bf85ddf8d3f06058e6b06c43769cc4cbc123": {
     "observedContext": "wire-messages",
     "ccVersion": "2.1.345",
     "reason": "rendered CLAUDE.md header + user instructions; header covered by system-prompt-claude-md-instructions-header, rest is user content"
+  },
+  "8cbebd8cdd2dc7ce6aad43b0b96da6881d62744de121a0e103ab51d5782e1b02": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
   },
   "8d4d60d0d35bda465b76a2f14f1956fceb14dc7df4fd314dd4351ad73c6b1b23": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "8daf83bf993848a489a61862fc6da172c234f6ddd462cbe6f516f85fa74b56fe": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
   "8e7313649d45c430617a77ea809b209429b5d043f0e371e4a5c360a68530f42e": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally-loaded skill/data reference asset; technical content, no glaring bloat"
+  },
+  "8e7d9c2441df995b040335079a9335c00cd5ebd1cd030646c304ecc8d0510243": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "8e90bb38267ea46b585ac40f570e2a83c056ddf9b8aa141ee0df06e01972d90b": {
     "observedContext": "binary-only",
@@ -2164,6 +3429,21 @@
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "8f3cb3dae12d35f7f584ad4766b2a56d0afbebf5f3bbde407072fb411ffc94ea": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "@internal SDK/protocol type docs, not model-facing"
+  },
+  "8f3de78b5f25b32abd034570f863bdc6f6877b045d006fc4cacc9d68ef7d8d76": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal error/log/validation string, not model-facing prose"
+  },
+  "8f49606e380aac966100b7de89aa5c99d355c8616bc9c86f8d7abd7e963ecc63": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "8f5bf125b11ef84016ee1d890b707c17cf0e93b9bc8ea282f0d39645926ead70": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2173,6 +3453,16 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "90147e918b0304a508634c40c8166c5f4b55d63cb5aa88f0fe59fad085202c7a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "9028a279ff839b6c6b6bcec44549f03fc05f12a0376d1965fbeafd263d4ec339": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "904e5a096368c4f6437b7efafd47aa3c503897bba20311afd17cf3e1e39ffbd2": {
     "observedContext": "wire-tools",
@@ -2189,6 +3479,11 @@
     "ccVersion": "2.1.346",
     "reason": "conditional image-decoding-off tool result; functional safety rule"
   },
+  "9064c06708794af6daf7f6a4ee27442ee2ed5b5066c99845f1ef1ceb06dbef3b": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "906dcb608eac25e9c967b00bdb8ff0bc5a1dcf80954fb30daf11ac43d3e59129": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2199,30 +3494,80 @@
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "90941aba10045592cfc816d5b9f0e32f2743aeccf6973c83d7d2868087cf41e0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "90a7e4cd24acfaa16a12bde7c204d982201e71eabcc7b2d901502657032c6c29": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "90ca9026ba395caa25e5dcb0ea8666a9f622d42e3eba3d27ecbaf47a075d3d5e": {
     "observedContext": "wire-system",
     "ccVersion": "2.1.345",
     "reason": "user-data privacy contract for external requests; functional control"
+  },
+  "9110e6dca31a1feb315eff1d104d49828d739272504b800dadba49bac666279a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "91200ac3ebd4cad66cb0299424ab3570ed814df430f1921e056c5c98380e8cfa": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "git branch checkout guidance fragment; conditional, concrete mechanics with commands and paths"
   },
+  "91435c4db997c6db83359d939a5448103cd4be34f0b4b4072cc38d7b4575dcae": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "9161f4ab5c5171969c82acfdf169a238eb7c75bb624d85075642a864eab5adaf": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "bundled code/script asset or runtime JS (executable, not prompt text)"
+  },
+  "91d2d34aae698f45b4c8f9cc811e6f9a98ca4937f1d4b2bf8768ef01bf1c6bc3": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "925fb78887d7cd6b6b1884c6f069b5d682e566f03861f3a5cdd72cdf94de9a37": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "self-hosted runner troubleshooting reference fragment: conditionally loaded, fact tables"
+  },
+  "927eda5abe0373de2a9ad9aa9130c71a7c1a2beb4420f46972d976d892edb084": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
   },
   "9281e157d4804c60d8f25dc0bdf0ff9e2cfbaee8fe9c40cb0f347cf0d1c063ae": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "SDK/protocol type documentation, not model-facing prompt"
   },
+  "92891a008ae21588f83b6ec18ac51a81ddee6d315dc6ac43f93081b6be2b83ec": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK field doc, not model-facing"
+  },
+  "9337736cdd0ab0fe2de7ca3813edfa360b2a99f7eea0edf6c1c3b13d0a9a109b": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "platform availability table: conditionally loaded single source of truth"
+  },
   "9344935b28e10f6edd1404ee6ac7b454357c022a296dfbd44cc9f82b6518caf8": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "939939cb9a632b2ee1d784ec0aa7b9acea7e0035862d41819e3dc1abd039b64d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally-loaded reference doc; no CAPS theater, facts load-bearing, leave pristine"
   },
   "939a404fe5cac591541acb4980494d8fbe3ec06b0a5568f7532a557296fb7ffa": {
     "observedContext": "binary-only",
@@ -2238,6 +3583,21 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "93eaef8f87f9290c0391e4fa8232805ba6179373f658118df955e6a373170841": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "93f767e4baebf75cddb9889d08b369f78832455bac7270ccced14dca6ccf7394": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
+  "944ea7b5bed633e8ca9645600cb60b3891e7d1ef8f356b682a2126f89c735df1": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "94875c9820c65c14bdbeab9c165118c6369fc5fdadb8ed6cf4268c829b3c8ba3": {
     "observedContext": "binary-only",
@@ -2269,20 +3629,45 @@
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "970cd706918bf8694d985af7ba6540b0fdb3f19b10733f698f2b8f3c5324737c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
   "9740f55c987db9903ba050af67aa7cb822fcf5ec94398489580f1e25472fa5e1": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "9767658b84cb90d83074f3cc0f1cfc05d90b10b9dcebad0e17547b467f319735": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
+  "976e6bdfbbe2053594a4cf25ac30ffd25ee8acd3e95ddb7f259d3a96a9b5d60d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "97f0a3ed59c75538669383689dabea6e1def347a07e0d5d2f2819e13a0fa9c70": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "tiny placeholder tool description"
   },
+  "989f142ce2a8b37459b99ca4f91e8224c230703059b5b8a814a1a68067593e29": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
   "98c222c16a72134ad8d238eebe78703f02ac48fd31ede8f0f83912016fbe61b7": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "short tool parameter description; contract only"
+  },
+  "98c2d9d03ceda18e0f90e565c0937c16615214c810a9cae9dcf28379d11a5bff": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
   },
   "98c33700d26984c3ece30d895be57492f3e2d352a3e123cdccb13aa0e396b931": {
     "observedContext": "binary-only",
@@ -2294,6 +3679,11 @@
     "ccVersion": "2.1.345",
     "reason": "CLI help / settings schema / runner log text, not model-facing prompt"
   },
+  "98dc17a5272d9f47b0901564048627cfb3f2d4eeb30bd27abb17b74c394b8779": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "99519b76eec823dc9a7592b8ad6129c66ece1128ebfbe039fb5bb41716f3ae28": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
@@ -2303,6 +3693,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "9a0861e474401ef78cf16ff65b8984310d2899210502ad52dab0cb00f58eca7c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally loaded reference asset; facts not inferable, no CAPS/anti-laziness bloat"
   },
   "9a13acc60f4fa0faffac1d59092c00f4db5f32a8546278cef781c26dd3b7f6ce": {
     "observedContext": "binary-only",
@@ -2314,15 +3709,35 @@
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
   },
+  "9a2e97ea19594b71d839e176f994da4418b6141a8cd46a826e540c2015cb2574": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "9aa7693477775d8fa49b1069828a9ffd6841801764f5f9199f3d4d16d1d10d61": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "CLI help / settings schema / runner log text, not model-facing prompt"
   },
+  "9ac377eedcaf64c176f69260b425d794fb6445468b1eb611d147a4dd3cddbdb4": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally-loaded reference doc; no CAPS theater, facts load-bearing, leave pristine"
+  },
   "9ad301795a0c4e0558a1cb75aeb26d847a81986f8439a3574077074e0b07b0b5": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "9b60b05037f2809b047fad535c9d813687607b8f4d2ba427250c95c8c9bfb79a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal error/log/validation string, not model-facing prose"
+  },
+  "9b8c922972e4423200b5b51ba79478ac4cd54f6bb4f00cd0b93db12389651534": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "PowerShell async typings: executable type contract"
   },
   "9b9c6a224394ce38068c832c3e1628dea0e0884b48ef86df4da3137ef6b7dc37": {
     "observedContext": "binary-only",
@@ -2333,6 +3748,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally-loaded skill/data reference asset; technical content, no glaring bloat"
+  },
+  "9c2306a7144456b5b5c90537f5d282d8a3c279cfa69ef3fbfef8e6c97762371c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "new body of tracked skill-building-llm-powered-applications-with-claude asset; owned by Track A"
   },
   "9c605c51348cefb7a7d817d5f8a233be90b49309a1933b465d6204f73976d872": {
     "observedContext": "binary-only",
@@ -2359,6 +3779,16 @@
     "ccVersion": "2.1.346",
     "reason": "UI error message"
   },
+  "9d2386f121ca8a6135e2715d90bda611e93ccda6dd0f7f342b88b4985ed07866": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "9d417dd0088d030deaac5c1d656f5bf5f8eae1d4a5b9b315c15e46b02e84db76": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "9d453e90eae64441489b51382294082b7ad2c15aba83aee2c64ca63d654e7021": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2373,6 +3803,21 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "Agent isolation remote clause; concrete parameter semantics"
+  },
+  "9dc0a5b5cad715248cc3743135836ffd8fb90a9694cdcf641d23f667e96b8d44": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "9df18e63bc74a1e9843540ce8521cf71e54cdea43eaf21b0c16bcbad6146dc05": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
+  "9df4ca48b8bff9623465b15b2d80c9f8083faf698f9af88ebe51d1e60e7c814d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
   },
   "9e100d2417da9fd97a3ac6658ccf11cb19b898b0901422630ab2418152da503b": {
     "observedContext": "binary-only",
@@ -2389,6 +3834,11 @@
     "ccVersion": "2.1.346",
     "reason": "auth error message; UI/error text"
   },
+  "9e95f75260fee90120da3797c796be8e5e5370f9276fb4da26bdae5506d86dd4": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "9eaa4a165174b4dc8d3fb1b389694b2881c24925874a12d207632a26c59b912c": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2403,6 +3853,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "text of Track A drifted override skill-code-review-phase-3-sweep; realigned there"
+  },
+  "9efc08715d1780bd967407e45804a381675fe755b33736cfa9e66ccadcde92f6": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal error/log/validation string, not model-facing prose"
   },
   "9f0a35c204a03319e1fad29e045894356ad425068cf087c6eeeec718f7437c16": {
     "observedContext": "wire-tools",
@@ -2424,6 +3879,11 @@
     "ccVersion": "2.1.345",
     "reason": "memory-note trust boundary trailer; load-bearing provenance control"
   },
+  "9f3e880e4dba1d3180638ccbc0fa65a756dcd8b2e645a4244c86c4c04ef2256c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
   "9f47090e8e39df3bb3461cd54b674f7eb66e04a497b0c1608d96ab48bb2ee3ad": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2444,6 +3904,11 @@
     "ccVersion": "2.1.345",
     "reason": "part of Track A drifted prompt system-reminder-plan-mode-is-active-subagent-2"
   },
+  "a0baf6bd80f87eda97efefcdbd69b7cffffa346c336628268d24681ff0a827e4": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional design-sync tool contract; exact tool names and refusal handling"
+  },
   "a138bafeabf92b24c758db21a7eadc9f7cbb0504ac66dcab9693f70e4f1e1a67": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2458,6 +3923,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "code-review skill output/format contract (conditional); functional"
+  },
+  "a1a865b9005b1ee171b3a75866e3a93a5d46c099fdacbafb7355d46faaef70c2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional claude-code-guide skill; load-bearing lookup table and reference paths"
   },
   "a1aa5eb8605ac8cb8ead5b5bfe3c4c0528ee168c8c134374da03a8874c0fbd56": {
     "observedContext": "binary-only",
@@ -2479,6 +3949,11 @@
     "ccVersion": "2.1.345",
     "reason": "tiny parameter description"
   },
+  "a27ed4ad0bee370b61bd71aed036b0933adf381fdcf1224ff2ecd7c0d1f8129f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "fragment of existing override tool-description-workflow baseline; Track A scope"
+  },
   "a2bb766d620b488c6d99b19ee197a45fe17a57a9aefae5d20aeb9eb81d9c9e85": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -2494,6 +3969,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "a31628a34d5242797c65917108eb923bdb327d1cbf4d146e2fcaca5a993fc6a7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "a33111d00f616b02256eeeb5a87b7733205fd0db172cc9c56b73a6016d5b2f25": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2503,6 +3983,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
+  },
+  "a36fb6e39030f0f7673403a00cdc44b89d75b870823874d475e66cef48931e87": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
   },
   "a3a1dceb48b7c120d722efec899d6a47a0d9c9c0041ba6eb34dd7018d1a85f91": {
     "observedContext": "binary-only",
@@ -2518,6 +4003,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "Agent parameter applicability clause"
+  },
+  "a40ea7e88e29ad4ee513495cd852c6c0351fc6ca0cba65a1aeb5259066ac5f0f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "self-hosted CRI deployment docs: conditionally loaded reference"
   },
   "a41fae26c149b0bd0da033f230327eecca9df9ec7211334f3333d4ecd0e133a1": {
     "observedContext": "binary-only",
@@ -2539,6 +4029,11 @@
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
   },
+  "a48e4192f8e21983ca28a788c094e94f17e7434a08d5ab739f8e0c39519eedf7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "a4962b33e652da0b61650415cd9213278dabc7003b34db9f877d68e45c928e69": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2548,6 +4043,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "part of Track A drifted prompt agent-prompt-background-agent-state-classifier-chat-thread-relay-rule"
+  },
+  "a5006fa7d8bd41ef8f2ca58f5923b2010108a7a86b6388791f18ae01369e7f75": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "auto-mode denial tool result; authorization/gate mechanics, keep verbatim"
   },
   "a5896683c27cf2775e240fb1bdd362c26202381641ca0cb4286c69a58dc0ac0c": {
     "observedContext": "binary-only",
@@ -2569,6 +4069,21 @@
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "a6899fe37f814e49b19702b9a323e63ce585873adedff01964fe518f3019c40f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "a689eb4dc19930794026305a1f455190814af00da629ac113fdf579f71c18cb9": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
+  "a6c78a14f1ccb72ce80f15a6e0912939548f327e7e982e4d0a086c1437f83a74": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
   "a7214d8c3b1beefe97702f748364982ce6d4c80e0fc1b7c97dd68f43cb623036": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2589,6 +4104,11 @@
     "ccVersion": "2.1.345",
     "reason": "bundled TS source code, not prompt text"
   },
+  "a784ac558de1b3ff0d06cdf7959f9fbfcd5d89c8543b775c63eae35d6587d1a1": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "a7936ee3888e172bcac7b7a1be8622067218f790dc0caabf182a492f9e5a1d57": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2598,6 +4118,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "executable code/script/regex, not prose"
+  },
+  "a7ecd6653544666a36e9fde116da36ed22bce909108ce023136483b690402662": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "a7f5fc9c1be82c8bd9aae232a2040830afc477bd304498084f0fc9d9c1812850": {
     "observedContext": "binary-only",
@@ -2639,6 +4164,11 @@
     "ccVersion": "2.1.345",
     "reason": "bundled code/script asset or runtime JS (executable, not prompt text)"
   },
+  "a9f0f53a6e2a10d736b12865084e8e968e27737a8803a63de2d1d16310155c3e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "aa0127a582644c0f8f762ad4b59ca36a8e680f0002dba80e2bcfc14f76de5f1c": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2669,15 +4199,35 @@
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
   },
+  "ab789523ffe8a2e5454667ba3a6aff3426bfde1cca95339d78ed6a46dcb3add2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "ab9cc9dd2443c043f045106a5eb0250fac373e9bd9386bf126bb802e42451513": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
   },
+  "abe638747857319021964237d01202c18815fdcfbe29f73e0d7fd4b8beff54e2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "ac2f8c13779cffce800cac16240fb207bd3ab1712189b990e57b7645832bdff5": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
   "ac36fc0c151f1a0c27330f63ad38f1d5b177366fd7fc83b9bdc7e247ff603dd2": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "ac530a7ad61addb567dbcfc7959b7776ba7ea97e7ea2e24ab354681eb9e22188": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "ac9c3d9ee51e096dbb60d544f6f928c90e4a794e34b37e809b2e9c4935735903": {
     "observedContext": "binary-only",
@@ -2694,6 +4244,11 @@
     "ccVersion": "2.1.346",
     "reason": "piece of drifted system-prompt-local-command-stdout-framing-tag (Track A)"
   },
+  "acd065f16a49db81356a37c2db75e281b9e7d81f136e28bc0f2c7268f72278b8": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "acd466e3add1141d5fe70876c89ef8cd6a055a404624affe15463a3d5a7f0086": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -2708,6 +4263,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "ad41c84916e6f50de4edcef6c55214e0e0438f15d1b17bb814d6f31ec7677917": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
   },
   "ad6ec034805a8e8cad889baffab8f6db0849d4f5a67432312d7054700f163157": {
     "observedContext": "binary-only",
@@ -2729,20 +4289,50 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "ae799d0d5afa625accd8a212ae582eff638876687a6f8fb6239046a58a6b734a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
+  "ae9f66a162de58748b9dfdb630b9182cad68982aaec612284d55610a6d6ce4f2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
   "aec7fa4e833c255004690ed553e96477df129700b4ec25ba7a47ffd1e62f44c6": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "changelog / release notes text; UI, not prompt"
+  },
+  "aeda85ea9bc03e5dcd966077839bcea570cd32aa9d01dbf5f2ff52618880319c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "aee72688cc06c909f18e4bf85ee83a553c3a4fe1b8f77fc947b1c1a9a359fd4c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "self-hosted runner CLI help / metrics / log text, not model-facing"
   },
   "af82a7520f70ef1f8eb341b127e4aaa9bc40fe815b3569877c827b8a2a49d03a": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "short tool parameter description; functional contract"
   },
+  "af86d1a79626e66b2d7c4fc809a371b3379031c02fa673a1b1dbae39aa5ac133": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "af89de47ac1e6208866c6c2a0dfca9dde7a4bc4b2834f1ffda9434da278e6cda": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "af9deb15277fb98bc78bffacece6d13f9ec8b15dd9b65920c0fe6134a017888f": {
+    "observedContext": "wire-tools",
+    "ccVersion": "2.1.348",
+    "reason": "stock wire composite of many small Bash fragment constants; not one patchable string; content is lean mechanics (cwd, timeouts, paths)"
   },
   "afb4f4c3d2e95f5d92a5c09a4e302883ebf61beb697cb03a96d238757f11150c": {
     "observedContext": "binary-only",
@@ -2759,6 +4349,11 @@
     "ccVersion": "2.1.346",
     "reason": "internal source comment / type doc for attachments; binary-only internal string"
   },
+  "b037d9e03569222c78d12117d655db041782ca02a6eaadc5d78b9788813c1c4d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "b070adf2120d9410dc41c870b69abbf93a02e3feb415ce4247300c68364b024f": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
@@ -2769,30 +4364,65 @@
     "ccVersion": "2.1.345",
     "reason": "CLI help / settings schema / runner log text, not model-facing prompt"
   },
+  "b114e1bd757015cf2af5d10e4cfd2ddad5bd5df1a07e5d64e1bca23f0e6b807d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "b137df3e6e323afbcd426ef3e21d40aa3a1eb5f68036098edbf8f9bb5d255303": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "tool result field doc; conditional contract text"
+  },
+  "b13e8c07582dd1ae7feb5ae69f059ceceda5f71364d2ae220589731831b5b006": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
   },
   "b181d01309d038bf6306a454c9a41ab2788cd5a7c7197e535aba71cff0a985ae": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "b190fa1269f2ca7c4f8aaeff8f5038c3dc0425275aa0bbf1c2001f22c4c1176e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "b197d7f0aa96af03903eb9e711861f7a4dc71a60320c812f7fd1a70f403413d2": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
+  },
+  "b1acedde791d1fcd1b0f210d10a02dafe8967e4b8cae5e8cde3cd5d864e43dae": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "b1ad9ff01a57b92c484d2f61c688cf90736ea86ed43ab86c9168dfe5294444e7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
   },
   "b1b6e8b7b73d52fe480aac692c0dc420981ddfe2599f3dc4aead7c2a8badf5d9": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "part of Track A drifted prompt data-managed-agents-core-concepts"
   },
+  "b203d1f61edcc0738d68ef9ccc61399bbc43c91ceb1727174560686cd50a12f3": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "classifier field description with enum values: load-bearing"
+  },
   "b28f14e4a85442b71a1fc782aad76244d1b75f8d2c3ad3075fda677f88b2061b": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "b2d42fdc87d54c12ee3ee686947913004155868b2f19163fd80b1df639aaa076": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
   },
   "b2f678c92131b162236ef60a04ff6d588b23391366c8389e0f3f40d9f9b7d453": {
     "observedContext": "binary-only",
@@ -2809,6 +4439,16 @@
     "ccVersion": "2.1.345",
     "reason": "conditionally loaded claude-api data reference; 0 tokens when off, no CAPS/CTA bloat"
   },
+  "b3ea04c668150ef5c9216943da1ac3e73474e3730d9bae49063676a4fd388445": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional text owned by system-reminder-plan-mode-re-entry override"
+  },
+  "b42b99809933962cab9728d11c266b495c1ec99e62f52a9922440689fd9a6ae4": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "b45d1a13df857d78173cd96068a7535142742333528f9c65df056bff28517751": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
@@ -2818,6 +4458,16 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally loaded workflow-authoring reference: script API/resume contract"
+  },
+  "b4feaa71d9c9c5bba8b27e62ec0dfeeb0d13bb327ba93cab3865ecdce865cf15": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "b52f669a55d31a521ad84a8234b886a478bb17975ee89226b41469872aa79bb3": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "classifier-context field doc: concise contract"
   },
   "b53c9edfaef55ae22387986d42c3f98a10d3644c9f7d301818384bbde877e90d": {
     "observedContext": "binary-only",
@@ -2844,10 +4494,20 @@
     "ccVersion": "2.1.346",
     "reason": "UI/skill hook description fragment; binary-only"
   },
+  "b65cb77363203aad0d55b4db0a9ca3d6dbba35cc0a6b82dcc1a0bb663c5b7cbf": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal SDK/metrics doc, not model-facing"
+  },
   "b672eeae293d8df88b997ce5ef7dd8a7ebe71db379768509d9d8943c8999906b": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "bundled shell script"
+  },
+  "b69e9ac717b2cd59dc726d2cd2276d87eeae17f6057343779ae22ec7cf4a1bae": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "auto-mode denial tool result; authorization/gate mechanics, keep verbatim"
   },
   "b6a6053c9e6b3c1f6f7b8bd84136e1cb0c3877d76fc6a21d0eaa08e3c9823add": {
     "observedContext": "binary-only",
@@ -2878,6 +4538,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "b76fa792f0caf43a370d4f7f818471f07b1b015157974b51578c00553c1c2943": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "b861252f3aaf19d5a8a8b319d19c76b33edc9c05b3c42ddbda54f4ffd9c49455": {
     "observedContext": "binary-only",
@@ -2929,10 +4594,20 @@
     "ccVersion": "2.1.345",
     "reason": "conditionally loaded claude-approvals skill; no CAPS or sales CTAs, policy-format contracts"
   },
+  "b9cc60bd7079aef41c4b4109d5567a77d6f5683e530720e29cd1d4711855417e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
   "b9f566c3f8813b21e5952393dc20fb95d6011c908c9a8a065b6bbfd03e5d65ca": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional functional contract (tool usage mechanics, paths, limits); no bloat"
+  },
+  "ba2e14f10bbc17c9199e6198becb11f00fb1d8d9d40a5065df0ab1a4bb9fda6e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
   },
   "ba3840b454722b3d29b3d4409cc1cd6c19929a852e9ca681ec29b8b537cc4176": {
     "observedContext": "binary-only",
@@ -2949,10 +4624,25 @@
     "ccVersion": "2.1.345",
     "reason": "conditional functional contract (tool usage mechanics, paths, limits); no bloat"
   },
+  "bb4d69e79dfb01eaa9e7518d8ae0bfc586fa06799dac80b9603ca84d9bb31c2f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "bb522951ddfa55b94bffc5183a572e6f95555f26c51aed73faa38bfe0607fc09": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
   "bb5ac2132690c6f6204466b9e0aacf0528b8fbb29395cb5021cd6649f3c1cc4f": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "bb96beb055cef5b7f4f11cefbb2438247315a964d632477ee9e60a52cc008b77": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
   },
   "bbea8b39107cdd4795d2e8b63ccc980b74e522c8596b13d0df0908d03e78b3a4": {
     "observedContext": "wire-tools",
@@ -2963,6 +4653,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "bundled code/script asset or runtime JS (executable, not prompt text)"
+  },
+  "bc59a3ca435242f26dc22ef23a9e79a2bd34ca9b720e36cabfdc4635463bb7a5": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
   },
   "bc68289750cd339c0cc52db21b3100f7e9fc200bbca26ad0fcd6ce48719fedd1": {
     "observedContext": "binary-only",
@@ -2979,10 +4674,20 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "bde6f787549c6b38429b3835fbb5f10f5c0764c786d59f713d525a4c1b24ec94": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally-loaded reference doc; no CAPS theater, facts load-bearing, leave pristine"
+  },
   "bdf20d0da858e58bbd7b301ba8cce2eced8063a9514acddcc39f12e16ec6ce7a": {
     "observedContext": "wire-system",
     "ccVersion": "2.1.345",
     "reason": "covered by system-prompt-memory-instructions"
+  },
+  "be46ceb50fd322095ab093e1e959dd70bf940a0b2a97c7cc8e64dfc822023241": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "be4962efc5c505b8ef1ed2ee5f0405ef073bf8bab86c1f555f5f8309d9a51dec": {
     "observedContext": "binary-only",
@@ -2993,6 +4698,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "beb8000ec06b475ad6cedc1e2b53d04554839fc60b1f96df6638f228d8d29a04": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "bec6dbdfc99ff9caab1b705f53c3bcdb3d8dcbbf484eec4071ed588458aba1a3": {
     "observedContext": "binary-only",
@@ -3008,6 +4718,16 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "self-hosted runner doctor flag guidance; conditional, exact flags and constraints"
+  },
+  "bf182c5cb382823d514efecaae8519c9682e67a455854621e4434b1da28db2d3": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
+  "bf1bedd699b883da0f4eca53200f4227d47f41115bfd76952138fcad4f48dd27": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "self-hosted runner CLI help / metrics / log text, not model-facing"
   },
   "bf3693c362f2f5cc48da378ef55aab18be2cf50aff14b7c0f12841887dd68b44": {
     "observedContext": "binary-only",
@@ -3069,10 +4789,30 @@
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "c10e8186c60db8c428a1101a7904329acb771acbffe4a2eca6d25ce5b72ed963": {
+    "observedContext": "wire-system",
+    "ccVersion": "2.1.348",
+    "reason": "rendered memory location var + existing system-prompt-memory-instructions override; functional path/mkdir contract"
+  },
+  "c1122db279c14d03c8908fb77dcf827f9ed7ecde722b645aade9948a4f12d9dc": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "c135e26bf4268e17330d0bf80726ab4a1687a7665ca5af694502d7ca9b977627": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
+  },
+  "c13d44be0dd49aa7856027b1044733c71f7e31c8434664c8da7d53d2ed2a3e05": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "c19a0b7f8733a306abc7c946295375440df353cb68c18b49c3e8ce68962b5fc6": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "c1e732ea67384047f0ad8f97f6ab204995f011aa0c5ecb80ddf5c7184f0cf051": {
     "observedContext": "binary-only",
@@ -3084,10 +4824,40 @@
     "ccVersion": "2.1.345",
     "reason": "executable code/script/regex, not prose"
   },
+  "c20cd07c4eb4cabc800e31f53038886ed3debbf1e58b873808f63cc92d24a749": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "c23162003d1edf759cd7a84132c9e785309df3c258efbe001b589d899b9ef940": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "embedded TSX ClientModule example for the mod authoring skill; code sample, conditional"
+  },
+  "c2752752730c0bcb20f30b65f0cf836fc53a31d5dc4a566182f9f2c8aaccb564": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "c2ba38bf86f25ebbbe119a09b0464148141f641bc6c351b7087239373734088a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "c316cb222965a2604aa81ab7bb70ad6ab394864f8a563cc3b790d360be6f1210": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "c343185258634aea13d2e4da6e0e46a622c26f6003bf549d9c7d5c4fd6fd3caa": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
+  "c39cce457e88617e3e2415d5f5b138d461b890156bec48263cacbd2470daaad0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "c3d10131a2323752c5e5b263d7ddbcf896d78e886476bdf9fdacb822220e10a0": {
     "observedContext": "binary-only",
@@ -3098,6 +4868,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "bundled code/script asset or runtime JS (executable, not prompt text)"
+  },
+  "c4096306369e0829f47b06172bd056573f8b34f3c9e4ab98a3e894ecebea8089": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
   },
   "c417a92f75eaa303f805a35c62730d81c008c1b5f3700391ff958e1ce57e5ed9": {
     "observedContext": "binary-only",
@@ -3119,10 +4894,30 @@
     "ccVersion": "2.1.345",
     "reason": "external MCP server tool/param text, not in CC binary"
   },
+  "c4c96b002d75011c26f3c627f596af15dcf53ef1b9f5267c234dd7ce79352c79": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "self-hosted runner CLI help / metrics / log text, not model-facing"
+  },
+  "c4fbc674d5c4da5e63ef5a9eebf3089cf7703708b0042c9909e4991d647ac85d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
   "c530b1b92388cfd651a20ba874b80753ad4b4c4a6da1beeb5fb57fafb022a20d": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "c5a2692fe6337011e30a326e3426109f5e0466dcdd48577bb320c9d29bec0842": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "c5c1c92b0ab2f41d12fba7c231c2b0c231180130b98c787ec5dfdc8eeefd3d6c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "c5d31bd0010938b80d96805065d6e6602454d90b1c4fe2ec6420db47b2037fa6": {
     "observedContext": "wire-tools",
@@ -3139,6 +4934,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditionally-loaded skill/data reference asset; 0 tokens when off, no glaring bloat"
   },
+  "c61675002fd79c52ab32c7511741d049cd7829aa37b196752cad23edbeb75fb9": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "c66620eee910ed39a5c1f1207aa100b7547123a0052806a050242e182b55e3a4": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -3148,6 +4948,21 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "asset belongs to Track A drifted skill-building-llm-powered-applications-with-claude"
+  },
+  "c6be8a5f69f4716b79e6ab8a992289761b8899426258a1c59df31517408822f3": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "tools-external.d.ts typings asset: executable type contract for REPL/scripts, load-bearing"
+  },
+  "c6caf109b60a860e90bef7274feb86a56bd56be591bfdadd03dd495826355dad": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
+  "c6ef185d13834ce362ec6d7b6978a8c9996085fb0eedcbe0f8f37e34657ac3bf": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "c6f925f1251f97c74189f175d7a994ae91dc305b72ff32c6cc45e4a51dc844d3": {
     "observedContext": "binary-only",
@@ -3174,6 +4989,11 @@
     "ccVersion": "2.1.346",
     "reason": "UI/log message; not prompt"
   },
+  "c73c399ddc3f1c17e00eb473dffc218d7b28506cfbcb17a189ddbb21932e817e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "settings field doc (scope rules): concise contract"
+  },
   "c73e6303ddfc0a74022d4bc8735404991f767daf1ada23f91087633cf147f0b1": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -3189,10 +5009,20 @@
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "c7bf158021fd5c04afe3df6254cf7d7c1ab0bffbf5ae927fc9d66798433067f2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "c7c28093bf869d29c851f3d138bef5eafba3d5b50c625f709a79839e472e71d4": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "c7f5588df1404df5d1c55bf311f8c9c9a68904fc25971d70eb383650d475273a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "c863d0568c4ae27726b0f8606d61aebee6d377f135008087d617c6abe49694e9": {
     "observedContext": "binary-only",
@@ -3203,6 +5033,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
+  },
+  "c8bc1f427f4e7f629abf90bebdccf349c9a6ee1d21c21466a68703f16294b41d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
   },
   "c8c754cb247102fc899eadcd9f7a134f80325632a743c4b8a6be35884e013eee": {
     "observedContext": "binary-only",
@@ -3219,10 +5054,30 @@
     "ccVersion": "2.1.345",
     "reason": "bundled JS code"
   },
+  "c985b722d50f2965503f6635a26508cd54c19555b56b2124f417bc76cdb3766d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "c99e2efb630e82b5ec48efb65528885f69662a6137751d56dd118f060adfb072": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "external MCP connector parameter description"
+  },
+  "c9df9ab7628a052708a6a61894dc850405dea3dde3e7f1351d01fdd77b2c27e7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
+  "c9f5ae7099b7250014cd8674c1d6124e01fb905297fced286f5e8899fe6f514e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "ca7980eed2d1b30b3b62ba1cdc745ee75ce91e15c34d739d8f4cf8f1270a0345": {
+    "observedContext": "wire-tools",
+    "ccVersion": "2.1.348",
+    "reason": "new stock Read tool description, already concise; owned by tool-description-readfile override (drift = realign track)"
   },
   "caf40d4f73187358cae87403344824db71621b70ffc32918e61b4cdc718e4819": {
     "observedContext": "binary-only",
@@ -3238,6 +5093,16 @@
     "observedContext": "wire-system",
     "ccVersion": "2.1.345",
     "reason": "billing header runtime metadata; not prompt text"
+  },
+  "cbba2294263f453b290487fc65ca5596578539b89f0bea119cbcd1290a0128e8": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally-loaded reference doc; no CAPS theater, facts load-bearing, leave pristine"
+  },
+  "cbbd654eb14a240f3f411ce283e1114ea826225111cc2250e81de9eb32852710": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "changelog text (UI /release-notes), not model-facing prompt"
   },
   "cc2665cf98c525fdd77a30d7f7c9670310d546ef927ec3a848784576af44a65d": {
     "observedContext": "binary-only",
@@ -3284,25 +5149,60 @@
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "cd12116cac8c483e788c7ebd97770f226d3fb9ddaf8d9b82d0ee671e8e814d0a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
+  "cd252127e2c8041a3409a1c85974a66d92edf007ed1cd34a744887c6102a045d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "cd9a5e77ba6d96acd6c3931e535ef424dc5148b4138732340eb5705354398a03": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally-loaded skill/data reference asset; 0 tokens when off, no glaring bloat"
+  },
+  "cdc55e32f0f53b298e41f110efb5fcff97884d2341679ecf0a0878cea2b37836": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "ce40f03ff274a974ba1f304f3164657e4ea7fddddd15d44dc9a43986c9629de7": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
   },
+  "ce52acdadd71b118bee686d23e1acf5e98e5e05a8990c5f793b2ebd9f2a81b5a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
   "ce5e44a2540bc0ff530fb148ad2d7ef7d43c8234073e148519e4b74c4505ea47": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "executable code/script/regex, not prose"
   },
+  "ce60bf9b8cd67f1c8d3286f94515a96f76e225d6ed4f2976405357f2047fb184": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "ce727508e79ed7e98b34695451785e1d6b1ae7a7a245d6f92c2adb98fa65fd71": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally loaded reference asset; facts not inferable, no CAPS/anti-laziness bloat"
+  },
   "cee6c22e307aabadc5805fb8c82f6458a93a0ee9da7a188661e0bf85189dac6e": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "cefe4305b238808ad64cbf06f68440a56a4e83e9bc358ffe27d927a417e8d2a8": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "executable publish-plan script asset"
   },
   "cf0868d9da4a033908ebd48c09d0891fce50487be579d17e3d592cabe13636c9": {
     "observedContext": "binary-only",
@@ -3319,15 +5219,30 @@
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
   },
+  "cfe1bb511da8acaec9c5ea227c56788266a34508b44f26f3fdbf8ade32f512ae": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "d01deed49e88499cbecc81b35e440a9863cf79352dcad6073d94de4261a76b7c": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "Conditional title/topic generator output-field spec (has_topic); output-shape contract"
   },
+  "d09ea2df0a75c2ea728ddc86382c346bdd8e36c219764c6f7c6eaff6ad3c9da5": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "d14bd3555c49060748087f9cdcdb8e0ea97630eb6eabc515397d0339e302c488": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "external MCP server tool/param text, not in CC binary"
+  },
+  "d17658464222f772073664d812f0993fb01d9cf4599ae25c6b64cd351d52c911": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "internal error/log/validation string, not model-facing prose"
   },
   "d19ba36ae422a8645964dbb7775978807e8a60253f742600eef95251de39a211": {
     "observedContext": "wire-system",
@@ -3338,6 +5253,11 @@
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "external MCP connector parameter description"
+  },
+  "d1af8ee11108d366953a5d827a25a7498d3a166784eb8d6493d9db8d5947bf36": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "d1bba8d7845c2b593f6de21b3b1fe5bfba7f1857e51f0f42e6beec9cbeeef2d0": {
     "observedContext": "binary-only",
@@ -3374,6 +5294,16 @@
     "ccVersion": "2.1.346",
     "reason": "Conditional tool parameter description (unsupported file encoding); contract; leave pristine"
   },
+  "d36a97888358c6e1740dc1bd559c1e5190529d1809f7280124a9cc05dd613168": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "@internal SDK/protocol type docs, not model-facing"
+  },
+  "d39a44e2f688e169912dd8c95c93cc33b5d58cd7ae69b6c66567efba7d09d341": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally loaded reference asset; facts not inferable, no CAPS/anti-laziness bloat"
+  },
   "d3cc8b8e1e5389f4c9387b9556f379f1d00a621445ebb4e566c3f5c048ec8be9": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -3394,10 +5324,20 @@
     "ccVersion": "2.1.345",
     "reason": "CLI help / metrics HELP text for self-hosted runner; UI, not prompt"
   },
+  "d4ae8db5a929d4d88b1593d94eddede9fbcaf8a3f8fd57dc8a46bd5b7729b590": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "d4d1781ccd7aaf370e53ee187e5987f0176957fca75ede188173e4b36bca196d": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "UI/settings message about cloud memory; not model prompt"
+  },
+  "d5002040725fe5b8ee80fa33b86a98dc7843c9ba5dcf9ae7b446374ddc803544": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
   },
   "d52a58d5a94c42aaf235c1c35f951836fc9ce3c2b257d4eeb6d20603dd16d5f8": {
     "observedContext": "binary-only",
@@ -3409,10 +5349,40 @@
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
   },
+  "d593616b451d079f02a9f92bafefda06121ba6ee02145b5d48b0b616eda5d5b5": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "d5eba153f832bf2bedd8ac26e27f36165fac0a22cef39f59b97f92704dd787fe": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "@internal SDK/protocol type docs, not model-facing"
+  },
+  "d5ed4694d3ef5dc1473fa866aa037d2d2cea1237ccf14ea2c10f6c08bcc35ef2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "live docs URL list: conditionally loaded reference, URLs load-bearing"
+  },
+  "d64f27ac2ea60a62c10561868da255881aeb50752b1311348d854d1b7cab6648": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "kernel prelude JS runtime code, executable"
+  },
+  "d6b5b1cbd9ab684a3eac13d8fe5a9fb7919ab07a0b076534ea87d67020ed723e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
   "d6bf808d4aab1a8361bd1dd5b981e4ea86f5dc319af5c8ea30d4e89716803d94": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "@internal type doc comment (d.ts); not on wire"
+  },
+  "d6eb5e42c373dad42aeff231feec51bcc4e1bfd5852084a2660a82aa723a9cd8": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "steward watch-pass conditional step; load-bearing mechanics"
   },
   "d7cd6b6a064d14e8fe1dab6d695769d4b12097f57b93fde80bd29aef6b2fb7ae": {
     "observedContext": "binary-only",
@@ -3424,6 +5394,16 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "d80367405e6f364776ee8abc3a601f1007d1b17b3b223b35410d51d740203157": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
+  "d84e17562b42461974e1007a12491061c94211768e81d2cd31007850251d9046": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "d88b5c885380cb07e25cef32dfe23af78fd1ecda674b1df4765fa4c50db402c0": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -3434,25 +5414,65 @@
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
   },
+  "d8bac558bd2e56a88f208617f5c9ee68f17cefb297c802ecad3d2677cfb7ef73": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "d9488225bd804b177087d93b3f5513d882917eb0d6b30f0c0942264004f37da3": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "d97987d8d7c6a825d355cd09c6cc627582ab9b24d36ee9b69bd0a54221438daf": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally-loaded skill/data reference asset; technical content, no glaring bloat"
+  },
+  "d9a1b26339d1ca7b6fc80ffa1cae0af34a7fc7754ecb50e13243db637501a4b6": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "plugin-authoring skill: conditionally loaded, contract-heavy"
   },
   "d9a43ed2f58c02bc16b0230e8804b51306c99707cd3906bb161b54c60895a4b7": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "Runtime error/notice message for untrusted skill shell command; UI/mechanics"
   },
+  "d9ffd9e309ff231f5db43f90190ceb8f58e04a50738f2026981831823aeb03a8": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "da23871ff97b0a3a1db3fb8bc6727808f53d6e4d708005234c3f96cd5de0bf18": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "SDK/protocol type documentation, not model-facing prompt"
   },
+  "da3c9ee56d3e653251be8f0af1b45a6fccd938769d5b9e51ec9f1669bfec75bd": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "da404482aec9b950ea0055d1893babe1a9ae1d14c9052faf57ee47875fe599eb": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "da51782e75ee3c805f5039be0d9f33a647e616a6703273cb60653635f641a1bf": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "executable code / shell snippet, not prompt prose"
+  },
   "da638f22224d87de59ebeb5bb64f016b0283855620e752c86940974ea7e87ef9": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "Claude Approvals classifier skill doc; conditional, load-bearing specifics"
+  },
+  "da6b36fdc50bc4a377726f0813fb6949a28c64d9c8dac5ac3a4ba465e1f3caac": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "voice-call record provenance framing; authorization/provenance contract"
   },
   "da8adc09ca39fc591d45a758a54c2f3ae5628224a8391a27e41b70c95b137370": {
     "observedContext": "binary-only",
@@ -3464,6 +5484,11 @@
     "ccVersion": "2.1.345",
     "reason": "rendered harness block; covered by system-prompt-harness-instructions-3 override plus functional stock bullets (system turns, pasted_content provenance)"
   },
+  "da8e0b8413556f15618130dbe13645e0385cc67d8924c866cae5f2a4575e4158": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "daa71a9df577cbc9a3ca3abbb3420ce1d73146b306d045b146f8e58167edb0fe": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
@@ -3473,6 +5498,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "db2557d00f4247a504f459940178d7de4a6f06d51261eb47c31c5754bd1bc5c5": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
   },
   "db27cbb0491d2684ff98f202e8c32dbeeaaa6b527106e9e2849287c54b50b136": {
     "observedContext": "binary-only",
@@ -3484,20 +5514,45 @@
     "ccVersion": "2.1.346",
     "reason": "settings trust notice message; UI/error message"
   },
+  "dba17784d234d93250b5afe85211bba6198809a8fc907b425828654c2e55cc1e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "dbc7fe2a981fb6d35403425754813eeced33b16aa223820880dbe336faf1ea02": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "dc109848f779c0c8499c586f7d9791526d38bc82f1c5af5615aaf4352f733ecf": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "dd0bb2ec88e4a2c0103cca83cf6c372204d560d66f1389ab61228862758ac92d": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "tiny Agent parameter description"
   },
+  "dd91839fd13cc9b93f29fa9897680d980726532460ce22089fa16b5eb139ede7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "dd94d485e33206ee5bf15a5bc456309b56f8ae308e705f7ad041984472bc489f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "stop/queued-message system reminder; turn-control mechanics, concise"
+  },
   "ddbd113ffc38aac2a991d2679ed2455b4e0902711929dc6cce53389adb69543d": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "ddcadf7f4f97d678c9ad109ab19b0a32cbdbddec9515de76f155ac22c35721c2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
   },
   "ddcd275cd38f92f841a6af87dc27cf15f0680191fab6a9ac93a881f643d4ff3a": {
     "observedContext": "binary-only",
@@ -3529,6 +5584,11 @@
     "ccVersion": "2.1.345",
     "reason": "@internal SDK/protocol schema doc string; not model-facing prompt"
   },
+  "df2bb1ac803bb94582f188cafd80bb3908a58cfad9ced6aa5ced6014ebce407c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
   "df4e2df2fc4f99e25107fcb3c698621b7f8ecc35d6ac65383ad63dbd5a769aef": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -3544,6 +5604,11 @@
     "ccVersion": "2.1.345",
     "reason": "SDK/host protocol doc string, not sent to the model"
   },
+  "dfa4db94cdebb8b3d307da188aec8a3658db49bb4d50a12e30153cbb4e742a3b": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "dfc074921af514bee40d87faa1c733f2748ab7d1796ba33359a77879e38fbedb": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -3553,6 +5618,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "e0ad9547f7a743af1131a77f161962b78ec09fbfd7fe25b6364340ac8b64b48f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "e0b1c176d8b09776d9298013f7cc7c7380b72be58e712f2c84bf17925054b9cf": {
     "observedContext": "binary-only",
@@ -3599,6 +5669,11 @@
     "ccVersion": "2.1.345",
     "reason": "Agent model param contract incl. user-authorization scope; functional"
   },
+  "e2c99c7aaec30de07e05952e0426b69d6ecf6943181519db4950874e4bb9b80a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
   "e3085f505d51ad403a133c30eef50dc1becdcc07302ec35ac01c36743633205b": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
@@ -3644,6 +5719,11 @@
     "ccVersion": "2.1.346",
     "reason": "short conditional monitor notification; functional, no bloat"
   },
+  "e4e1fdff429862fe8d5a0cfc6c60927292c4328be95a823b76d1e051f138839e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "e4e389acf8cf2d306700509f1eab0431975ce4751da3af2bb190adad4e8800d9": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -3654,20 +5734,70 @@
     "ccVersion": "2.1.345",
     "reason": "part of Track A drifted prompt tool-parameter-exitworktree-action"
   },
+  "e516a7d3f264c86a1d66fc7466bba60082cba0a3375894b2e6151de9c49c5b0c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "e5c280365798113e23008f14ea4a5fa124e23939d7864c09c9012fc071aa598b": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled code/script/asset; executable, not prompt bloat"
+  },
+  "e65e8bc6010e63546809aa23dacff0f793811dcd30b5eed4141ed0f26177c763": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "git wrapper shell script, executable"
+  },
   "e67d8f6de2077c9c7e16a9d5fa8f45e2dd5cbab941f6d3c0e5bc8a471d3c39e2": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
+  },
+  "e6d6267078025788b11b49556155cf70eaf20bd4c10f81838f0c6c7e38b43265": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
+  "e709609b1ed05e1113e9f653c385df4ff2f2ee558855f4c724a66cf6b9fae51d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "user-message provenance rule; injection guard, load-bearing"
   },
   "e711fd0b03414bc86339bd5947c8314e070ab453fa805f638ccab8255f254363": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally-loaded skill/data reference asset; 0 tokens when off, no glaring bloat"
   },
+  "e71baf1bb437e22b4f55fa3ed4ea6eea248212d0a2c46bf13153d3d1a993a9e5": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "artifact comments resolve rule; load-bearing, owned by tracked comments overrides"
+  },
+  "e73877b11ebdf7b3e9db38e1df0e8a681dcc6a06dbf0d8087e41aab67e30d088": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "artifact comment provenance rule; load-bearing"
+  },
+  "e76ee37ca9aee70f43094ed8a0f47cf03968bcd938b27bfa7261fbf277264316": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional load-bearing instruction/tool-result text; already concise"
+  },
+  "e78824b3e862ef612d4adc74ab0af6d1c5e66d4d6d5a756facd5125d59111010": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
+  },
   "e7a344ce43321b2604847f8b93ff710b14ed80a9bb4fd2f2067e8792419fad8c": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "CLI help / metrics text, not sent to the model"
+  },
+  "e7a96b481b20338ab74a2473404650f5c1b5889b41da08b917f79be18e794294": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
   },
   "e7ca16eb7c532e800a2dd99f40bcfd9e5abb8ffb731efaedca4fea432854784b": {
     "observedContext": "binary-only",
@@ -3678,6 +5808,16 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "@internal SDK/protocol schema doc string; not model-facing prompt"
+  },
+  "e8758d6df8f559c56ff5745610a02897e024f93a291e7b78182584fcb581886e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "e88a00df6cde6fb9302a0bbcd002543241ba700210c33ad509ad4bd2297323a7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "e8a8b08c9b7cff8aaaabb2d65a29c25a22ae3c731353a98710949de8199eb3a5": {
     "observedContext": "binary-only",
@@ -3693,6 +5833,16 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
+  },
+  "e8fde09f0f2f08a3aeede2c70b537e30b6b90bbac2f840973313cf1a1a08f17f": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "steward watch-pass conditional step; load-bearing mechanics"
+  },
+  "e94a31de694fc73f424a9b49c5f9f3af4d32d75b4574023dabd6845b29ff4f0e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "e9a9057861bf763b14a8cdf255ca5b2f46b30966ef2926ab87655bbcd2ebda6a": {
     "observedContext": "binary-only",
@@ -3719,6 +5869,21 @@
     "ccVersion": "2.1.346",
     "reason": "sandbox error/tool-result message; conditional, load-bearing"
   },
+  "eb7f93ba75a023c224f44c0e50ddab2801f597f9ae12fa800f7cf22198839fd8": {
+    "observedContext": "wire-tools",
+    "ccVersion": "2.1.348",
+    "reason": "rendered composite of existing overrides tool-description-workflow + tool-description-workflow-lean-rewrite; drift belongs to Track A realign"
+  },
+  "eb8a5fcdd7175757afbad1dbeff5252c0fa9881efd966be08e1ace79c71b761e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "ebaffa1080d0fc5a357c3a09150744d1fe4d9c63434c5fc755146788a13a025e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "ebb3f32525d454e9e03b224e0ee4af2648b807d27758a66ba28f754663e92ee5": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -3733,6 +5898,21 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "ec9f2cb5763c7633d7dd31127538489692a0cedee228d222d95a6e460834bb40": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
+  "ece32350d4c05cf0307a4204b0215fe05097f6d7945477106864a83a61dcb6a4": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "ece9179a5dad5a6c63ddd8a171cc392ee93a3363d36161b19873fc4b01a4848c": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "ed18c7805131c70fe958721e83fcd387819ca931e8a05660d12547ea3aaec0b7": {
     "observedContext": "binary-only",
@@ -3749,6 +5929,11 @@
     "ccVersion": "2.1.345",
     "reason": "settings/UI label or description; not model prompt"
   },
+  "ee6e9ce56196ebbf4d3ba10ac9e4d1bb1ce6c0de2078e8888aaef4f50a0aaa98": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "eeac11c26398ceafad2b7b6b1660d9d65cb2e26791998cbf53d8ec35e0d68847": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -3758,6 +5943,26 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "executable code/script/regex, not prose"
+  },
+  "efd2c1b669f2293264b17748edb140fd00176c5ec1bf21b8792b5110d61fccdb": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "f07ec3505a63d7e521954f683ad3f7143cc3cc0107fcf58255868f468066e740": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "f0a4ff945eaaf803ac4cac3a6994e26b88bd3cbb0e131aee7a3ae8e8cb7973dd": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "connectors recommendation rule; concise and load-bearing"
+  },
+  "f0bef0ff485d397129aa7e44316ee05a7c027f0cc5f12d0fc5497bee0836264a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
   },
   "f1b42e99e231c98a36f3d05ef92ee32dc61aad1e0eefb323170c2e67fd15468d": {
     "observedContext": "binary-only",
@@ -3769,6 +5974,11 @@
     "ccVersion": "2.1.345",
     "reason": "asset belongs to Track A drifted data-managed-agents-overview"
   },
+  "f24e38fcd526a92c76249ebebff628e272f4355c075f106a6fa192a25d43c717": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "f2fc01393e47cde51825a8ee852947d03b3bf29bf67bbcae08cf87a5de03818f": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -3779,10 +5989,25 @@
     "ccVersion": "2.1.345",
     "reason": "SDK/protocol type documentation, not model-facing prompt"
   },
+  "f319a49599dec3734b5597462f88fd87c1e9f0e41685a239df36c1094f4d636e": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
+  "f3331aa379408e08edeebe7db6f118696f84f51bd9347f95aedc5fc8060c3203": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "f34fd3202a7570e16ec11bc51d0c8b73ce397d46cab13fa1e4dcef043688c04e": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "plugin API d.ts declarations asset; conditional, not prompt prose"
+  },
+  "f39df95864998de3a9ce4e17d9c3adb43e92e12b60a2b00fd804f97d9ac06d73": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "f3e021d2d77b1713566836b6d56eb90eb2d21388427aba646227f2ff9dc9ddcd": {
     "observedContext": "binary-only",
@@ -3824,6 +6049,11 @@
     "ccVersion": "2.1.345",
     "reason": "CLI help / settings schema / runner log text, not model-facing prompt"
   },
+  "f5581c3f88819ff144913e0fc600585bc1505307f3cd3982e07e6885d09296fa": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
   "f55cb6d9e5f021f81f69d8b0032da719fc47afa259b33e3530552a5cc9ae562f": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
@@ -3839,6 +6069,16 @@
     "ccVersion": "2.1.346",
     "reason": "piece of drifted data-content-removed-api-could-not-process (Track A)"
   },
+  "f58870ceff12a63dd4ad69fabafd096a852542d5b7550f6429638970862d43b9": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "f59109765d4c21bb4a1917fa9b997875dbc6c254d54697505a6884a651227bf5": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "f66940e9074f1620b13ebdf4134d1508056193b20689039e99e9e9e826119607": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -3849,10 +6089,25 @@
     "ccVersion": "2.1.345",
     "reason": "conditional runtime message, tool result, or reminder fragment; functional and terse, no bloat"
   },
+  "f73d2606169a2c642fd2a9bea5e4840851b4ec4d46d8296c1e91af99ab35232a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
+  "f745ae5e29cd838700888de32e0dc826be2bfbdfe47562415bc20949a7f485cb": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
+  },
   "f7506a596861ddb250f79232bb8dff801340892e725a19fb5be2ca76b2f42adc": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional tool-result/reminder with safety or state mechanics; functional"
+  },
+  "f7b36e722bc8278f091ce3794765259793a9237aa40d7f71b28b57d01e6fe618": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
   },
   "f7b7011f9756c24fd13e49f1c9e455a8d7da979f65e169bf2378d4d936147114": {
     "observedContext": "binary-only",
@@ -3874,6 +6129,11 @@
     "ccVersion": "2.1.345",
     "reason": "conditional UI/error/tool-result message; functional, no bloat"
   },
+  "f96da69cec0bb3823cda73f1695d207c0841c03fcc231399fba37b81e3454455": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
   "f9a2f8396d082a479e9c490e335a3c975cc4a6968a6a430417499b08b894f769": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
@@ -3884,20 +6144,50 @@
     "ccVersion": "2.1.345",
     "reason": "SDK/protocol type documentation, not model-facing prompt"
   },
+  "f9f5a1fc29777c2e1e06a7aaee7f9c91502d918f2a9a7daf1ced2a7dede31a3d": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "fa2e59eb33a11bbf6449e0a8df9624a38f82e7c34deefd179b07d6f2b54537e0": {
     "observedContext": "wire-tools",
     "ccVersion": "2.1.345",
     "reason": "external MCP connector parameter description"
+  },
+  "fa5e4114525d9d8cbe0d8c29ae5fa48dc4457866d3c06051d04bce7dd9e2f859": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditional error/notice/tool-result fragment; concise and functional"
   },
   "fa93c2c110c0d4271a487984a546237644def5d79480d3af8565394daabebcb6": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally-loaded skill/data reference asset; 0 tokens when off, no glaring bloat"
   },
+  "faa838762f069d2d0e4115d720ebe92bc1c37f2e536ba668ebe009748a691428": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "plugin example source code, executable"
+  },
+  "fac89a3eb3417e689ceb090862f92821cd21c07b0a914686b961141e4376c5b0": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/user-facing or log/error text, not model-facing prompt"
+  },
+  "fb0ee913de92fe1a4b6f76fd8d2d18234c1bd0985fe2d42ca628b6ebfcdbf8ee": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "new stock plan-mode note; stock already lean"
+  },
   "fb298a6109faa4b2ca47e85ed25cdd1336356c7d717f0e39b3ce2d98c5f0d452": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "Conditional tool parameter description (directory listing); contract; leave pristine"
+  },
+  "fb42ad5ac91e349867ee6c5b5df5849ec77d87d60f097bd6c1757d0b6cb29ed7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
   },
   "fb4600e2a3b25af1753a97e2d49ffcf36ba42b346c3eeb2ac39bfe9e915875c8": {
     "observedContext": "binary-only",
@@ -3909,10 +6199,25 @@
     "ccVersion": "2.1.345",
     "reason": "conditional rewind reminder; concrete side-effect safety contract, no bloat"
   },
+  "fb7cafb866a09e99500935abb43b0fc23d2c7bd4bec35f15d5da9cfe7caa59bb": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "binary-only fragment of a larger conditionally-loaded prompt/tool result; concise, carries contract/limits"
+  },
+  "fba7b7cf02ff7a90d4d1ad61f87e7e29d7f36d1571aebc71e100f5e8783bfec7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
+  },
   "fc80af5e2b1b05daf7f18c0c9c28ce5f120738cf3abc88346a09d8e35c41683e": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditional error/status/tool-result string; 0 tokens when off, no bloat"
+  },
+  "fc86dbcdd8ee895a3a06eea55ce7ac36869a50522cdac47aa7a470536b550dd8": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
   },
   "fc8dff28a105da8937d2e30303cab416e82a3ae72b894ff75cea55d392ad6c76": {
     "observedContext": "binary-only",
@@ -3929,20 +6234,40 @@
     "ccVersion": "2.1.345",
     "reason": "external MCP connector parameter description"
   },
+  "fcda4428de3e83bc35fdcdd96a2cc593bedfac12951fa809f3a894a4b7e11a89": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "UI/error string fragment; concise"
+  },
   "fd0fff5399fc01ad870630b396603c395c8916d456378c8849949a9533a74f0a": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "Runtime error message for skill package save; UI/mechanics"
+  },
+  "fd1807b96d486e534dcd75ea6ae55b7c58d0191f82c2bb6385ce47d61af2cdf9": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "bundled script/code/regex asset; executable, not prompt bloat"
   },
   "fd28f8b25c7875ad96d45e7352c185ea2e6e1c9897c800626e7acc0e2d1db31b": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "conditionally loaded claude-api data reference; 0 tokens when off, no CAPS/CTA bloat"
   },
+  "fd498bc9765f7c1cc259978d54706d111447fc8ab0f89f562f8fc89f20ec9c34": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "artifact page-contract skill reference: conditionally loaded, output-shape contract"
+  },
   "fd7781e16552dcc58c2705e09b80df45a4e2ee49cd5368c36ab6108560064091": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.346",
     "reason": "UI permission option label"
+  },
+  "fd8b28a431041176cb90c405f76e3f2d8084233b5f58df57db37420dab49e6d7": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "conditionally-loaded reference doc; no CAPS theater, facts load-bearing, leave pristine"
   },
   "fdfa39fcbf4171bd37f946d692a08e1afba06ef1224b82667e24ef60b13c1a31": {
     "observedContext": "binary-only",
@@ -3958,6 +6283,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "text of Track A drifted override tool-description-enterplanmode; realigned there"
+  },
+  "fec83ea6645094a9b800b87dfb3e31779cc9c58115c825cfc668eaa3de3d323a": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.348",
+    "reason": "SDK/settings/CLI schema or help text; internal/UI, not model-facing"
   },
   "ff1b1ac78e8e20d24aaf8879807039f9b5aa53b7176b20c7c779026e12fd2f58": {
     "observedContext": "binary-only",
