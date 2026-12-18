@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Claude API reference — C#) inlined as <doc>
   or extracted for the model to Read when the skill's Reading Guide points to
   it.
-ccVersion: 2.1.340
+ccVersion: 2.1.352
 -->
 # Claude API - C#
 
@@ -303,7 +303,7 @@ long tokens = result.InputTokens;
 
 ## PDF / Document Input
 
-`DocumentBlockParam` takes a `DocumentBlockParamSource` union: `Base64PdfSource` / `UrlPdfSource` / `PlainTextSource` / `ContentBlockSource`. `Base64PdfSource` auto-sets `MediaType = "application/pdf"` and `Type = "base64"`.
+`DocumentBlockParam` takes a `DocumentBlockParamSource` union: `Base64PdfSource` / `UrlPdfSource` / `PlainTextSource` / `ContentBlockSource` / `FileDocumentSource`. `Base64PdfSource` auto-sets `MediaType = "application/pdf"` and `Type = "base64"`.
 
 ```csharp
 new UserMessageParam {

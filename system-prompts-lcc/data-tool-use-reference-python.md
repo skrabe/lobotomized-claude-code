@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Tool use reference — Python) inlined as <doc>
   or extracted for the model to Read when the skill's Reading Guide points to
   it.
-ccVersion: 2.1.345
+ccVersion: 2.1.352
 -->
 # Tool Use - Python
 
@@ -143,7 +143,7 @@ response = await client.beta.messages.create(
 from anthropic.lib.tools.mcp import mcp_resource_to_file
 
 resource = await mcp_client.read_resource(uri="file:///path/to/data.json")
-uploaded = await client.beta.files.upload(file=mcp_resource_to_file(resource))
+uploaded = await client.files.upload(file=mcp_resource_to_file(resource))
 ```
 
 Conversion functions raise `UnsupportedMCPValueError` if an MCP value cannot be converted (e.g., unsupported content types like audio, unsupported MIME types).
@@ -340,7 +340,7 @@ for block in response.content:
 
 ```python
 # 1. Upload a file
-uploaded = client.beta.files.upload(file=open("sales_data.csv", "rb"))
+uploaded = client.files.upload(file=open("sales_data.csv", "rb"))
 
 # 2. Pass to code execution via container_upload block
 response = client.messages.create(
@@ -371,8 +371,8 @@ for block in response.content:
         if result.type == "bash_code_execution_result" and result.content:
             for file_ref in result.content:
                 if file_ref.type == "bash_code_execution_output":
-                    metadata = client.beta.files.retrieve_metadata(file_ref.file_id)
-                    file_content = client.beta.files.download(file_ref.file_id)
+                    metadata = client.files.retrieve_metadata(file_ref.file_id)
+                    file_content = client.files.download(file_ref.file_id)
                     # Use basename to prevent path traversal; validate result
                     safe_name = os.path.basename(metadata.filename)
                     if not safe_name or safe_name in (".", ".."):

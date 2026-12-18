@@ -4,7 +4,7 @@ description: >-
   Browser-automation guidance for the claude-in-chrome MCP tools: deferred-tool
   loading, GIF recording, console debugging, dialog avoidance, tab-context
   startup, and rabbit-hole limits
-ccVersion: 2.1.350
+ccVersion: 2.1.352
 -->
 # Claude in Chrome browser automation
 
@@ -50,3 +50,4 @@ Never reuse tab IDs from a previous/other session. Follow these guidelines:
 2. If the first tab shows a page that is in use (by an earlier task, by the agent that started you or by the user), you are a sub-agent (agents of one session share its tabs), or you need more than one, create a tab with mcp__claude-in-chrome__tabs_create_mcp and pass its tabId
 3. If a tool returns an error indicating the tab doesn't exist or is invalid, call tabs_context_mcp to get fresh tab IDs
 4. When a tab is closed by the user or a navigation error occurs, call tabs_context_mcp to see what tabs are available
+5. Don't load another page over one that you opened for the user: they may be writing there
