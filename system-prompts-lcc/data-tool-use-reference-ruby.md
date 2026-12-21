@@ -4,12 +4,11 @@ description: >-
   claude-api skill reference file (Tool use reference — Ruby) inlined as <doc>
   or extracted for the model to Read when the skill's Reading Guide points to
   it.
-ccVersion: 2.1.340
+ccVersion: 2.1.353
 -->
 # Tool Use - Ruby
 
 For conceptual overview (tool definitions, tool choice, tips), see [shared/tool-use-concepts.md](../../shared/tool-use-concepts.md).
-
 
 ## Tool Use
 
@@ -17,7 +16,7 @@ The Ruby SDK supports tool use via raw JSON schema definitions and also provides
 
 ### Tool Runner (Beta)
 
-```ruby
+\`\`\`ruby
 class GetWeatherInput < Anthropic::BaseModel
   required :location, String, doc: "City and state, e.g. San Francisco, CA"
 end
@@ -40,13 +39,40 @@ client.beta.messages.tool_runner(
 ).each_message do |message|
   puts message.content
 end
-```
+\`\`\`
+
+The SDK builds the JSON schema from the class, so don't write one. Fields are \`required\` or \`optional\`, and take \`String\`, \`Integer\`, \`Float\`, \`Anthropic::Boolean\`, \`Anthropic::EnumOf[:a, :b]\`, \`Anthropic::ArrayOf[...]\` or another \`BaseModel\`. \`client.messages.create\` takes the same \`tools: [GetWeather.new]\` and puts the typed input in each tool call's \`block.parsed\`.
+
+To stream every turn, replace \`each_message\` with \`each_streaming { |stream| stream.text.each { print _1 } }\`.
+
+### MCP Tools
+
+\`Anthropic::Mcp.tools\` turns an MCP server's tools into runner tools, so don't convert schemas or results yourself. It needs the \`mcp\` gem.
+
+\`\`\`ruby
+require "mcp"
+
+transport = MCP::Client::Stdio.new(command: "mcp-server")
+begin
+  mcp_client = MCP::Client.new(transport: transport)
+  mcp_client.connect
+
+  client.beta.messages.tool_runner(
+    model: :"{{OPUS_ID}}",
+    max_tokens: 16000,
+    tools: Anthropic::Mcp.tools(mcp_client.tools, mcp_client),
+    messages: [{ role: "user", content: "Use the available tools" }]
+  ).each_message { |message| puts message.content }
+ensure
+  transport.close
+end
+\`\`\`
 
 ### Denying a tool call in the runner
 
-For human approval, use the manual loop below. If you use the runner, `each_message` yields each assistant message before its tools run. To deny a call, pass that message's role and content and a user message holding one `tool_result` per tool call to `runner.feed_messages` (separate arguments, not an array): the runner sends those and never calls the tool. `runner.params[:messages] = ...` does the same, but appending in place with `<<` doesn't, and the tool still runs. `max_iterations:` doesn't count a turn you answered with `feed_messages`, so bound those yourself.
+For human approval, use the manual loop below. If you use the runner, \`each_message\` yields each assistant message before its tools run. To deny a call, pass that message's role and content and a user message holding one \`tool_result\` per tool call to \`runner.feed_messages\` (separate arguments, not an array): the runner sends those and never calls the tool. \`runner.params[:messages] = ...\` does the same, but appending in place with \`<<\` doesn't, and the tool still runs. \`max_iterations:\` doesn't count a turn you answered with \`feed_messages\`, so bound those yourself.
 
-```ruby
+\`\`\`ruby
 runner = client.beta.messages.tool_runner(
   model: :"{{OPUS_ID}}",
   max_tokens: 16000,
@@ -68,7 +94,7 @@ runner.each_message do |message|
     } }
   )
 end
-```
+\`\`\`
 
 ### Manual Loop
 

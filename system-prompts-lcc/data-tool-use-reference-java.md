@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Tool use reference — Java) inlined as <doc>
   or extracted for the model to Read when the skill's Reading Guide points to
   it.
-ccVersion: 2.1.345
+ccVersion: 2.1.353
 -->
 # Tool Use - Java
 
@@ -47,6 +47,29 @@ BetaToolRunner toolRunner = client.beta().messages().toolRunner(
 for (BetaMessage message : toolRunner) {
     System.out.println(message);
 }
+```
+
+For a tool that needs your own objects, such as a database client, pass a lambda to `BetaRunnableTool.of` (in `com.anthropic.helpers`). The class then only holds the input: `.addTool(BetaRunnableTool.of(LookupOrder.class, input -> BetaToolResultBlockParam.Content.ofString(orders.find(input.orderId))))`.
+
+In a manual loop on `client.beta().messages()`, `.addTool(GetWeather.class)` still builds the schema, and `toolUse.input(GetWeather.class)` parses the call.
+
+### MCP Tools
+
+To use an MCP server that your own process connects to, add `com.anthropic:anthropic-java-mcp` (same version as the SDK; Java 17+). `BetaMcp` converts the server's tools and their results, and the runner makes the calls.
+
+```java
+import com.anthropic.mcp.BetaMcp;
+import com.anthropic.models.beta.messages.MessageCreateParams;
+
+// mcpClient is an initialized io.modelcontextprotocol.client.McpSyncClient
+BetaToolRunner toolRunner = client.beta().messages().toolRunner(
+    MessageCreateParams.builder()
+        .model("{{OPUS_ID}}")
+        .maxTokens(16000L)
+        .addTools(BetaMcp.mcpTools(mcpClient.listTools().tools(), mcpClient))
+        .addUserMessage("Use the available tools")
+        .build());
+toolRunner.forEach(System.out::println);
 ```
 
 ### Memory Tool
@@ -161,7 +184,7 @@ client.messages().create(params).content().stream()
     });
 ```
 
-Supports Jackson annotations: `@JsonPropertyDescription`, `@JsonIgnore`, `@ArraySchema(minItems=...)`. Manual schema path: `OutputConfig.builder().format(JsonOutputFormat.builder().schema(...).build())`.
+Supports Jackson annotations: `@JsonPropertyDescription`, `@JsonIgnore`. Swagger's `@ArraySchema(minItems = 1)` works too; the API rejects a larger `minItems`. Manual schema path: `OutputConfig.builder().format(JsonOutputFormat.builder().schema(...).build())`.
 
 ---
 
@@ -351,4 +374,3 @@ for (BetaMessage message : runner) {
 ```
 
 ---
-

@@ -4,7 +4,7 @@ description: >-
   Bundled /run-skill-generator skill (user-invocable only) — authors or improves
   a project's run-<unit> skill telling agents how to build, launch, and drive
   the app from a clean environment
-ccVersion: 2.1.319
+ccVersion: 2.1.353
 -->
 ---
 name: run-skill-generator
@@ -71,6 +71,8 @@ If none exists, decide where to create it and continue.
 - Manifest right here (\`package.json\`, \`go.mod\`, \`pyproject.toml\`...), one self-contained thing -> this is the unit.
 - Mega-repo root (\`apps/\`, \`packages/\`, \`services/\`) -> ask which one, list candidates, \`cd\` there.
 - Genuinely ambiguous -> ask.
+
+If the unit isn't the directory where you ran step 0, **repeat step 0 from inside the unit** - that probe only looks upward. Prefer a match in the unit to one above it.
 
 Survey \`README.md\`, \`package.json\` scripts, \`Dockerfile\`, \`Makefile\`, \`.github/workflows/\`, \`CONTRIBUTING.md\`. CI configs are often more accurate than READMEs. Every claim in existing docs is a hypothesis - especially the negative ones:
 

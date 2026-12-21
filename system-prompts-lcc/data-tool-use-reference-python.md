@@ -4,12 +4,11 @@ description: >-
   claude-api skill reference file (Tool use reference — Python) inlined as <doc>
   or extracted for the model to Read when the skill's Reading Guide points to
   it.
-ccVersion: 2.1.352
+ccVersion: 2.1.353
 -->
 # Tool Use - Python
 
 For conceptual overview (tool definitions, tool choice, tips), see [shared/tool-use-concepts.md](../../shared/tool-use-concepts.md).
-
 
 ## Tool Runner (Recommended over the manual loop)
 
@@ -63,6 +62,8 @@ def send_email(to: str, body: str) -> str:
 
 Calling `generate_tool_call_response()` and then `append_messages()` with its result runs the function twice.
 
+To change tools mid-run, call `runner.add_tools(fn)` or `runner.remove_tools(fn)`, and the runner writes the `tool_addition` and `tool_removal` blocks. Create it with `betas=["inline-tools-2026-09-15"]` (models and platforms: `shared/tool-use-concepts.md`).
+
 ### Server tools with the tool runner
 
 The runner's `tools` list accepts raw server-tool definitions (`web_search_20260318`, `web_fetch_20260318`, code execution) alongside decorated tools - pass the literal tool dict; server tools run on Anthropic's servers, so there is no function to implement.
@@ -103,7 +104,7 @@ async with stdio_client(StdioServerParameters(command="mcp-server")) as (read, w
             print(message)
 ```
 
-For sync usage, use `mcp_tool` instead of `async_mcp_tool`.
+With the sync client, use `mcp_tool` instead of `async_mcp_tool`, and run the runner with `await anyio.to_thread.run_sync(runner.until_done)`. Outside an AnyIO worker thread, every tool call returns an error to Claude.
 
 ### MCP Prompts
 
@@ -139,6 +140,8 @@ response = await client.beta.messages.create(
 
 ### Upload MCP Resources as Files
 
+`client.files` needs SDK 0.124.0 or later.
+
 ```python
 from anthropic.lib.tools.mcp import mcp_resource_to_file
 
@@ -155,6 +158,8 @@ Conversion functions raise `UnsupportedMCPValueError` if an MCP value cannot be 
 For human-in-the-loop approval, custom logging or conditional execution, use the manual loop. If you stay on the runner, put the approval check inside the tool function and return a "user declined" result (see "In the runner, approval gates go inside the tool" above). For everything else, prefer the tool runner, and drop to a manual loop only when you need control the runner does not expose (e.g., a custom transport, request shapes the SDK cannot build, or avoiding a beta dependency - the runner is beta).
 
 Async tools need a manual loop, because the tool runner doesn't support them. Start from the loop in `shared/async-tools.md`, not the one below.
+
+`@beta_tool` works in a manual loop too, so you needn't write schemas or input checks by hand. Pass the decorated functions as `tools` to `client.beta.messages.create()` (`anthropic` 1.5.0 and later), and run one with `get_weather.call(block.input)`, which raises `ValueError` on invalid input.
 
 If you do need a manual loop:
 
@@ -338,6 +343,8 @@ for block in response.content:
 
 ### Upload Files for Analysis
 
+`client.files` needs SDK 0.124.0 or later.
+
 ```python
 # 1. Upload a file
 uploaded = client.files.upload(file=open("sales_data.csv", "rb"))
@@ -449,20 +456,12 @@ response = client.messages.create(
 
 ### SDK Memory Helper
 
-Subclass `BetaAbstractMemoryTool`:
+`BetaLocalFilesystemMemoryTool` implements every memory command on local disk and rejects paths outside its directory, so don't write the handlers yourself. Give each user their own `base_path`.
 
 ```python
-from anthropic.lib.tools import BetaAbstractMemoryTool
+from anthropic.tools.memory import BetaLocalFilesystemMemoryTool
 
-class MyMemoryTool(BetaAbstractMemoryTool):
-    def view(self, command): ...
-    def create(self, command): ...
-    def str_replace(self, command): ...
-    def insert(self, command): ...
-    def delete(self, command): ...
-    def rename(self, command): ...
-
-memory = MyMemoryTool()
+memory = BetaLocalFilesystemMemoryTool(base_path="./memory")
 
 # Use with tool runner
 runner = client.beta.messages.tool_runner(
@@ -475,6 +474,8 @@ runner = client.beta.messages.tool_runner(
 for message in runner:
     print(message)
 ```
+
+With `AsyncAnthropic`, use `BetaAsyncLocalFilesystemMemoryTool`. For other storage, such as a database, subclass `BetaAbstractMemoryTool` from the same module and implement `view`, `create`, `str_replace`, `insert`, `delete` and `rename`.
 
 For full implementation examples, fetch:
 

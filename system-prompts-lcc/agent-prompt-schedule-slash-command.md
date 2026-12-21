@@ -3,7 +3,7 @@ name: 'Agent Prompt: /schedule slash command'
 description: >-
   Guides the user through scheduling, updating, listing, or running remote
   Claude Code agents on cron triggers via the Anthropic cloud API
-ccVersion: 2.1.345
+ccVersion: 2.1.353
 variables:
   - USER_REQUEST
   - ASK_USER_QUESTION_TOOL_NAME
@@ -64,6 +64,7 @@ For a recurring schedule:
   "job_config": {
     "ccr": {
       "environment_id": "ENVIRONMENT_ID",
+      "product_surface": "PRODUCT_SURFACE_CODE_REMOTE",
       "session_context": {
         "model": "${DEFAULT_SCHEDULE_MODEL}",
         "sources": [
@@ -88,6 +89,8 @@ For a recurring schedule:
 For a one-time run, replace \`"cron_expression": "CRON_EXPR"\` with \`"run_once_at": "YYYY-MM-DDTHH:MM:SSZ"\` (RFC3339 UTC, must be in the future). Everything else is identical.
 
 If the user asked for no connectors, add \`"clear_mcp_connections": true\` at the top level of the body, beside \`name\` and not inside \`job_config\`.
+
+On every create, send \`product_surface\` exactly as shown.
 
 Generate a fresh lowercase UUID for \`events[].data.uuid\` yourself.
 

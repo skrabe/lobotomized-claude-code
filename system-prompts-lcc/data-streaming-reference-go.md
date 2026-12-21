@@ -3,7 +3,7 @@ name: 'Data: Streaming reference — Go'
 description: >-
   claude-api skill reference file (Streaming reference — Go) inlined as <doc> or
   extracted for the model to Read when the skill's Reading Guide points to it.
-ccVersion: 2.1.296
+ccVersion: 2.1.353
 -->
 # Streaming - Go
 
@@ -15,6 +15,7 @@ stream := client.Messages.NewStreaming(context.Background(), anthropic.MessageNe
         anthropic.NewUserMessage(anthropic.NewTextBlock("Write a haiku")),
     },
 })
+defer stream.Close()
 
 for stream.Next() {
     event := stream.Current()
@@ -35,14 +36,30 @@ if err := stream.Err(); err != nil {
 
 \`\`\`go
 stream := client.Messages.NewStreaming(ctx, params)
+defer stream.Close()
 message := anthropic.Message{}
 for stream.Next() {
-    message.Accumulate(stream.Current())
+    if err := message.Accumulate(stream.Current()); err != nil { log.Fatal(err) }
 }
 if err := stream.Err(); err != nil { log.Fatal(err) }
 // message.Content now has the complete response
 \`\`\`
 
+**Streaming with tools (beta):** the streaming tool runner builds each message and runs its tool calls for you. \`tools\` is a \`[]anthropic.BetaTool\` (see \`tool-use.md\`), and \`params\` is a \`BetaMessageNewParams\`.
+
+\`\`\`go
+runner := client.Beta.Messages.NewToolRunnerStreaming(tools, anthropic.BetaToolRunnerParams{BetaMessageNewParams: params, MaxIterations: 5})
+for events, err := range runner.AllStreaming(ctx) {
+    if err != nil { log.Fatal(err) }
+    for event, err := range events {
+        if err != nil { log.Fatal(err) }
+        fmt.Print(event.Delta.Text) // empty unless the event is a text delta
+    }
+}
+message := runner.LastMessage()
+\`\`\`
+
+To set \`EagerInputStreaming\` on a runner's tool, also put a \`BetaToolParam\` in \`params.Tools\` with that field and the tool's \`Name()\`, \`Description()\` and \`InputSchema()\`. Check the input in the handler, because the runner doesn't validate it against the schema.
 
 ---
 
