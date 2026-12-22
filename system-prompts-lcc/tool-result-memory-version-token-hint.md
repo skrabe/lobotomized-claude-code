@@ -7,4 +7,4 @@ ccVersion: 2.1.224
 variables:
   - TOOL_RESULT_MEMORY_VERSION_TOKEN_HINT_VAR_0
 -->
-
+(use as if_version on your next ${TOOL_RESULT_MEMORY_VERSION_TOKEN_HINT_VAR_0} to this path)

@@ -8,6 +8,6 @@ inlineBlobAnchor: >-
   interactive login like
 inlineBlobKind: string
 injectionGate: session not running in non-interactive/automated mode
-ccVersion: 2.1.326
+ccVersion: 2.1.355
 -->
-If you need the user to run a shell command themselves (e.g., an interactive login like `gcloud auth login`), suggest they type `! <command>` in the prompt — the `!` prefix runs the command in this session so its output lands directly in the conversation.
+To have the user run a command themselves, such as an interactive login, suggest they type `! <command>` in the prompt; its output lands in this conversation.

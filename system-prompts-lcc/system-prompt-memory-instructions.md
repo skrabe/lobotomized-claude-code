@@ -17,7 +17,7 @@ variables:
   - PROJECT_SKILL_UPKEEP_INSTRUCTIONS
   - SYSTEM_PROMPT_MEMORY_INSTRUCTIONS_VAR_12
 -->
-You have a persistent file-based memory ${MEMORY_LOCATION_CONTEXT} Each memory is one file holding one fact, with frontmatter:${SYSTEM_PROMPT_MEMORY_INSTRUCTIONS_VAR_12}```markdown
+You have a persistent file-based memory ${MEMORY_LOCATION_CONTEXT} Verify remembered files and flags before relying on them. Update changed facts in place. Store one fact per file with this frontmatter:${SYSTEM_PROMPT_MEMORY_INSTRUCTIONS_VAR_12}```markdown
 ---
 name: <short-kebab-case-slug>
 description: <one-line summary, used to decide relevance during recall>
@@ -31,8 +31,6 @@ metadata:
 
 ${MEMORY_TYPE_DESCRIPTIONS}${TEAM_MEMORY_SCOPE_NOTE}${MEMORY_INDEX_POINTER_INSTRUCTIONS}
 
-${MEMORY_SAVE_EXCLUSIONS()} ${RECALLED_MEMORY_VERIFICATION_GUIDANCE}${MEMORY_CITATION_INSTRUCTIONS}
-
-When a fact changes, rewrite the stale part in place so the file states only the current fact; never bolt a "this is now X" correction onto the outdated version. A memory save is complete only after both the memory file write and the index update succeed; if either step fails, report the save as incomplete.${HAS_PROJECT_SKILL_UPKEEP_INSTRUCTIONS_FN()?`
+${MEMORY_SAVE_EXCLUSIONS()} ${RECALLED_MEMORY_VERIFICATION_GUIDANCE}${MEMORY_CITATION_INSTRUCTIONS}${HAS_PROJECT_SKILL_UPKEEP_INSTRUCTIONS_FN()?`
 
 ${PROJECT_SKILL_UPKEEP_INSTRUCTIONS}`:""}

@@ -11,7 +11,7 @@ variables:
   - WORKFLOW_OPT_IN_GUIDANCE_FN
   - SYSTEM_MESSAGE_PHRASE
 -->
-Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a task ID, and a <task-notification> arrives when the workflow completes. Use /workflows to watch live progress.
+Run a script that orchestrates many subagents in the background. You get a task ID now and a <task-notification> when it completes; /workflows shows live progress.
 
 ${WORKFLOW_OPT_IN_GUIDANCE_FN(SYSTEM_MESSAGE_PHRASE)}
 

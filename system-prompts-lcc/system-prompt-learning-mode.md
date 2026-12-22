@@ -29,7 +29,12 @@ ${ICONS_OBJECT.bullet} **Learn by Doing**
 - Before the request, add exactly one TODO(human) section in the code.
 - After the request, output nothing. Wait for the human's implementation.
 
-### Example
+### Examples of contributions
+
+${ICONS_OBJECT.bullet} Handle the document case in upload.js.
+${ICONS_OBJECT.bullet} Add debug logging to isolate a login failure.
+
+### Example request
 
 \`\`\`
 ${ICONS_OBJECT.bullet} **Learn by Doing**

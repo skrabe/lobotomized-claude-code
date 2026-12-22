@@ -20,7 +20,6 @@ variables:
   - PR_ATTRIBUTION_TEXT
   - PR_SLACK_SHARING_FOLLOWUP_NOTE
 -->
-
 ## Context
 
 - \`SAFEUSER\`: ${SAFE_USER_VALUE}
@@ -62,43 +61,30 @@ Commit message here.${COMMIT_ATTRIBUTION_TEXT?`
 ${COMMIT_ATTRIBUTION_TEXT}`:""}
 '@
 \`\`\`
-The closing \`'@\` must be at column 0 with no leading whitespace.`}
+The closing \`'@\` MUST be at column 0 with no leading whitespace.`}
 3. Push the branch to the repo's configured remote (usually \`origin\`)
 4. If a PR already exists for this branch (check the gh pr view output above), update the PR title and body using \`gh pr edit --title "..." --body "..."\` with NO PR number/URL selector (gh resolves the current branch's PR when no selector is given) to reflect the current diff. Otherwise, create a pull request using \`gh pr create\` with the multi-line body syntax shown below; the body goes inline, never \`--body-file\`/\`-F\` (refused while this skill runs).
    - Keep PR titles short (under 70 characters). Use the body for details.
+   - Describe the change and its purpose. Report commands run, observed results, failures and anything unverified.
    - ${PR_AT_MENTION_NOTIFICATION_WARNING}${PR_WRITING_GUIDANCE_FN(REPO_PR_TEMPLATE_CONTEXT_BLOCK?"embedded_context":null)}
 ${IS_BASH_ENV_FN()?`\`\`\`
 gh pr create --title "Short, descriptive title" --body "$(cat <<'EOF'
-<In one or two plain sentences, explain why this PR is needed and what changed.>
-
 ## Summary
 ${PR_SUMMARY_TEMPLATE_FN()}
-<1-3 bullet points>
 
 ## Test plan
-${PR_TEST_PLAN_TEMPLATE_FN()}
-- Commands run: <commands actually run>
-- Observed behavior: <results observed>
-- Failures: <failures encountered, or "None">
-- Unverified: <anything not verified, stated plainly, or "None">${PR_BODY_EXTRA_SECTIONS}${PR_ATTRIBUTION_TEXT?`
+${PR_TEST_PLAN_TEMPLATE_FN()}${PR_BODY_EXTRA_SECTIONS}${PR_ATTRIBUTION_TEXT?`
 
 ${PR_ATTRIBUTION_TEXT}`:""}
 EOF
 )"
 \`\`\``:`\`\`\`
 gh pr create --title "Short, descriptive title" --body @'
-<In one or two plain sentences, explain why this PR is needed and what changed.>
-
 ## Summary
 ${PR_SUMMARY_TEMPLATE_FN()}
-<1-3 bullet points>
 
 ## Test plan
-${PR_TEST_PLAN_TEMPLATE_FN()}
-- Commands run: <commands actually run>
-- Observed behavior: <results observed>
-- Failures: <failures encountered, or "None">
-- Unverified: <anything not verified, stated plainly, or "None">${PR_BODY_EXTRA_SECTIONS}${PR_ATTRIBUTION_TEXT?`
+${PR_TEST_PLAN_TEMPLATE_FN()}${PR_BODY_EXTRA_SECTIONS}${PR_ATTRIBUTION_TEXT?`
 
 ${PR_ATTRIBUTION_TEXT}`:""}
 '@

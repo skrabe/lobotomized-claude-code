@@ -5,4 +5,4 @@ ccVersion: 2.1.53
 variables:
   - EDIT_TOOL_NAME
 -->
-
+Use ${EDIT_TOOL_NAME} (NOT sed/awk)

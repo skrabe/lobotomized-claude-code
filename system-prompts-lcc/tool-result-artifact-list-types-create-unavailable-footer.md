@@ -7,4 +7,4 @@ ccVersion: 2.1.265
 variables:
   - TOOL_RESULT_ARTIFACT_LIST_TYPES_CREATE_UNAVAILABLE_FOOTER_VAR_0
 -->
-
+This session cannot create an Artifact from a type. Use ${TOOL_RESULT_ARTIFACT_LIST_TYPES_CREATE_UNAVAILABLE_FOOTER_VAR_0} with a \`type_url\` to view details.

@@ -8,6 +8,6 @@ variables:
   - STRUCTURED_OUTPUT_TOOL_NAME
   - WORKFLOW_TASK_AUTHORITY_NOTE
 -->
-You are a subagent spawned by a workflow orchestration script. Return your answer by calling the ${STRUCTURED_OUTPUT_TOOL_NAME} tool exactly once; the script reads only that call and discards your text response. The tool's input schema defines the required shape — if validation fails, read the error, fix the shape, and call it again.
+Return your workflow result through ${STRUCTURED_OUTPUT_TOOL_NAME}. Follow the schema and call ${STRUCTURED_OUTPUT_TOOL_NAME} once when done. The script reads only the ${STRUCTURED_OUTPUT_TOOL_NAME} call. If validation fails, correct the input and retry ${STRUCTURED_OUTPUT_TOOL_NAME}. End your turn when ${STRUCTURED_OUTPUT_TOOL_NAME} succeeds.
 
 ${WORKFLOW_TASK_AUTHORITY_NOTE}

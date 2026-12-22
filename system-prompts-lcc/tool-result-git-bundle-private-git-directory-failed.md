@@ -8,4 +8,4 @@ variables:
   - TOOL_RESULT_GIT_BUNDLE_PRIVATE_GIT_DIRECTORY_FAILED_VAR_3
   - TOOL_RESULT_GIT_BUNDLE_PRIVATE_GIT_DIRECTORY_FAILED_VAR_2
 -->
-Could not prepare a private git directory for the upload (${TOOL_RESULT_GIT_BUNDLE_PRIVATE_GIT_DIRECTORY_FAILED_VAR_0}), so nothing was uploaded. The upload builds from private copies of this checkout’s HEAD, index and refs, and copies them only when they are ordinary files (no links, one name each).${TOOL_RESULT_GIT_BUNDLE_PRIVATE_GIT_DIRECTORY_FAILED_VAR_1[ro.cause]}${TOOL_RESULT_GIT_BUNDLE_PRIVATE_GIT_DIRECTORY_FAILED_VAR_2}
+Could not prepare a private git directory for the upload (${TOOL_RESULT_GIT_BUNDLE_PRIVATE_GIT_DIRECTORY_FAILED_VAR_0}), so nothing was uploaded. HEAD, index and refs must be ordinary files with one name each and no links.${TOOL_RESULT_GIT_BUNDLE_PRIVATE_GIT_DIRECTORY_FAILED_VAR_1[TOOL_RESULT_GIT_BUNDLE_PRIVATE_GIT_DIRECTORY_FAILED_VAR_3.cause]}${TOOL_RESULT_GIT_BUNDLE_PRIVATE_GIT_DIRECTORY_FAILED_VAR_2}

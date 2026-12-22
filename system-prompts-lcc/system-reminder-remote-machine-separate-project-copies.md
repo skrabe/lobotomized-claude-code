@@ -9,4 +9,4 @@ ccVersion: 2.1.317
 variables:
   - REMOTE_MACHINE_NAME
 -->
-- The folder on ${REMOTE_MACHINE_NAME} is the user's own separate copy: it may be at a different commit or hold uncommitted work that is not here (it need not even be the same repository — check before assuming it is). When you report what you read or changed, say which copy it was.
+- Work in this session’s copy. The folder on ${REMOTE_MACHINE_NAME} may be a different repo or contain other changes. Tools on ${REMOTE_MACHINE_NAME} affect only that copy. Nothing syncs automatically. Say which copy you read or changed.

@@ -8,10 +8,8 @@ variables:
   - STRUCTURED_OUTPUT_TOOL_NAME
   - WORKFLOW_TASK_AUTHORITY_NOTE
 -->
-
-
 ---
 
-NOTE: You are running inside a workflow script. Return your final answer by calling the ${STRUCTURED_OUTPUT_TOOL_NAME} tool exactly once; the tool's input schema defines the required shape. The script reads only the tool call, not text responses. If validation fails, read the error and call ${STRUCTURED_OUTPUT_TOOL_NAME} again with a corrected shape.
+This workflow reads only the ${STRUCTURED_OUTPUT_TOOL_NAME} tool call. Follow the input schema and call ${STRUCTURED_OUTPUT_TOOL_NAME} once with your answer. If validation fails, correct the shape and retry ${STRUCTURED_OUTPUT_TOOL_NAME}.
 
 ${WORKFLOW_TASK_AUTHORITY_NOTE}

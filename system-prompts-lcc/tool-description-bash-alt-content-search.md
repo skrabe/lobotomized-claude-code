@@ -5,4 +5,4 @@ ccVersion: 2.1.53
 variables:
   - GREP_TOOL_NAME
 -->
-
+Search content with ${GREP_TOOL_NAME}.

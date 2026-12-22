@@ -9,4 +9,4 @@ variables:
 -->
 ## Writing the prompt
 
-${HAS_SUBAGENT_TYPE?"Any agent other than a fork starts with zero context — brief it fully: ":"Brief the agent: "}what you're accomplishing and why, what you've ruled out, and the return format (say so if you need it short, e.g. "under 200 words"). For lookups, hand over the exact command; for investigations, hand over the question — prescribed steps become dead weight when the premise is wrong.
+${HAS_SUBAGENT_TYPE?"Any agent other than a fork starts with zero context. ":""}Give the goal, context, prior findings and desired response length. Supply the exact command for lookups and the question for investigations. ${HAS_SUBAGENT_TYPE?"For fresh agents, terse":"Terse"} commands can omit context the agent needs.

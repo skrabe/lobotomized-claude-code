@@ -8,4 +8,4 @@ variables:
   - READ_ONLY_APP_LIST
   - READ_ONLY_APPS
 -->
-${READ_ONLY_APP_LIST} ${READ_ONLY_APPS.length===1?"is":"are"} granted at tier "read": visible in screenshots only, no clicks or typing. Ask the user to perform any actions in ${READ_ONLY_APPS.length===1?"this app":"these apps"}.
+${READ_ONLY_APP_LIST} ${READ_ONLY_APPS.length===1?"is":"are"} granted at tier "read": visible in screenshots only, no clicks or typing. Ask the user to perform any actions in ${READ_ONLY_APPS.length===1?"this app":"these apps"} themselves.

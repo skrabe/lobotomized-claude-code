@@ -6,18 +6,19 @@
 
 Shorter system prompts and tool descriptions for Claude Code. Applied with [tweakcc-fixed](https://github.com/skrabe/tweakcc-fixed).
 
-Targets Claude Code 2.1.340 (Bun AOT) with lean override-only baselines (`system-prompts-lcc/baselines.json`).
+Current for Claude Code 2.1.355. On that version, a new Opus 5.6 session sends about a third less instruction text than stock, before your own files and skills.
 
 [Install](#install) · [Files](#files) · [Editing](#editing)
 
 ## What changes
 
-- Shorter Agent, Skill, shell and scheduling instructions.
+- Shorter system prompt, tool descriptions and built-in skill descriptions.
+- Clear rules for what the agent may do without asking, instead of general caution.
 - Fewer repeated cautions, completion nags and offers to use unrelated features.
 - Tool arguments, result formats and instructions for optional features stay documented.
 - Reference fixes for batch results, tool examples and context limits.
 
-The shared set contains only real overrides (`1,002` catalogued prompt overrides + `23` `inline-*.md` files) plus a self-contained `baselines.json` carrying baselines and platform-scoped multi-consumer claims. Untouched stock prompts have no `.md` file.
+The set holds only real overrides plus `baselines.json`, which has the original text each one replaces. Prompts without a file stay stock.
 
 ## Install
 
@@ -48,11 +49,11 @@ Restart Claude Code into a fresh session after applying. Run `--apply` again aft
 | [`reviewed-skips.json`](reviewed-skips.json)   | Context-scoped skip ledger for bump triage                                   |
 | [`CLAUDE.md`](CLAUDE.md)                       | Editing rules and variable checks                                            |
 
-One shared folder serves both models. Claude Code selects their model-specific fragments. Native routing is the default: `settings.misc.autonomousOperationAllModels` is `false`.
+One folder serves every model. Claude Code selects the model-specific fragments. Native routing is the default: `settings.misc.autonomousOperationAllModels` is `false`.
 
 ## Editing
 
-Each Markdown file has an HTML-comment header followed by its replacement text. An empty body suppresses that fragment. Keep `ccVersion` and `${VAR}` bindings valid for the installed version; [CLAUDE.md](CLAUDE.md) explains the checks.
+Each Markdown file has an HTML-comment header followed by its replacement text. An empty body suppresses that fragment. Keep `ccVersion` and `${VAR}` bindings valid for the installed version; [CLAUDE.md](CLAUDE.md) explains how to decide what to cut and how to check an edit.
 
 Validate before applying your edits:
 

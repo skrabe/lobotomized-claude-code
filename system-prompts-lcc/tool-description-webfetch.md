@@ -6,11 +6,11 @@ variables:
   - GET_WEBFETCH_MCP_TOOL_CONFIG_FN
   - WEBFETCH_CACHE_TTL_FN
 -->
-Fetches a URL, converts HTML to markdown, processes it with a small fast model using your prompt, and returns the response. Read-only.
+WebFetch is read-only. It converts HTML to Markdown and returns a small model’s answer to your prompt. Large results may be summarized.
 
-${GET_WEBFETCH_MCP_TOOL_CONFIG_FN()?"":`- If an MCP web-fetch tool is available, prefer it — fewer restrictions.
-`}- HTTP auto-upgrades to HTTPS. Self-cleaning cache for repeated URLs (entries expire after ${WEBFETCH_CACHE_TTL_FN()}).
-- localhost and other hostnames without a dot are not supported${GET_WEBFETCH_MCP_TOOL_CONFIG_FN()?"":"; for a local server, use curl via Bash"}
-- On a cross-host redirect, the tool reports the redirect URL — re-fetch with that URL.
-- For GitHub URLs, prefer \`gh\` via Bash (e.g. \`gh pr view\`, \`gh issue view\`, \`gh api\`).
-- Fetch independent URLs in parallel — one message, multiple WebFetch calls.
+${GET_WEBFETCH_MCP_TOOL_CONFIG_FN()?"":`  - IMPORTANT: If an MCP-provided web fetch tool is available, prefer using that tool instead of this one, as it may have fewer restrictions.
+`}  - Use a full URL. HTTP upgrades to HTTPS. Hostnames without a dot, including localhost, are unsupported${GET_WEBFETCH_MCP_TOOL_CONFIG_FN()?"":"; for a local server, use curl via Bash"}.
+  - Cache entries expire after ${WEBFETCH_CACHE_TTL_FN()}.
+  - Retry cross-host redirects with the returned URL.
+  - Prefer gh via Bash for GitHub URLs.
+  - Fetch independent URLs in parallel in one message.
