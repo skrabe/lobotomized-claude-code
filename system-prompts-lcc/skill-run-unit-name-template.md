@@ -13,98 +13,98 @@ description: Build, run, and drive <unit-name>. Use when asked to start <unit-na
 
 <One-sentence description: what this is and how an agent drives it.
 Name the handle - "drive it via
-\`.claude/skills/run-<unit-name>/driver.mjs\` under xvfb" for a desktop
-app, or "start the dev server then drive it via \`chromium-cli\`" for a
+`.claude/skills/run-<unit-name>/driver.mjs` under xvfb" for a desktop
+app, or "start the dev server then drive it via `chromium-cli`" for a
 web app.>
 
 <If the unit isn't at repo root:>
-All paths below are relative to \`<unit-dir>/\`.
+All paths below are relative to `<unit-dir>/`.
 
 ## Prerequisites
 
-<The exact \`apt-get install\` line you ran - the one that actually
+<The exact `apt-get install` line you ran - the one that actually
 worked, not a generic list. Target Ubuntu.>
 
-\`\`\`bash
+```bash
 sudo apt-get update
 sudo apt-get install -y <packages-you-actually-installed>
-\`\`\`
+```
 
 <Runtime versions if they matter:>
 
-\`\`\`bash
+```bash
 # Example: Node 20 via nvm, Python 3.12 via uv, etc.
-\`\`\`
+```
 
 ## Setup
 
 <One-time setup after clone: install deps, configure, apply any
 patches (feature-gate overrides, config stubs) with the exact command.>
 
-\`\`\`bash
+```bash
 <commands>
-\`\`\`
+```
 
 <Env vars - required vs optional, with defaults:>
 
-\`\`\`bash
+```bash
 export FOO_API_KEY=...   # required - get from <where>
 export BAR_MODE=dev      # optional - default is prod
-\`\`\`
+```
 
 ## Build
 
 <Skip if no separate build step. Otherwise the exact command:>
 
-\`\`\`bash
+```bash
 <command>
-\`\`\`
+```
 
 ## Run (agent path)
 
 <The section a future agent uses. If you built a driver/REPL/smoke
-script, document how to launch it and what it does. If a \`curl\`
+script, document how to launch it and what it does. If a `curl`
 one-liner suffices, that goes here.>
 
-\`\`\`bash
+```bash
 <launch-the-driver-or-smoke-script>
-\`\`\`
+```
 
 <For REPL-style drivers, show the tmux wrapping. Poll for a ready marker
 between send-keys and capture-pane - faster than a fixed sleep and fails
 loudly instead of capturing a half-rendered screen:>
 
-\`\`\`bash
+```bash
 tmux new-session -d -s app -x 200 -y 50
 tmux send-keys -t app '<launch command>' Enter
 timeout 30 bash -c 'until tmux capture-pane -t app -p | grep -q "<ready-marker>"; do sleep 0.2; done'
 tmux send-keys -t app '<first driver command>' Enter
 tmux capture-pane -t app -p
-\`\`\`
+```
 
 <Where artifacts land - absolute paths:>
 
-Screenshots -> \`/tmp/shots/\`. Logs -> \`/tmp/<app>.log\`.
+Screenshots -> `/tmp/shots/`. Logs -> `/tmp/<app>.log`.
 
 <If the driver has commands, a table:>
 
 | command | what it does |
 |---|---|
-| \`<cmd>\` | <description> |
+| `<cmd>` | <description> |
 
 ## Run (human path)
 
 <If meaningfully different from the agent path. Brief.>
 
-\`\`\`bash
+```bash
 <command>   # -> <what happens>. <how to stop>.
-\`\`\`
+```
 
 ## Test
 
-\`\`\`bash
+```bash
 <command>
-\`\`\`
+```
 
 <Expected result - "N suites pass", or specific known-flaky tests.>
 
@@ -129,14 +129,14 @@ workaround. Generic -> delete this section.>
 <---
 
 NOTES:
-- Replace <unit-name> in \`name:\` (becomes /run-<unit-name>, must match
-  the directory name) and \`description:\` (what Claude scans to decide
+- Replace <unit-name> in `name:` (becomes /run-<unit-name>, must match
+  the directory name) and `description:` (what Claude scans to decide
   whether to load this skill). Keep the description verbs - start, run,
   build, test, screenshot - they're what an asking agent types.
 - A driver script lives in this directory by default; reference it from
-  Run. A web app usually has no driver - the \`chromium-cli\` heredoc is
+  Run. A web app usually has no driver - the `chromium-cli` heredoc is
   the harness. If a driver grows into shared launch helpers or a real
   e2e harness, move it to scripts/ or e2e/ in the unit and update the
   paths here; the skill stays put.
 
-Delete everything from \`---\` above onwards before committing. --->
+Delete everything from `---` above onwards before committing. --->

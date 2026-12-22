@@ -8,4 +8,4 @@ ccVersion: 2.1.281
 variables:
   - TOOL_DESCRIPTION_BASH_SANDBOX_LOCAL_BINDING_BLOCKED_USER_SETTING_VAR_0
 -->
-If a command fails to bind or listen on a local port with "Operation not permitted" (EPERM), local port binding is off in this sandbox. Tell the user they can allow it with \`sandbox.network.allowLocalBinding: true\` in their settings (it applies without a restart)${TOOL_DESCRIPTION_BASH_SANDBOX_LOCAL_BINDING_BLOCKED_USER_SETTING_VAR_0}.
+If a command fails to bind or listen on a local port with "Operation not permitted" (EPERM), local port binding is off in this sandbox. Tell the user they can allow it with `sandbox.network.allowLocalBinding: true` in their settings (it applies without a restart)${TOOL_DESCRIPTION_BASH_SANDBOX_LOCAL_BINDING_BLOCKED_USER_SETTING_VAR_0}.

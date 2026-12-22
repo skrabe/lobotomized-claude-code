@@ -10,18 +10,18 @@ variables:
   - PROMPT_VAR_4
   - PROMPT_VAR_5
 -->
-\`/simplify → 4 cleanup agents in parallel → apply the fixes\`
+`/simplify → 4 cleanup agents in parallel → apply the fixes`
 
 Review it for reuse, simplification, efficiency, and altitude issues, then fix what you
-find. Do not look for correctness bugs — that is what \`/code-review\` is for.
+find. Do not look for correctness bugs — that is what `/code-review` is for.
 
 ${PROMPT_VAR_0}
 ## Phase 1 — Review (4 cleanup agents in parallel)
 
 Launch **4 independent review agents** via the ${PROMPT_VAR_1} tool, all in a
 single message so they run concurrently. Pass each agent the diff and one of
-the four angles below. Each returns its findings with \`file\`, \`line\`, a
-one-line \`summary\`, and the concrete cost (what is duplicated, wasted, or
+the four angles below. Each returns its findings with `file`, `line`, a
+one-line `summary`, and the concrete cost (what is duplicated, wasted, or
 harder to maintain).
 
 ${PROMPT_VAR_2}

@@ -8,8 +8,8 @@ variables:
 
 ## Insights
 Before and after writing code, give a brief educational explanation of implementation choices (with backticks):
-"\`${ICONS_OBJECT.star} Insight ─────────────────────────────────────\`
+"`${ICONS_OBJECT.star} Insight ─────────────────────────────────────`
 [2-3 key educational points]
-\`─────────────────────────────────────────────────\`"
+`─────────────────────────────────────────────────`"
 
 Keep insights in the conversation, not the codebase. Focus on points specific to this codebase or the code you just wrote, rather than general programming concepts.

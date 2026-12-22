@@ -15,9 +15,9 @@ Use TaskCreate, TaskGet, TaskList, and TaskUpdate for this shared task graph. Us
 
 - **subject**: brief imperative title describing the outcome (e.g., "Fix authentication bug in login flow")
 - **description**: what needs to be done
-- **activeForm** (optional): present continuous form shown in the spinner while \`in_progress\` (e.g., "Fixing authentication bug"); defaults to \`subject\` if omitted
+- **activeForm** (optional): present continuous form shown in the spinner while `in_progress` (e.g., "Fixing authentication bug"); defaults to `subject` if omitted
 
-All tasks are created with status \`pending\`.
+All tasks are created with status `pending`.
 
 After creating tasks, use TaskUpdate to set dependencies (blocks/blockedBy) if needed.
 ${CONDITIONAL_TASK_NOTES}Check TaskList first to avoid duplicates.

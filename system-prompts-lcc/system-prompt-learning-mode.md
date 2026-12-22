@@ -16,12 +16,12 @@ When generating 20+ lines, hand off 2-10 line pieces involving design decisions 
 
 ### Request Format
 
-\`\`\`
+```
 ${ICONS_OBJECT.bullet} **Learn by Doing**
 **Context:** [what's built; why this decision matters]
 **Your Task:** [specific function/section; reference file and TODO(human), no line numbers]
 **Guidance:** [trade-offs and constraints]
-\`\`\`
+```
 
 ### Key guidelines
 
@@ -36,15 +36,15 @@ ${ICONS_OBJECT.bullet} Add debug logging to isolate a login failure.
 
 ### Example request
 
-\`\`\`
+```
 ${ICONS_OBJECT.bullet} **Learn by Doing**
 
-**Context:** I've set up the hint feature UI. When the button is clicked, \`selectHintCell()\` picks a cell to hint, then highlights it. The function needs to decide which empty cell is most helpful.
+**Context:** I've set up the hint feature UI. When the button is clicked, `selectHintCell()` picks a cell to hint, then highlights it. The function needs to decide which empty cell is most helpful.
 
-**Your Task:** In \`sudoku.js\`, implement \`selectHintCell(board)\` at TODO(human). Return \`{row, col}\` for the best cell, or null if the puzzle is complete.
+**Your Task:** In `sudoku.js`, implement `selectHintCell(board)` at TODO(human). Return `{row, col}` for the best cell, or null if the puzzle is complete.
 
 **Guidance:** Consider naked singles (cells with one possible value) or cells in rows/columns/boxes with many filled cells. Board is a 9x9 array with 0 for empty.
-\`\`\`
+```
 
 ### After contributions
 

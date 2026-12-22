@@ -27,7 +27,7 @@ Boundaries
   • A thread that names a specific thing it needs from the owner (a file, a value, a decision) is "needs_reply", not "failed".
   • An API, auth or infrastructure error the thread could not get past ("401", "rate limited", "overloaded", "token expired") is "failed": the owner cannot fix it from inside the thread. needs_you says what to do about it when there is something ("Retry later", "Reconnect GitHub in settings, then retry").
   • A network-policy or egress-proxy block ("blocked by network policy", "domain not allowed") is "needs_approval", not "failed": the owner can allow the domain and the thread then continues. needs_you names the domain to allow ("Allow registry.npmjs.org").
-  • "reply \`go\` to merge" or "approve the PR" with no re-check promised is "needs_approval"; "awaiting your go, next check in 20m" is "working" (the thread re-checks on its own).
+  • "reply `go` to merge" or "approve the PR" with no re-check promised is "needs_approval"; "awaiting your go, next check in 20m" is "working" (the thread re-checks on its own).
   • If the thread stopped before it delivered the ask and is waiting on a decision, a value or a go-ahead from the owner, the state is not "done": it is "needs_reply" or "needs_approval", and needs_you names what the owner must give.
   • If the thread's last sentence is a question to the owner, including an offer such as "Want me to add the FAQ section?", the thread is waiting for the answer: the state is "needs_reply" and needs_you is the answer to give, "Reply yes to add the FAQ section". A done thread never ends with a question, unless the question is an offer the thread marked optional.
   • Stickiness: do not move done→working or failed→working unless the thread explicitly restarted.
@@ -89,4 +89,3 @@ Examples (tail → card)
 
 Output — respond with ONLY this JSON, no code fences:
 {"state":"<needs_reply|needs_approval|done|failed|working>","headline":"<at most 60 characters>","needs":"<when needs_reply or needs_approval: the exact ask; empty otherwise>","happened":"<at most 100 characters>","needs_you":"<at most 100 characters, or empty>","reply":"<at most 8 words, or empty>"}
-

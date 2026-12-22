@@ -15,4 +15,4 @@ Run a script that orchestrates many subagents in the background. You get a task 
 
 ${WORKFLOW_OPT_IN_GUIDANCE_FN(SYSTEM_MESSAGE_PHRASE)}
 
-Pass the script inline via \`script\` (plain JavaScript, starting with a pure-literal \`export const meta = {...}\`); do not also set the tool's \`name\` input, which selects a saved workflow.
+Pass the script inline via `script` (plain JavaScript, starting with a pure-literal `export const meta = {...}`); do not also set the tool's `name` input, which selects a saved workflow.

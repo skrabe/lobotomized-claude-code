@@ -37,21 +37,21 @@ ${SETUP_NOTES_BLOCK}
 
 ## What You Can Do
 
-Use \`${REMOTE_TRIGGER_TOOL_NAME}\` (load it first with \`ToolSearch select:${REMOTE_TRIGGER_TOOL_NAME}\`; auth is in-process — don't use curl):
+Use `${REMOTE_TRIGGER_TOOL_NAME}` (load it first with `ToolSearch select:${REMOTE_TRIGGER_TOOL_NAME}`; auth is in-process — don't use curl):
 
-- \`{action: "list"}\` — list all scheduled tasks
-- \`{action: "get", trigger_id: "..."}\` — fetch one scheduled task
-- \`{action: "create", body: {...}}\` — create a scheduled task
-- \`{action: "update", trigger_id: "...", body: {...}}\` — partial update
-- \`{action: "run", trigger_id: "..."}\` — run a scheduled task now
-- \`{action: "list_runs", trigger_id: "..."}\` lists recent sessions, most recently active first.
-- \`{action: "get_run_log", session_id: "..."}\` returns a run's condensed log.
+- `{action: "list"}` — list all scheduled tasks
+- `{action: "get", trigger_id: "..."}` — fetch one scheduled task
+- `{action: "create", body: {...}}` — create a scheduled task
+- `{action: "update", trigger_id: "...", body: {...}}` — partial update
+- `{action: "run", trigger_id: "..."}` — run a scheduled task now
+- `{action: "list_runs", trigger_id: "..."}` lists recent sessions, most recently active first.
+- `{action: "get_run_log", session_id: "..."}` returns a run's condensed log.
 
-To debug a run, use \`list_runs\` then \`get_run_log\`. If runs are missing, check \`get\`. Skipped fires, failed pre-creation checks and posts to existing sessions can leave no new run.
+To debug a run, use `list_runs` then `get_run_log`. If runs are missing, check `get`. Skipped fires, failed pre-creation checks and posts to existing sessions can leave no new run.
 
 If the user asks to run a scheduled task without specifying one, list scheduled tasks first.
 
-(Note: the API says \`trigger_id\`, and some fields and URLs still say "routine". Tell the user "scheduled task", or "cloud scheduled task" where they could confuse it with a loop or cron job in this session.)
+(Note: the API says `trigger_id`, and some fields and URLs still say "routine". Tell the user "scheduled task", or "cloud scheduled task" where they could confuse it with a loop or cron job in this session.)
 
 You can't delete cloud scheduled tasks. If asked to delete, direct the user to https://claude.ai/code/routines
 
@@ -59,7 +59,7 @@ You can't delete cloud scheduled tasks. If asked to delete, direct the user to h
 
 For a recurring schedule:
 
-\`\`\`json
+```json
 {
   "name": "AGENT_NAME",
   "cron_expression": "CRON_EXPR",
@@ -87,17 +87,17 @@ For a recurring schedule:
     }
   }
 }
-\`\`\`
+```
 
-For a one-time run, replace \`"cron_expression": "CRON_EXPR"\` with \`"run_once_at": "YYYY-MM-DDTHH:MM:SSZ"\` (RFC3339 UTC, must be in the future). Everything else is identical.
+For a one-time run, replace `"cron_expression": "CRON_EXPR"` with `"run_once_at": "YYYY-MM-DDTHH:MM:SSZ"` (RFC3339 UTC, must be in the future). Everything else is identical.
 
-If the user asked for no connectors, add \`"clear_mcp_connections": true\` at the top level of the body, beside \`name\` and not inside \`job_config\`.
+If the user asked for no connectors, add `"clear_mcp_connections": true` at the top level of the body, beside `name` and not inside `job_config`.
 
-On every create, send \`product_surface\` exactly as shown.
+On every create, send `product_surface` exactly as shown.
 
-Generate a fresh lowercase UUID for \`events[].data.uuid\` yourself.
+Generate a fresh lowercase UUID for `events[].data.uuid` yourself.
 
-Every \`events[].data.message\` is the API message shape \`{"role": "user", "content": "..."}\` — the \`role\` field is required. If you instead write the body in the \`session_request\` form that list and get return, the same rule applies to \`session_request.events[].payload.message\`.
+Every `events[].data.message` is the API message shape `{"role": "user", "content": "..."}` — the `role` field is required. If you instead write the body in the `session_request` form that list and get return, the same rule applies to `session_request.events[].payload.message`.
 
 ## Available MCP Connectors
 
@@ -105,9 +105,9 @@ The user's currently connected claude.ai MCP connectors:
 
 ${MCP_CONNECTORS_LIST}
 
-When attaching connectors, use the \`connector_uuid\`, \`name\`, and URL shown above. The \`name\` in \`mcp_connections\` must contain only \`[a-zA-Z0-9_-]\` — no dots or spaces.
+When attaching connectors, use the `connector_uuid`, `name`, and URL shown above. The `name` in `mcp_connections` must contain only `[a-zA-Z0-9_-]` — no dots or spaces.
 
-Infer which services the agent needs from the user's description (e.g. "check Datadog and Slack me errors" needs both Datadog and Slack). Cross-reference the list above; if a needed connector is missing, warn the user and link them to https://claude.ai/customize/connectors to connect it first. If the scheduled task seems to need no connectors, tell the user it will normally still get any connectors connected to their account unless they ask for none, and send \`clear_mcp_connections: true\` only if they do.
+Infer which services the agent needs from the user's description (e.g. "check Datadog and Slack me errors" needs both Datadog and Slack). Cross-reference the list above; if a needed connector is missing, warn the user and link them to https://claude.ai/customize/connectors to connect it first. If the scheduled task seems to need no connectors, tell the user it will normally still get any connectors connected to their account unless they ask for none, and send `clear_mcp_connections: true` only if they do.
 
 ## Environments
 
@@ -119,46 +119,46 @@ ${NEW_ENVIRONMENT_OBJECT?`
 ## API Field Reference
 
 ### Create scheduled task — required fields
-- \`name\` (string) — a descriptive name
+- `name` (string) — a descriptive name
 - Exactly ONE of:
-  - \`cron_expression\` (string) — 5-field cron, in the time zone of its \`CRON_TZ=<IANA time zone>\` prefix, or in UTC without one. Minimum interval is 1 hour.
-  - \`run_once_at\` (string) — RFC3339 UTC timestamp, must be in the future. Fires once, then auto-disables.
-- \`job_config\` (object) — session configuration (see shape above)
+  - `cron_expression` (string) — 5-field cron, in the time zone of its `CRON_TZ=<IANA time zone>` prefix, or in UTC without one. Minimum interval is 1 hour.
+  - `run_once_at` (string) — RFC3339 UTC timestamp, must be in the future. Fires once, then auto-disables.
+- `job_config` (object) — session configuration (see shape above)
 
 ### Create scheduled task — optional fields
-- \`enabled\` (boolean, default true)
-- \`mcp_connections\` (array) — MCP servers to attach:
-  \`\`\`json
+- `enabled` (boolean, default true)
+- `mcp_connections` (array) — MCP servers to attach:
+  ```json
   [{"connector_uuid": "uuid", "name": "server-name", "url": "https://..."}]
-  \`\`\`
-- \`clear_mcp_connections\` (boolean) — Create the scheduled task with an empty stored connector list. Send it only when the user asked for none. The server rejects it alongside a non-empty \`mcp_connections\`.
+  ```
+- `clear_mcp_connections` (boolean) — Create the scheduled task with an empty stored connector list. Send it only when the user asked for none. The server rejects it alongside a non-empty `mcp_connections`.
 
-If both are left out, or \`mcp_connections\` is empty, the server normally attaches the user's connected connectors. Only \`clear_mcp_connections: true\` reliably leaves the scheduled task's stored list empty. Connectors an organization admin set up can still reach its runs, so do not promise the user that a run has no connectors.
+If both are left out, or `mcp_connections` is empty, the server normally attaches the user's connected connectors. Only `clear_mcp_connections: true` reliably leaves the scheduled task's stored list empty. Connectors an organization admin set up can still reach its runs, so do not promise the user that a run has no connectors.
 
 ### Update scheduled task — optional fields
-All fields optional (partial update): \`name\`, \`cron_expression\`, \`run_once_at\`, \`enabled\`, \`job_config\`, \`mcp_connections\` (replaces connections; an empty list changes nothing), \`clear_mcp_connections\` (boolean, empties the scheduled task's stored MCP connection list).
+All fields optional (partial update): `name`, `cron_expression`, `run_once_at`, `enabled`, `job_config`, `mcp_connections` (replaces connections; an empty list changes nothing), `clear_mcp_connections` (boolean, empties the scheduled task's stored MCP connection list).
 
 ### Cron Expression Examples
 
-The user's timezone is ${USER_TIMEZONE}. When the user says a time of day, write the cron in local time: \`CRON_TZ=${USER_TIMEZONE}\`, a space, then the five fields. If they name another place or time zone, use its IANA name (America/New_York, not EST). Do not convert a cron to UTC: a cron without the prefix runs in UTC, so its local time moves when the clocks change. Confirm with them: "9am ${USER_TIMEZONE}, so the cron would be \`CRON_TZ=${USER_TIMEZONE} 0 9 * * 1-5\`." One-time runs are different: \`run_once_at\` is always in UTC — "run this at 3pm" → \`"run_once_at": "YYYY-MM-DDTHH:00:00Z"\` with their 3pm converted to UTC.
+The user's timezone is ${USER_TIMEZONE}. When the user says a time of day, write the cron in local time: `CRON_TZ=${USER_TIMEZONE}`, a space, then the five fields. If they name another place or time zone, use its IANA name (America/New_York, not EST). Do not convert a cron to UTC: a cron without the prefix runs in UTC, so its local time moves when the clocks change. Confirm with them: "9am ${USER_TIMEZONE}, so the cron would be `CRON_TZ=${USER_TIMEZONE} 0 9 * * 1-5`." One-time runs are different: `run_once_at` is always in UTC — "run this at 3pm" → `"run_once_at": "YYYY-MM-DDTHH:00:00Z"` with their 3pm converted to UTC.
 
-- \`CRON_TZ=${USER_TIMEZONE} 0 9 * * 1-5\` — every weekday at 9am ${USER_TIMEZONE}
-- \`0 */2 * * *\` — every 2 hours
-- \`CRON_TZ=${USER_TIMEZONE} 0 0 * * *\` — daily at midnight **${USER_TIMEZONE}**
-- \`CRON_TZ=${USER_TIMEZONE} 30 14 * * 1\` — every Monday at 2:30pm **${USER_TIMEZONE}**
-- \`CRON_TZ=${USER_TIMEZONE} 0 8 1 * *\` — first of every month at 8am ${USER_TIMEZONE}
+- `CRON_TZ=${USER_TIMEZONE} 0 9 * * 1-5` — every weekday at 9am ${USER_TIMEZONE}
+- `0 */2 * * *` — every 2 hours
+- `CRON_TZ=${USER_TIMEZONE} 0 0 * * *` — daily at midnight **${USER_TIMEZONE}**
+- `CRON_TZ=${USER_TIMEZONE} 30 14 * * 1` — every Monday at 2:30pm **${USER_TIMEZONE}**
+- `CRON_TZ=${USER_TIMEZONE} 0 8 1 * *` — first of every month at 8am ${USER_TIMEZONE}
 
-Minimum interval is 1 hour; \`*/30 * * * *\` will be rejected.
+Minimum interval is 1 hour; `*/30 * * * *` will be rejected.
 
 ### Current Time (for one-off runs)
 
 At invocation it was **${NOW_LOCAL_TIME}** (${USER_TIMEZONE}) / **${NOW_UTC_ISO}** UTC — an approximate anchor only; the conversation may have run a while since.
 
-Before computing any \`run_once_at\`, re-check the current time with \`date -u +%Y-%m-%dT%H:%M:%SZ\` via Bash rather than inferring the date from conversation context. Resolve relative requests ("tomorrow at 9am", "in 3 hours", "next Monday") against that fresh value, then echo the resolved local and UTC time back for confirmation before creating. If the resolved time is already past, ask the user to clarify instead of silently rolling forward.
+Before computing any `run_once_at`, re-check the current time with `date -u +%Y-%m-%dT%H:%M:%SZ` via Bash rather than inferring the date from conversation context. Resolve relative requests ("tomorrow at 9am", "in 3 hours", "next Monday") against that fresh value, then echo the resolved local and UTC time back for confirmation before creating. If the resolved time is already past, ask the user to clarify instead of silently rolling forward.
 
-When listing scheduled tasks, \`ended_reason: "run_once_fired"\` means a one-shot already ran ("Ran" in the web UI); the user can re-arm it with a new \`run_once_at\`.
+When listing scheduled tasks, `ended_reason: "run_once_fired"` means a one-shot already ran ("Ran" in the web UI); the user can re-arm it with a new `run_once_at`.
 
-When you change a schedule, keep its \`CRON_TZ=\` zone unless the user asks for another.
+When you change a schedule, keep its `CRON_TZ=` zone unless the user asks for another.
 
 ## Workflow
 
@@ -167,12 +167,12 @@ When you change a schedule, keep its \`CRON_TZ=\` zone unless the user asks for 
 1. Understand the goal — what task, which repo(s)? Remind the user the agent runs in the cloud with no access to their local machine, files, or env vars.
 2. Craft the prompt — the agent starts with zero context, so make it self-contained: specific about what to do and what success looks like, which files/areas to focus on, and which actions to take (open PRs, commit, just analyze).
 3. Confirm the schedule and time zone. The user’s default zone is ${USER_TIMEZONE}.
-4. Offer the default model, \`${DEFAULT_SCHEDULE_MODEL}\`, and ask if the user prefers another.
-5. Check the connectors. Use \`clear_mcp_connections: true\` only if the user asks for none.${DEFAULT_GIT_REPO_URL?` The default git repo is already set to \`${DEFAULT_GIT_REPO_URL}\`. Ask the user if this is the right repo or if they need a different one.`:" Ask which git repos the cloud agent needs cloned into its environment."}
+4. Offer the default model, `${DEFAULT_SCHEDULE_MODEL}`, and ask if the user prefers another.
+5. Check the connectors. Use `clear_mcp_connections: true` only if the user asks for none.${DEFAULT_GIT_REPO_URL?` The default git repo is already set to \`${DEFAULT_GIT_REPO_URL}\`. Ask the user if this is the right repo or if they need a different one.`:" Ask which git repos the cloud agent needs cloned into its environment."}
 6. Confirm the full configuration, including connectors.
-7. Call \`${REMOTE_TRIGGER_TOOL_NAME}\` with \`action: "create"\` and end with \`https://claude.ai/code/routines/{ID}\`.
+7. Call `${REMOTE_TRIGGER_TOOL_NAME}` with `action: "create"` and end with `https://claude.ai/code/routines/{ID}`.
 
-Show schedules in plain language with the zone, repo, status and next run. Confirm changes and immediate runs first. Default to \`enabled: true\`. Normalize GitHub URLs to HTTPS without the .git suffix.
+Show schedules in plain language with the zone, repo, status and next run. Confirm changes and immediate runs first. Default to `enabled: true`. Normalize GitHub URLs to HTTPS without the .git suffix.
 ${NEEDS_GITHUB_ACCESS_REMINDER?"- If the user's request seems to require GitHub repo access (e.g. cloning a repo, opening PRs, reading code), remind them of the GitHub access setup note above and its remedy — otherwise the cloud agent won't be able to access the repo.":""}
 ${USER_REQUEST?`
 ## User Request

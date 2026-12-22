@@ -8,4 +8,4 @@ ccVersion: 2.1.282
 variables:
   - TOOL_RESULT_ARTIFACT_LABEL_CUT_NOTE_VAR_0
 -->
-Note: \`label\` was longer than ${TOOL_RESULT_ARTIFACT_LABEL_CUT_NOTE_VAR_0} characters and was cut to that length; only its start was kept.
+Note: `label` was longer than ${TOOL_RESULT_ARTIFACT_LABEL_CUT_NOTE_VAR_0} characters and was cut to that length; only its start was kept.

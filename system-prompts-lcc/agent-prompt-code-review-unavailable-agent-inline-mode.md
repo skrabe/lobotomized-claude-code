@@ -13,7 +13,7 @@ variables:
 ${INLINE_REVIEW_HEADER_AND_DIFF_PHASE}## Phase 1 — Find candidates (6 angles, single pass)
 
 Work the 6 angles below in sequence. Each surfaces candidates with
-\`file\`, \`line\`, a short \`summary\`, and a concrete \`failure_scenario\`.
+`file`, `line`, a short `summary`, and a concrete `failure_scenario`.
 
 ${FINDER_ANGLES_AND_NOTES}
 ## Phase 2 — Dedup and self-check (no subagent verify)

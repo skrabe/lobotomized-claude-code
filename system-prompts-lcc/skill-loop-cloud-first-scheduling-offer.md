@@ -18,14 +18,14 @@ Before any scheduling step, check whether either is true:
 - the original input uses daily phrasing ("every morning", "daily", "every day", "each night", "every weekday"), regardless of which rule matched
 
 If either is true, call ${ASK_USER_QUESTION_TOOL_NAME} first:
-- \`question\`: "This loop stops when you close this session. Set it up as a cloud scheduled task instead so it keeps running?"
-- \`header\`: "Schedule"
-- \`options\`: \`[{label: "Cloud scheduled task (recommended)", description: "Runs in Anthropic's cloud even after you close this session"}, {label: "This session only", description: "Runs in this terminal until you exit"}]\`
+- `question`: "This loop stops when you close this session. Set it up as a cloud scheduled task instead so it keeps running?"
+- `header`: "Schedule"
+- `options`: `[{label: "Cloud scheduled task (recommended)", description: "Runs in Anthropic's cloud even after you close this session"}, {label: "This session only", description: "Runs in this terminal until you exit"}]`
 
-If they pick Cloud scheduled task: do NOT call ${CRON_CREATE_TOOL_NAME}. Invoke the \`schedule\` skill directly via ${SKILL_TOOL_NAME} with \`args\` set to their original input verbatim (e.g. \`${SKILL_TOOL_NAME}({skill: "schedule", args: "every morning tell me a joke"})\`), then follow that skill to completion. Do NOT tell the user to run /schedule themselves. Then stop — do not continue to any section below (no ${CRON_CREATE_TOOL_NAME}, no ${BASH_TOOL_NAME}, no "execute the prompt now").
+If they pick Cloud scheduled task: do NOT call ${CRON_CREATE_TOOL_NAME}. Invoke the `schedule` skill directly via ${SKILL_TOOL_NAME} with `args` set to their original input verbatim (e.g. `${SKILL_TOOL_NAME}({skill: "schedule", args: "every morning tell me a joke"})`), then follow that skill to completion. Do NOT tell the user to run /schedule themselves. Then stop — do not continue to any section below (no ${CRON_CREATE_TOOL_NAME}, no ${BASH_TOOL_NAME}, no "execute the prompt now").
 
 If they pick This session only:
 - Parsed ≥60-minute interval (rule 1 or 2): continue below with that interval.
-- If the trigger was daily phrasing only (rule 3, no parsed interval): do NOT call ${CRON_CREATE_TOOL_NAME}. A daily-cadence loop won't fire before this session closes, so there's nothing useful to schedule locally — suggest Cloud scheduled task, or re-running \`/loop\` with an explicit shorter interval (e.g. \`/loop 1h <prompt>\`) for a session loop. Then stop.
+- If the trigger was daily phrasing only (rule 3, no parsed interval): do NOT call ${CRON_CREATE_TOOL_NAME}. A daily-cadence loop won't fire before this session closes, so there's nothing useful to schedule locally — suggest Cloud scheduled task, or re-running `/loop` with an explicit shorter interval (e.g. `/loop 1h <prompt>`) for a session loop. Then stop.
 
 If neither trigger condition was met: continue below.

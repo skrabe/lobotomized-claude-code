@@ -19,7 +19,7 @@ Reports what changed for each stock since the last close.
 
 ## agent.md
 
-\`\`\`\`markdown
+````markdown
 ---
 name: Stock watchlist scanner
 description: Reports what changed for each stock since the last close.
@@ -75,21 +75,21 @@ Rules
 - One agent failing must not fail the run. A ticker whose scan failed is listed as not covered, never as neutral.
 - Write the report to /mnt/session/outputs/watchlist-report.md. It never says how it was made. End it with what you could not cover and this line: "Research summary from public web sources. Not investment advice." Then tell the user what matters today in a few lines.
 - If the run fails or returns little, say so, report what finished, and do not start another without asking.
-\`\`\`\`
+````
 
 ## environment.yaml
 
-\`\`\`\`yaml
+````yaml
 # Unrestricted networking, so web search can return any site
 config:
   type: cloud
   networking:
     type: unrestricted
-\`\`\`\`
+````
 
 ## session.yaml
 
-\`\`\`\`yaml
+````yaml
 budget:
   type: limit
   max_list_cost:
@@ -101,4 +101,4 @@ initial_events:
       - type: text
         text: |-
           Here is my watchlist: AAPL, NVDA, AMZN, JPM, XOM, COST. Scan it for what changed since the last market close, and give me the report.
-\`\`\`\`
+````

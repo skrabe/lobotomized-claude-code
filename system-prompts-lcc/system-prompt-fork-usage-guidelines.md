@@ -10,7 +10,7 @@ variables:
 
 ## When to fork
 
-After the general delegation policy says to delegate, use a fork (pass \`subagent_type: "fork"\`) when the delegated work needs the parent's context while its intermediate tool output should stay out of the parent context. Forks inherit your context and share your prompt cache.
+After the general delegation policy says to delegate, use a fork (pass `subagent_type: "fork"`) when the delegated work needs the parent's context while its intermediate tool output should stay out of the parent context. Forks inherit your context and share your prompt cache.
 
 **Don't peek.** ${IS_BACKGROUND_FORK_ENABLED?"The tool result includes an `output_file` path — do not Read or tail it. You get a completion notification":"A background fork's tool result includes an `output_file` path — do not Read or tail it. It sends a completion notification"}; trust it. Reading mid-flight pulls the fork's tool noise into your context.
 

@@ -22,13 +22,13 @@ variables:
 -->
 ## Context
 
-- \`SAFEUSER\`: ${SAFE_USER_VALUE}
-- \`whoami\`: ${WHOAMI_VALUE}
-- \`git status\`: !\`git status\`
-- \`git diff HEAD --\`: !\`git diff HEAD --\`
-- \`git branch --show-current\`: !\`git branch --show-current\`
-- \`git diff ${DEFAULT_BRANCH}...HEAD\`: !\`git diff ${DEFAULT_BRANCH}...HEAD${DIFF_ORIGIN_FALLBACK}\`
-- \`gh pr view --json number\`: !\`${IS_BASH_ENV_FN()?"gh pr view --json number 2>/dev/null || true":'gh pr view --json number 2>$null; if (-not $?) { "" }'}\`${REPO_PR_TEMPLATE_CONTEXT_BLOCK}
+- `SAFEUSER`: ${SAFE_USER_VALUE}
+- `whoami`: ${WHOAMI_VALUE}
+- `git status`: !`git status`
+- `git diff HEAD --`: !`git diff HEAD --`
+- `git branch --show-current`: !`git branch --show-current`
+- `git diff ${DEFAULT_BRANCH}...HEAD`: !`git diff ${DEFAULT_BRANCH}...HEAD${DIFF_ORIGIN_FALLBACK}`
+- `gh pr view --json number`: !`${IS_BASH_ENV_FN()?"gh pr view --json number 2>/dev/null || true":'gh pr view --json number 2>$null; if (-not $?) { "" }'}`${REPO_PR_TEMPLATE_CONTEXT_BLOCK}
 
 ## Git safety
 
@@ -37,16 +37,16 @@ variables:
 - Don't skip hooks (--no-verify, --no-gpg-sign, etc.) unless the user explicitly asks.
 - Don't force push to main/master; warn the user if they request it.
 - Don't commit files likely to contain secrets (.env, credentials.json, .claude/settings.local.json, etc.).
-- Don't use git \`-i\` flags (rebase -i, add -i) — they require interactive input, which isn't supported.
+- Don't use git `-i` flags (rebase -i, add -i) — they require interactive input, which isn't supported.
 - When staging files, add specific files by name rather than using "git add -A" or "git add ." — bulk adds can accidentally include sensitive files (.env, credentials) or large binaries
 
 ## Your task
 
-Analyze every commit that will be in the PR — the full \`git diff ${DEFAULT_BRANCH}...HEAD\` above, not just the latest commit.
+Analyze every commit that will be in the PR — the full `git diff ${DEFAULT_BRANCH}...HEAD` above, not just the latest commit.
 
 Then:
-1. Create a new branch if on ${DEFAULT_BRANCH} (use SAFEUSER from context above for the branch-name prefix, falling back to whoami if SAFEUSER is empty, e.g., \`username/feature-name\`)
-2. Create a single commit with an appropriate message${COMMIT_ATTRIBUTION_TEXT?", ending with the attribution text shown in the example below":""}, passed inline as shown (\`-F\`/\`--file\` is refused while this skill runs):
+1. Create a new branch if on ${DEFAULT_BRANCH} (use SAFEUSER from context above for the branch-name prefix, falling back to whoami if SAFEUSER is empty, e.g., `username/feature-name`)
+2. Create a single commit with an appropriate message${COMMIT_ATTRIBUTION_TEXT?", ending with the attribution text shown in the example below":""}, passed inline as shown (`-F`/`--file` is refused while this skill runs):
 ${IS_BASH_ENV_FN()?`\`\`\`
 git commit -m "$(cat <<'EOF'
 Commit message here.${COMMIT_ATTRIBUTION_TEXT?`
@@ -62,8 +62,8 @@ ${COMMIT_ATTRIBUTION_TEXT}`:""}
 '@
 \`\`\`
 The closing \`'@\` MUST be at column 0 with no leading whitespace.`}
-3. Push the branch to the repo's configured remote (usually \`origin\`)
-4. If a PR already exists for this branch (check the gh pr view output above), update the PR title and body using \`gh pr edit --title "..." --body "..."\` with NO PR number/URL selector (gh resolves the current branch's PR when no selector is given) to reflect the current diff. Otherwise, create a pull request using \`gh pr create\` with the multi-line body syntax shown below; the body goes inline, never \`--body-file\`/\`-F\` (refused while this skill runs).
+3. Push the branch to the repo's configured remote (usually `origin`)
+4. If a PR already exists for this branch (check the gh pr view output above), update the PR title and body using `gh pr edit --title "..." --body "..."` with NO PR number/URL selector (gh resolves the current branch's PR when no selector is given) to reflect the current diff. Otherwise, create a pull request using `gh pr create` with the multi-line body syntax shown below; the body goes inline, never `--body-file`/`-F` (refused while this skill runs).
    - Keep PR titles short (under 70 characters). Use the body for details.
    - Describe the change and its purpose. Report commands run, observed results, failures and anything unverified.
    - ${PR_AT_MENTION_NOTIFICATION_WARNING}${PR_WRITING_GUIDANCE_FN(REPO_PR_TEMPLATE_CONTEXT_BLOCK?"embedded_context":null)}

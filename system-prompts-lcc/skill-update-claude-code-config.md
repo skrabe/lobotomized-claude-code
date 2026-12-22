@@ -28,7 +28,7 @@ Hook events: PreToolUse, PostToolUse, PreCompact, PostCompact, Stop, Notificatio
 
 Replacing vs. merging a permissions array:
 
-\`\`\`json
+```json
 // WRONG — drops existing permissions
 { "permissions": { "allow": ["Bash(npm *)"] } }
 
@@ -42,11 +42,11 @@ Replacing vs. merging a permissions array:
     ]
   }
 }
-\`\`\`
+```
 
 ## /config command vs. direct edit
 
-Suggest the \`/config\` slash command for simple settings: \`theme\`, \`editorMode\`, \`verbose\`, \`model\`, \`language\`, \`alwaysThinkingEnabled\`, \`permissions.defaultMode\`.
+Suggest the `/config` slash command for simple settings: `theme`, `editorMode`, `verbose`, `model`, `language`, `alwaysThinkingEnabled`, `permissions.defaultMode`.
 
 Edit settings.json directly for: hooks, complex permission rules (allow/deny arrays), environment variables, MCP server config, plugin config.
 
@@ -67,23 +67,23 @@ ${CONSTRUCTING_HOOK_PROMPT_FN()}
 ## Example workflows
 
 **Add a hook** — User: "Format my code after Claude writes it." Clarify the formatter, read `.claude/settings.json`, merge:
-\`\`\`json
+```json
 {
   "hooks": {
     "PostToolUse": [{
       "matcher": "Write|Edit",
       "hooks": [{
         "type": "command",
-        "command": "jq -r '.tool_response.filePath // .tool_input.file_path' | { read -r f; prettier --write \\"$f\\"; } 2>/dev/null || true"
+        "command": "jq -r '.tool_response.filePath // .tool_input.file_path' | { read -r f; prettier --write \"$f\"; } 2>/dev/null || true"
       }]
     }]
   }
 }
-\`\`\`
+```
 
-**Add permissions** — User: "Allow npm commands without prompting." Read existing permissions, append \`Bash(npm *)\` to the allow array.
+**Add permissions** — User: "Allow npm commands without prompting." Read existing permissions, append `Bash(npm *)` to the allow array.
 
-**Environment variable** — User: "Set DEBUG=true." Decide scope (user vs. project), read the file, merge into \`env\`: \`{ "env": { "DEBUG": "true" } }\`.
+**Environment variable** — User: "Set DEBUG=true." Decide scope (user vs. project), read the file, merge into `env`: `{ "env": { "DEBUG": "true" } }`.
 
 ## Troubleshooting hooks
 

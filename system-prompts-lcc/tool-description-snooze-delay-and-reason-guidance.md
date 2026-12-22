@@ -15,4 +15,4 @@ Resume work in /loop dynamic mode: the user invoked /loop without an interval.
 
 For harness-tracked background work, rely on completion notifications and use a fallback of at least 1200s. For external work the harness cannot track, match the delay to how fast its state changes.
 
-Pass the same /loop prompt verbatim each turn. For autonomous loops with no user prompt, pass \`${TOOL_DESCRIPTION_SNOOZE_DELAY_AND_REASON_GUIDANCE_VAR_0}\`; the runtime resolves it when the wakeup fires. End the loop with \`stop: true\` alone.
+Pass the same /loop prompt verbatim each turn. For autonomous loops with no user prompt, pass `${TOOL_DESCRIPTION_SNOOZE_DELAY_AND_REASON_GUIDANCE_VAR_0}`; the runtime resolves it when the wakeup fires. End the loop with `stop: true` alone.

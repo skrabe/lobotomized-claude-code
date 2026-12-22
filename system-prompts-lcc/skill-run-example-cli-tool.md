@@ -11,8 +11,8 @@ CLIs usually have no background process, ports, or lifecycle. The skill covers *
 
 ## What matters
 
-- **How to get the binary on \`PATH\`.** Installed globally? Run via
-  \`npx\`/\`uv run\`? Built to \`./target/release/foo\`? Be explicit.
+- **How to get the binary on `PATH`.** Installed globally? Run via
+  `npx`/`uv run`? Built to `./target/release/foo`? Be explicit.
 - **Two or three example invocations** covering the main use cases, with expected output so a reader can tell it worked.
 - **Exit codes** if they're meaningful (e.g. linter returns 1 on findings).
 - **Stdin behavior** if the tool reads from stdin.
@@ -26,45 +26,45 @@ CLIs usually have no background process, ports, or lifecycle. The skill covers *
 >
 > ## Setup
 >
-> \`\`\`bash
+> ```bash
 > pip install -e .
-> \`\`\`
+> ```
 >
-> This puts \`mytool\` on PATH. Verify:
+> This puts `mytool` on PATH. Verify:
 >
-> \`\`\`bash
+> ```bash
 > mytool --version
 > # -> mytool 0.3.1
-> \`\`\`
+> ```
 >
 > ## Run
 >
 > Process a single file:
 >
-> \`\`\`bash
+> ```bash
 > mytool process input.json
 > # -> Processed 42 records, wrote output.json
-> \`\`\`
+> ```
 >
 > Read from stdin, write to stdout:
 >
-> \`\`\`bash
+> ```bash
 > cat input.json | mytool process -
-> \`\`\`
+> ```
 >
 > Lint a directory (exits non-zero on problems):
 >
-> \`\`\`bash
+> ```bash
 > mytool lint ./src
 > echo $?  # 0 if clean, 1 if issues found
-> \`\`\`
+> ```
 >
 > ## Test
 >
-> \`\`\`bash
+> ```bash
 > pytest
-> \`\`\`
+> ```
 
 ## Keep it short
 
-A CLI run skill can be compact - \`--help\` covers the full flag list. Show enough that an agent can build it, confirm it works, and run the tests.
+A CLI run skill can be compact - `--help` covers the full flag list. Show enough that an agent can build it, confirm it works, and run the tests.

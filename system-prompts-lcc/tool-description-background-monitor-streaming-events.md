@@ -38,7 +38,7 @@ The watch ends when the script exits.${CAN_YIELD?` ${MONITOR_TOOL_NAME} tells yo
   # One event per finished CI check, then exit
   prev=""
   while true; do
-    s=$(gh pr checks 123 --json name,bucket --jq '.[] | "\\(.name): \\(.bucket)"' | sort)
+    s=$(gh pr checks 123 --json name,bucket --jq '.[] | "\(.name): \(.bucket)"' | sort)
     cur=$(grep -v ': pending$' <<<"$s")
     comm -13 <(echo "$prev") <(echo "$cur")
     prev=$cur
@@ -46,13 +46,13 @@ The watch ends when the script exits.${CAN_YIELD?` ${MONITOR_TOOL_NAME} tells yo
     sleep 30
   done
 
-For a single notification, don't use a command that never exits: the monitor stays armed after the event, so ${SINGLE_NOTIFICATION_COMMAND_NOTE}. \`tail -f log | grep -m 1 ...\` has the same problem once the log goes quiet.
+For a single notification, don't use a command that never exits: the monitor stays armed after the event, so ${SINGLE_NOTIFICATION_COMMAND_NOTE}. `tail -f log | grep -m 1 ...` has the same problem once the log goes quiet.
 
-- Every stage of a pipe must flush per line (\`grep --line-buffered\`, \`awk\` with \`fflush()\`); \`head\` can't.
-- In a poll loop, keep one failed request from ending the script (\`|| true\`). Poll remote APIs every 30 seconds or more, local checks every 0.5 to 1.
-- Only stdout notifies. Add \`2>&1\` for a command you run directly.
-- Match every way the job can end, not only success: a filter for the success line stays silent through a crash, and silence looks like "still running". Example: \`grep -E --line-buffered "elapsed_steps=|Traceback|Error|FAILED|Killed|OOM"\`.
+- Every stage of a pipe must flush per line (`grep --line-buffered`, `awk` with `fflush()`); `head` can't.
+- In a poll loop, keep one failed request from ending the script (`|| true`). Poll remote APIs every 30 seconds or more, local checks every 0.5 to 1.
+- Only stdout notifies. Add `2>&1` for a command you run directly.
+- Match every way the job can end, not only success: a filter for the success line stays silent through a crash, and silence looks like "still running". Example: `grep -E --line-buffered "elapsed_steps=|Traceback|Error|FAILED|Killed|OOM"`.
 - Each line becomes a message in this conversation, so print only lines you would act on. A monitor that prints too much is stopped. Lines within 200ms arrive together.
-- \`description\` appears in every notification, so make it specific ("errors in deploy.log").
+- `description` appears in every notification, so make it specific ("errors in deploy.log").
 
 The script runs in the same shell environment as Bash. Exit ends the watch (exit code reported). ${MONITOR_TIMEOUT_GUIDANCE_FN()} Use TaskStop to cancel early.

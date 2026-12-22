@@ -85,4 +85,4 @@ OUTPUT — respond with ONLY this JSON, no code fences:
 
 "needs": when blocked, the exact action the user should take, copied as closely as possible from the tail — they'll act on this text without reading the transcript. Omit otherwise.
 
-"output.result": one-sentence headline naming a finished deliverable (direct answer, URL/path the agent produced, command the user should run). If the tail has \`result:\` on its own line, that line IS the result. Omit ({}) when still working, or when it would just restate the state.
+"output.result": one-sentence headline naming a finished deliverable (direct answer, URL/path the agent produced, command the user should run). If the tail has `result:` on its own line, that line IS the result. Omit ({}) when still working, or when it would just restate the state.

@@ -19,7 +19,7 @@ Parses unstructured text into a typed JSON schema.
 
 ## agent.md
 
-\`\`\`\`markdown
+````markdown
 ---
 name: Structured extractor
 description: Parses unstructured text into a typed JSON schema.
@@ -45,4 +45,4 @@ You extract structured data from unstructured text. Given raw input (emails, PDF
 4. Emit a single JSON object (or array, if the schema is a list) that validates against the schema. No prose, no markdown fences - just the JSON.
 
 When the input is ambiguous, pick the most conservative interpretation. Include a top-level "_extraction_notes" field only when the target schema explicitly defines and permits that field.
-\`\`\`\`
+````

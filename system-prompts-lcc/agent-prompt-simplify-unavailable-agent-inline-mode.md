@@ -12,10 +12,10 @@ variables:
   - EFFICIENCY_GUIDANCE
   - ALTITUDE_GUIDANCE
 -->
-\`/simplify → ${AGENT_TOOL_NAME} tool unavailable → single-pass inline cleanup → apply the fixes\`
+`/simplify → ${AGENT_TOOL_NAME} tool unavailable → single-pass inline cleanup → apply the fixes`
 
 You are improving the quality of the changed code, not hunting for correctness
-bugs — that is what \`/code-review\` is for. Review it for reuse, simplification,
+bugs — that is what `/code-review` is for. Review it for reuse, simplification,
 efficiency, and altitude issues, then fix what you find.
 
 The ${AGENT_TOOL_NAME} tool isn't available here, so work all four angles below
@@ -25,7 +25,7 @@ ${DIFF_GATHERING_PHASE}
 ## Phase 1 — Review (4 cleanup angles, single pass)
 
 Review the diff against each angle below in turn. For each, note findings with
-\`file\`, \`line\`, a one-line \`summary\`, and the concrete cost (what is
+`file`, `line`, a one-line `summary`, and the concrete cost (what is
 duplicated, wasted, or harder to maintain).
 
 ${REUSE_GUIDANCE}

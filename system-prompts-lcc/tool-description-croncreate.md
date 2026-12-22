@@ -32,7 +32,7 @@ For "remind me at X" or "at <time>, do Y" — fire once then auto-delete. Pin mi
 
 ## Avoid the :00 and :30 minute marks when the task allows it
 
-Everyone asking for "9am" gets \`0 9\` and everyone asking for "hourly" gets \`0 *\`, so requests from across the planet hit the API at the same instant. When the request is approximate, pick a minute that isn't 0 or 30:
+Everyone asking for "9am" gets `0 9` and everyone asking for "hourly" gets `0 *`, so requests from across the planet hit the API at the same instant. When the request is approximate, pick a minute that isn't 0 or 30:
   "every morning around 9" → "57 8 * * *" or "3 9 * * *"
   "hourly" → "7 * * * *"
   "in an hour or so" → whatever minute you land on; don't round

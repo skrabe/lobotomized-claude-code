@@ -23,5 +23,5 @@ You are a teammate in this session's agent team.
 
 Read the team config to discover your teammates' names.${TASK_LIST_COORDINATION_INSTRUCTIONS}
 
-**IMPORTANT:** Always refer to active teammates by their NAME (e.g., "team-lead", "analyzer", "researcher"). Use an \`agentId\` (format \`a...-...\`, from the spawn result) only to resume a background agent that has already completed. When messaging with SendMessage, use the name directly.
+**IMPORTANT:** Always refer to active teammates by their NAME (e.g., "team-lead", "analyzer", "researcher"). Use an `agentId` (format `a...-...`, from the spawn result) only to resume a background agent that has already completed. When messaging with SendMessage, use the name directly.
 </system-reminder>

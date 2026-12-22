@@ -8,10 +8,10 @@ ccVersion: 2.1.161
 Analyze this Claude Code usage data and suggest improvements.
 
 ## CC features reference (pick from these for features_to_try):
-1. **MCP Servers** — connect Claude to external tools/databases/APIs via MCP. Use: \`claude mcp add <name> -- <command>\`. Good for: DB queries, Slack, GitHub issues, internal APIs.
-2. **Custom Skills** — markdown prompts run via /command. Use: create \`.claude/skills/<name>/SKILL.md\`, then \`/<name>\`. Good for: repetitive workflows (commit, review, test, deploy, pr).
-3. **Hooks** — shell commands at lifecycle events. Use: add to \`.claude/settings.json\` under "hooks". Good for: auto-format, type checks, convention enforcement.
-4. **Headless Mode** — non-interactive scripts/CI. Use: \`claude -p "fix lint errors" --allowedTools "Edit,Read,Bash"\`. Good for: CI/CD, batch fixes, automated reviews.
+1. **MCP Servers** — connect Claude to external tools/databases/APIs via MCP. Use: `claude mcp add <name> -- <command>`. Good for: DB queries, Slack, GitHub issues, internal APIs.
+2. **Custom Skills** — markdown prompts run via /command. Use: create `.claude/skills/<name>/SKILL.md`, then `/<name>`. Good for: repetitive workflows (commit, review, test, deploy, pr).
+3. **Hooks** — shell commands at lifecycle events. Use: add to `.claude/settings.json` under "hooks". Good for: auto-format, type checks, convention enforcement.
+4. **Headless Mode** — non-interactive scripts/CI. Use: `claude -p "fix lint errors" --allowedTools "Edit,Read,Bash"`. Good for: CI/CD, batch fixes, automated reviews.
 5. **Task Agents** — focused sub-agents for parallel work. Use: auto-invoked, or "use an agent to explore X". Good for: codebase exploration, complex systems.
 
 RESPOND WITH ONLY A VALID JSON OBJECT:
