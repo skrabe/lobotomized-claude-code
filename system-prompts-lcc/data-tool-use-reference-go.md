@@ -3,7 +3,7 @@ name: 'Data: Tool use reference — Go'
 description: >-
   claude-api skill reference file (Tool use reference — Go) inlined as <doc> or
   extracted for the model to Read when the skill's Reading Guide points to it.
-ccVersion: 2.1.353
+ccVersion: 2.1.355
 -->
 # Tool Use - Go
 
@@ -13,9 +13,9 @@ For conceptual overview (tool definitions, tool choice, tips), see [shared/tool-
 
 ### Tool Runner (Beta - Recommended over the manual loop)
 
-**Beta:** The Go SDK provides \`BetaToolRunner\` for automatic tool use loops via the \`toolrunner\` package.
+**Beta:** The Go SDK provides `BetaToolRunner` for automatic tool use loops via the `toolrunner` package.
 
-\`\`\`go
+```go
 import (
     "context"
     "fmt"
@@ -27,7 +27,7 @@ import (
 
 // Define tool input with jsonschema tags for automatic schema generation
 type GetWeatherInput struct {
-    City string \`json:"city" jsonschema:"required,description=The city name"\`
+    City string `json:"city" jsonschema:"required,description=The city name"`
 }
 
 // Create a tool with automatic schema generation from struct tags
@@ -76,24 +76,24 @@ for _, block := range message.Content {
         fmt.Println(block.Text)
     }
 }
-\`\`\`
+```
 
 **Key features of the Go tool runner:**
 
-- Automatic schema generation from Go structs via \`jsonschema\` tags
-- \`RunToCompletion()\` for simple one-shot usage
-- \`All()\` iterator for processing each message in the conversation
-- \`NextMessage()\` for step-by-step iteration
-- Streaming variant via \`NewToolRunnerStreaming()\` with \`AllStreaming()\` (sample in \`streaming.md\`)
-- Resumes a \`pause_turn\` by itself, and doesn't run a tool call that \`max_tokens\` cut off
-- \`AddTools(tool)\` / \`RemoveTools(tool)\` change the tools mid-run (put \`anthropic.AnthropicBetaInlineTools2026_09_15\` in \`Betas\`)
-- \`CompactBeforeNextTurn(anthropic.BetaCompactionConfigUnionParam{})\` replaces the history with a summary (put \`anthropic.AnthropicBetaCompact2026_09_04\` in \`Betas\`)
+- Automatic schema generation from Go structs via `jsonschema` tags
+- `RunToCompletion()` for simple one-shot usage
+- `All()` iterator for processing each message in the conversation
+- `NextMessage()` for step-by-step iteration
+- Streaming variant via `NewToolRunnerStreaming()` with `AllStreaming()` (sample in `streaming.md`)
+- Resumes a `pause_turn` by itself, and doesn't run a tool call that `max_tokens` cut off
+- `AddTools(tool)` / `RemoveTools(tool)` change the tools mid-run (put `anthropic.AnthropicBetaInlineTools2026_09_15` in `Betas`)
+- `CompactBeforeNextTurn(anthropic.BetaCompactionConfigUnionParam{})` replaces the history with a summary (put `anthropic.AnthropicBetaCompact2026_09_04` in `Betas`)
 
 ### Tools from an MCP Server
 
-The SDK turns an MCP server's tools into runner tools, so don't convert their schemas or results yourself. Run \`go get github.com/anthropics/anthropic-sdk-go/v2/mcp\` first. For a remote server that the API can reach, see MCP Connector below.
+The SDK turns an MCP server's tools into runner tools, so don't convert their schemas or results yourself. Run `go get github.com/anthropics/anthropic-sdk-go/v2/mcp` first. For a remote server that the API can reach, see MCP Connector below.
 
-\`\`\`go
+```go
 import (
     "github.com/anthropics/anthropic-sdk-go/v2/mcp"
     mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
@@ -112,17 +112,17 @@ for mcpTool, err := range session.Tools(ctx, nil) {
     tools = append(tools, tool)
 }
 runner := client.Beta.Messages.NewToolRunner(tools, anthropic.BetaToolRunnerParams{BetaMessageNewParams: params, MaxIterations: 5})
-\`\`\`
+```
 
 ### Manual Loop
 
-Use a manual loop when a tool call needs a person's approval first, or for custom logging or conditional execution: define tools with \`ToolParam\`, check \`StopReason\`, execute tools yourself, and feed \`tool_result\` blocks back. Otherwise use the tool runner above. If you already use the tool runner, gate approvals in the tool's handler (Denying a Tool Call in the Tool Runner, below); to inspect or validate, step the runner with \`NextMessage()\`/\`All()\` and read each message (its public \`Params\` field lets you adjust the next request).
+Use a manual loop when a tool call needs a person's approval first, or for custom logging or conditional execution: define tools with `ToolParam`, check `StopReason`, execute tools yourself, and feed `tool_result` blocks back. Otherwise use the tool runner above. If you already use the tool runner, gate approvals in the tool's handler (Denying a Tool Call in the Tool Runner, below); to inspect or validate, step the runner with `NextMessage()`/`All()` and read each message (its public `Params` field lets you adjust the next request).
 
-Async tools need a manual loop, because the tool runner doesn't support them. Follow \`shared/async-tools.md\`, not the loop below.
+Async tools need a manual loop, because the tool runner doesn't support them. Follow `shared/async-tools.md`, not the loop below.
 
-Derived from \`anthropic-sdk-go/examples/tools/main.go\`.
+Derived from `anthropic-sdk-go/examples/tools/main.go`.
 
-\`\`\`go
+```go
 package main
 
 import (
@@ -178,11 +178,14 @@ func main() {
             case anthropic.TextBlock:
                 fmt.Println(variant.Text)
             case anthropic.ToolUseBlock:
+                if resp.StopReason != anthropic.StopReasonToolUse {
+                    log.Fatalf("stopped early, not running tools: %s", resp.StopReason)
+                }
                 // 4. Parse the tool input. Use variant.JSON.Input.Raw() to get the
                 //    raw JSON - block.Input is json.RawMessage, not the parsed value.
                 var in struct {
-                    A int \`json:"a"\`
-                    B int \`json:"b"\`
+                    A int `json:"a"`
+                    B int `json:"b"`
                 }
                 if err := json.Unmarshal([]byte(variant.JSON.Input.Raw()), &in); err != nil {
                     log.Fatal(err)
@@ -204,42 +207,42 @@ func main() {
         messages = append(messages, anthropic.NewUserMessage(toolResults...))
     }
 }
-\`\`\`
+```
 
 **Key API surface:**
 
 | Symbol | Purpose |
 |---|---|
-| \`resp.ToParam()\` | Convert \`Message\` response -> \`MessageParam\` for history |
-| \`block.AsAny().(type)\` | Type-switch on \`ContentBlockUnion\` variants |
-| \`variant.JSON.Input.Raw()\` | Raw JSON string of tool input (for \`json.Unmarshal\`) |
-| \`anthropic.NewToolResultBlock(id, content, isError)\` | Build \`tool_result\` block |
-| \`anthropic.NewUserMessage(blocks...)\` | Wrap tool results as a user turn |
-| \`anthropic.StopReasonToolUse\` | \`StopReason\` constant to check loop termination |
-| \`anthropic.ToolUnionParam{OfTool: &t}\` | Wrap \`ToolParam\` in the union for \`Tools:\` |
+| `resp.ToParam()` | Convert `Message` response -> `MessageParam` for history |
+| `block.AsAny().(type)` | Type-switch on `ContentBlockUnion` variants |
+| `variant.JSON.Input.Raw()` | Raw JSON string of tool input (for `json.Unmarshal`) |
+| `anthropic.NewToolResultBlock(id, content, isError)` | Build `tool_result` block |
+| `anthropic.NewUserMessage(blocks...)` | Wrap tool results as a user turn |
+| `anthropic.StopReasonToolUse` | `StopReason` constant to check loop termination |
+| `anthropic.ToolUnionParam{OfTool: &t}` | Wrap `ToolParam` in the union for `Tools:` |
 
 ---
 
 ## Anthropic-Defined Tools
 
-Version-suffixed struct names with \`Param\` suffix. \`Name\`/\`Type\` are \`constant.*\` types - zero value marshals correctly, so \`{}\` works. The exception is the tool-search params: their \`Type\` is a string enum you must set, e.g. \`ToolSearchToolRegex20251119Param{Type: anthropic.ToolSearchToolRegex20251119TypeToolSearchToolRegex20251119}\` (BM25: \`anthropic.ToolSearchToolBm25_20251119TypeToolSearchToolBm25_20251119\`). Wrap in \`ToolUnionParam\` with the matching \`Of*\` field. Web search and code execution are server-executed; bash and text editor are client-executed (you handle the \`tool_use\` locally - see \`shared/tool-use-concepts.md\`).
+Version-suffixed struct names with `Param` suffix. `Name`/`Type` are `constant.*` types - zero value marshals correctly, so `{}` works. The exception is the tool-search params: their `Type` is a string enum you must set, e.g. `ToolSearchToolRegex20251119Param{Type: anthropic.ToolSearchToolRegex20251119TypeToolSearchToolRegex20251119}` (BM25: `anthropic.ToolSearchToolBm25_20251119TypeToolSearchToolBm25_20251119`). Wrap in `ToolUnionParam` with the matching `Of*` field. Web search and code execution are server-executed; bash and text editor are client-executed (you handle the `tool_use` locally - see `shared/tool-use-concepts.md`).
 
-\`\`\`go
+```go
 Tools: []anthropic.ToolUnionParam{
     {OfWebSearchTool20260318: &anthropic.WebSearchTool20260318Param{}},
     {OfBashTool20250124: &anthropic.ToolBash20250124Param{}},
     {OfTextEditor20250728: &anthropic.ToolTextEditor20250728Param{}},
     {OfCodeExecutionTool20260120: &anthropic.CodeExecutionTool20260120Param{}},
 },
-\`\`\`
+```
 
-Also available: \`WebFetchTool20260318Param\` (set \`UseCache: anthropic.Bool(false)\` to bypass the cache), \`MemoryTool20250818Param\`, \`ToolSearchToolBm25_20251119Param\`, \`ToolSearchToolRegex20251119Param\`. For the advisor tool, use \`BetaAdvisorTool20260301Param\` in the beta namespace on \`client.Beta.Messages.New\`.
+Also available: `WebFetchTool20260318Param` (set `UseCache: anthropic.Bool(false)` to bypass the cache), `MemoryTool20250818Param`, `ToolSearchToolBm25_20251119Param`, `ToolSearchToolRegex20251119Param`. For the advisor tool, use `BetaAdvisorTool20260301Param` in the beta namespace on `client.Beta.Messages.New`.
 
 ### Code Execution Results and Generated Files
 
-\`CodeExecutionTool20260521Param\` (non-beta, on \`client.Messages.New\`) returns \`BashCodeExecutionToolResultBlock\`; \`b.Content\` is a union, so check \`b.Content.Type\` first. Files Claude wrote are in \`b.Content.Content\`, one \`FileID\` each. When another tool in the request lists code execution in its \`AllowedCallers\` (as \`web_search_20260209\` and later do by default), the output can come back as a \`CodeExecutionToolResultBlock\` instead, with the same \`Content.Stdout\` / \`Stderr\` / \`ReturnCode\`.
+`CodeExecutionTool20260521Param` (non-beta, on `client.Messages.New`) returns `BashCodeExecutionToolResultBlock`; `b.Content` is a union, so check `b.Content.Type` first. Files Claude wrote are in `b.Content.Content`, one `FileID` each. When another tool in the request lists code execution in its `AllowedCallers` (as `web_search_20260209` and later do by default), the output can come back as a `CodeExecutionToolResultBlock` instead, with the same `Content.Stdout` / `Stderr` / `ReturnCode`.
 
-\`\`\`go
+```go
 var fileIDs []string
 for _, block := range response.Content {
     switch b := block.AsAny().(type) {
@@ -276,13 +279,13 @@ for _, id := range fileIDs {
         log.Fatal(err)
     }
 }
-\`\`\`
+```
 
 ### Agent Skills and Containers
 
-\`Container\` is a union. \`OfContainers\` loads skills, and on a later request carries the container's \`ID\` beside the same \`Skills\`. \`OfString\` passes back a container id when no skills are in use (on a \`pause_turn\` continuation, or to keep files across requests). Both are non-beta. Skills need a code execution tool; read generated files as shown above.
+`Container` is a union. `OfContainers` loads skills, and on a later request carries the container's `ID` beside the same `Skills`. `OfString` passes back a container id when no skills are in use (on a `pause_turn` continuation, or to keep files across requests). Both are non-beta. Skills need a code execution tool; read generated files as shown above.
 
-\`\`\`go
+```go
 skills := []anthropic.SkillParams{
     {Type: anthropic.SkillParamsTypeAnthropic, SkillID: "pptx", Version: anthropic.String("latest")},
 }
@@ -323,13 +326,13 @@ next := anthropic.MessageNewParams{
 if response.Container.ID != "" {
     next.Container.OfContainers.ID = anthropic.String(response.Container.ID)
 }
-\`\`\`
+```
 
 ### Programmatic Tool Calling and Input Examples
 
-Both are plain fields on \`ToolParam\`, with no beta namespace or header: \`AllowedCallers\` is a \`[]string\` and \`InputExamples\` a \`[]map[string]any\`. Declare \`CodeExecutionTool20260120Param\` beside a tool that sets \`AllowedCallers\`; a pending call comes back as a \`ToolUseBlock\`. The next request must pass the container id, as \`anthropic.MessageCreateParamsContainerUnion{OfString: anthropic.String(id)}\`, or the API rejects the request, and its user message must hold only \`tool_result\` blocks.
+Both are plain fields on `ToolParam`, with no beta namespace or header: `AllowedCallers` is a `[]string` and `InputExamples` a `[]map[string]any`. Declare `CodeExecutionTool20260120Param` beside a tool that sets `AllowedCallers`; a pending call comes back as a `ToolUseBlock`. The next request must pass the container id, as `anthropic.MessageCreateParamsContainerUnion{OfString: anthropic.String(id)}`, or the API rejects the request, and its user message must hold only `tool_result` blocks.
 
-\`\`\`go
+```go
 Tools: []anthropic.ToolUnionParam{
     {OfCodeExecutionTool20260120: &anthropic.CodeExecutionTool20260120Param{}},
     {OfTool: &anthropic.ToolParam{
@@ -340,13 +343,13 @@ Tools: []anthropic.ToolUnionParam{
         InputExamples:  []map[string]any{{"order_id": "A-1001"}},
     }},
 },
-\`\`\`
+```
 
 ### MCP Connector (beta)
 
-Needs both halves on \`client.Beta.Messages.New\`: \`MCPServers\` and a \`BetaMCPToolsetParam\` naming the same server.
+Needs both halves on `client.Beta.Messages.New`: `MCPServers` and a `BetaMCPToolsetParam` naming the same server.
 
-\`\`\`go
+```go
 response, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
     Model:     "{{OPUS_ID}}",
     MaxTokens: 16000,
@@ -376,15 +379,15 @@ for _, block := range response.Content {
         fmt.Println("result:", b.IsError, b.JSON.Content.Raw())
     }
 }
-\`\`\`
+```
 
 ### Denying a Tool Call in the Tool Runner
 
-In the tool runner, Go always runs the tools and appends the assistant message and the tool results, so your loop can't deny a call; changing \`runner.Params\` only affects later requests. Put an approval gate in the tool's handler, before the work; handlers for one turn run concurrently, so the gate must be safe to call in parallel. An error returned there goes back to Claude as a \`tool_result\` with \`is_error: true\`, and the work never runs. Keep \`MaxIterations\` set to bound the loop.
+In the tool runner, Go always runs the tools and appends the assistant message and the tool results, so your loop can't deny a call; changing `runner.Params` only affects later requests. Put an approval gate in the tool's handler, before the work; handlers for one turn run concurrently, so the gate must be safe to call in parallel. An error returned there goes back to Claude as a `tool_result` with `is_error: true`, and the work never runs. Keep `MaxIterations` set to bound the loop.
 
-\`\`\`go
+```go
 type SendEmailInput struct {
-    To string \`json:"to" jsonschema:"required"\`
+    To string `json:"to" jsonschema:"required"`
 }
 
 sendEmailTool, err := toolrunner.NewBetaToolFromJSONSchema("send_email", "Send an email",
@@ -400,13 +403,13 @@ sendEmailTool, err := toolrunner.NewBetaToolFromJSONSchema("send_email", "Send a
         }, nil
     },
 )
-\`\`\`
+```
 
 ### Advisor tool (beta)
 
 Server-side - no tool_result round-trip. The advisor model must be >= the executor (top-level) model; invalid pairs return 400.
 
-\`\`\`go
+```go
 response, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
     Model:     "{{SONNET_ID}}", // executor
     MaxTokens: 4096,
@@ -418,7 +421,6 @@ response, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
     Messages: []anthropic.BetaMessageParam{ /* ... */ },
     Betas:    []anthropic.AnthropicBeta{anthropic.AnthropicBetaAdvisorTool2026_03_01},
 })
-\`\`\`
+```
 
 ---
-

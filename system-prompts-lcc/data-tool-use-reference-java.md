@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Tool use reference — Java) inlined as <doc>
   or extracted for the model to Read when the skill's Reading Guide points to
   it.
-ccVersion: 2.1.353
+ccVersion: 2.1.355
 -->
 # Tool Use - Java
 
@@ -134,7 +134,7 @@ MessageCreateParams params = MessageCreateParams.builder()
     .build();
 ```
 
-For manual tool loops, handle `tool_use` blocks in the response, send `tool_result` back, loop until `stop_reason` is `"end_turn"`. See [shared tool use concepts](../../shared/tool-use-concepts.md).
+For manual tool loops, handle `tool_use` blocks and send `tool_result` back while `stop_reason` is `"tool_use"`; run no tools on any other stop. On `"pause_turn"`, append the assistant turn and send again. See [shared tool use concepts](../../shared/tool-use-concepts.md).
 
 Async tools need a manual loop, because the tool runner doesn't support them, and their loop doesn't stop at `end_turn` while a call is running. Follow `shared/async-tools.md`.
 
@@ -164,6 +164,7 @@ MessageParam toolResultMsg = MessageParam.ofUserOfContentBlockParams(results);
 The class-based overload auto-derives the JSON schema from your POJO and gives you a typed `.text()` return - no manual schema, no manual parsing.
 
 ```java
+import com.anthropic.models.messages.StopReason;
 import com.anthropic.models.messages.StructuredMessageCreateParams;
 
 record Book(String title, String author) {}
@@ -176,9 +177,14 @@ StructuredMessageCreateParams<BookList> params = MessageCreateParams.builder()
     .addUserMessage("List 3 classic novels")
     .build();
 
-client.messages().create(params).content().stream()
+var response = client.messages().create(params);
+StopReason stop = response.stopReason().orElse(null);
+if (!StopReason.END_TURN.equals(stop)) throw new IllegalStateException("no usable output: " + stop);
+
+response.content().stream()
     .flatMap(cb -> cb.text().stream())
-    .forEach(typed -> {
+    .reduce((earlier, last) -> last)  // the last text block holds the JSON
+    .ifPresent(typed -> {
         // typed.text() returns BookList, not String
         for (Book b : typed.text().books()) System.out.println(b.title());
     });

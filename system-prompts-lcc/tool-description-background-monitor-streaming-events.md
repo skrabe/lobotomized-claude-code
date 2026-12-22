@@ -4,7 +4,7 @@ description: >-
   Describes the background monitor tool that streams stdout events from
   long-running scripts as chat notifications, with guidelines on script quality,
   output volume, and selective filtering
-ccVersion: 2.1.334
+ccVersion: 2.1.355
 variables:
   - IS_DISKLESS_SESSION_FN
   - DISKLESS_MONITOR_LIFETIME_NOTE
@@ -48,11 +48,11 @@ ${IS_DISKLESS_SESSION_FN()||DOES_SESSION_STOP_AFTER_REPLY_FN()?`- **One per occu
   # Per-occurrence with a natural end: emit each CI check as it lands, exit when the run completes
   prev=""
   while true; do
-    s=$(gh pr checks 123 --json name,bucket)
-    cur=$(jq -r '.[] | select(.bucket!="pending") | "\\(.name): \\(.bucket)"' <<<"$s" | sort)
+    s=$(gh pr checks 123 --json name,bucket --jq '.[] | "\\(.name): \\(.bucket)"' | sort)
+    cur=$(grep -v ': pending$' <<<"$s")
     comm -13 <(echo "$prev") <(echo "$cur")
     prev=$cur
-    jq -e 'all(.bucket!="pending")' <<<"$s" >/dev/null && break
+    [ -n "$s" ] && [ "$s" = "$cur" ] && break
     sleep 30
   done
 

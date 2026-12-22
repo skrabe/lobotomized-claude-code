@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Tool use reference — Python) inlined as <doc>
   or extracted for the model to Read when the skill's Reading Guide points to
   it.
-ccVersion: 2.1.353
+ccVersion: 2.1.355
 -->
 # Tool Use - Python
 
@@ -189,6 +189,10 @@ while True:
         messages.append({"role": "assistant", "content": response.content})
         continue
 
+    # Any other stop (max_tokens, refusal, schema_enforcement_failed) can leave calls that must not run
+    if response.stop_reason != "tool_use":
+        raise RuntimeError(f"stopped early: {response.stop_reason}")
+
     # Extract tool use blocks from the response
     tool_use_blocks = [b for b in response.content if b.type == "tool_use"]
 
@@ -225,7 +229,7 @@ response = client.messages.create(
 )
 
 for block in response.content:
-    if block.type == "tool_use":
+    if block.type == "tool_use" and response.stop_reason == "tool_use":
         tool_name = block.name
         tool_input = block.input
         tool_use_id = block.id
@@ -259,7 +263,7 @@ for block in response.content:
 tool_results = []
 
 for block in response.content:
-    if block.type == "tool_use":
+    if block.type == "tool_use" and response.stop_reason == "tool_use":
         result = execute_tool(block.name, block.input)
         tool_results.append({
             "type": "tool_result",
@@ -298,7 +302,7 @@ tool_result = {
 
 ## Tool Choice
 
-`tool_choice` is `{"type": "auto"}` by default. Forcing a call (`{"type": "any"}` or `{"type": "tool", "name": ...}`) returns a 400 on {{OPUS_NAME}}, {{SONNET_NAME}}, {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, and {{PREV_MYTHOS_NAME}}; {{PREV_OPUS_NAME}}, {{PREV_SONNET_NAME}}, and older models accept it. Steer with the prompt instead, and keep the schema guarantee with `strict: true`:
+`tool_choice` is `{"type": "auto"}` by default. Forcing a call (`{"type": "any"}` or `{"type": "tool", "name": ...}`) returns a 400 on {{OPUS_NAME}}, {{SONNET_NAME}}, {{PREV_OPUS_NAME}}, {{PREV_SONNET_NAME}}, {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, and {{PREV_MYTHOS_NAME}}; Claude Opus 5, Claude Sonnet 5, and older models accept it. Steer with the prompt instead, and enforce the schema with `strict: true`:
 
 ```python
 response = client.messages.create(
@@ -307,7 +311,7 @@ response = client.messages.create(
     tools=[{**tool, "strict": True} for tool in tools],  # schemas must set additionalProperties: false
     messages=[{"role": "user", "content": "What's the weather in Paris? Use the get_weather tool."}]
 )
-# auto does not guarantee a call - check for a tool_use block and re-prompt if none came back
+# auto does not guarantee a call - run one only if stop_reason is "tool_use", and re-prompt if none came back
 ```
 
 ---
@@ -511,6 +515,10 @@ response = client.messages.parse(
     output_format=ContactInfo,
 )
 
+# parse() raises pydantic.ValidationError on cut-off JSON, but not on an empty reply
+if response.stop_reason != "end_turn":
+    raise RuntimeError(f"no usable output: {response.stop_reason}")
+
 # response.parsed_output is a validated ContactInfo instance
 contact = response.parsed_output
 print(contact.name)           # "Jane Doe"
@@ -546,12 +554,16 @@ response = client.messages.create(
 )
 
 import json
-# output_config.format guarantees the first block is text with valid JSON
-text = next(b.text for b in response.content if b.type == "text")
+if response.stop_reason != "end_turn":  # e.g. max_tokens, schema_enforcement_failed
+    raise RuntimeError(f"no usable output: {response.stop_reason}")
+# The last text block holds the JSON
+text = next(b.text for b in reversed(response.content) if b.type == "text")
 data = json.loads(text)
 ```
 
 ### Strict Tool Use
+
+Run the calls only when `stop_reason` is `tool_use` (`shared/tool-use-concepts.md` -> When output doesn't match the schema).
 
 ```python
 response = client.messages.create(

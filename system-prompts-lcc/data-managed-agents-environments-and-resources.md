@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Managed Agents environments and resources)
   inlined as <doc> or extracted for the model to Read when the skill's Reading
   Guide points to it.
-ccVersion: 2.1.353
+ccVersion: 2.1.355
 -->
 # Managed Agents - Environments & Resources
 
@@ -115,6 +115,7 @@ for await (const f of client.beta.files.list({
 ```
 
 **Requirements:**
+- A self-hosted sandbox has no `/mnt/session/outputs/`, and its worker doesn't upload deliverables. There, name an output directory under the working directory in the agent's system prompt (by its full path), and collect the files yourself.
 - The `write` tool (or `bash`) must be enabled for the agent to create output files.
 - Session-scoped `files.list` / `files.download` captures outputs written to `/mnt/session/outputs/`.
 - The filter parameter is **`scope_id`** (REST query param `?scope_id=<session_id>`). Filtering by `scope_id` requires the `managed-agents-2026-04-01` header, which `client.beta.files` does not add, so pass `betas: ["managed-agents-2026-04-01"]` explicitly (on raw HTTP, send `anthropic-beta: managed-agents-2026-04-01`); the list call uses the `beta` files namespace only to pass that header, and upload and download also work on `client.files`. Requires `@anthropic-ai/sdk` >= 0.88.0 / `anthropic` (Python) >= 0.92.0 - older versions don't type `scope_id`. In the `ant` CLI, use `ant beta:files list --scope-id <session_id> --beta managed-agents-2026-04-01`.

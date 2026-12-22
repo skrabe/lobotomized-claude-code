@@ -4,7 +4,7 @@ description: >-
   claude-api skill reference file (Tool use reference — TypeScript) inlined as
   <doc> or extracted for the model to Read when the skill's Reading Guide points
   to it.
-ccVersion: 2.1.353
+ccVersion: 2.1.355
 -->
 # Tool Use - TypeScript
 
@@ -156,6 +156,9 @@ while (true) {
     continue;
   }
 
+  // Any other stop (max_tokens, refusal, schema_enforcement_failed) can leave calls that must not run
+  if (response.stop_reason !== "tool_use") throw new Error(`stopped early: ${response.stop_reason}`);
+
   const toolUseBlocks = response.content.filter(
     (b): b is Anthropic.ToolUseBlock => b.type === "tool_use",
   );
@@ -178,7 +181,7 @@ while (true) {
 
 ### Streaming Manual Loop
 
-Use `client.messages.stream()` + `finalMessage()` instead of `.create()` when you need streaming within a manual loop. Text deltas are streamed on each iteration; `finalMessage()` collects the complete `Message` so you can inspect `stop_reason` and extract tool-use blocks. Set `eager_input_streaming: true` on each tool so large inputs stream as generated; the server then no longer validates them, so validate each parsed input against the tool's schema before running it, stop on `max_tokens` / `refusal`, and retry the SDK's JSON error, rethrowing API errors (`shared/tool-use-concepts.md` -> Eager input streaming). Schema validation is not path validation: the model-supplied `path` is untrusted output, so confine it to a project root before writing (the text-editor security note in the same file):
+Use `client.messages.stream()` + `finalMessage()` instead of `.create()` when you need streaming within a manual loop. Text deltas are streamed on each iteration; `finalMessage()` collects the complete `Message` so you can inspect `stop_reason` and extract tool-use blocks. Set `eager_input_streaming: true` on each tool so large inputs stream as generated; the server then no longer validates them, so validate each parsed input against the tool's schema before running it, run tools only when `stop_reason` is `tool_use`, and retry the SDK's JSON error, rethrowing API errors (`shared/tool-use-concepts.md` -> Eager input streaming). Schema validation is not path validation: the model-supplied `path` is untrusted output, so confine it to a project root before writing (the text-editor security note in the same file):
 
 ```typescript
 import Anthropic from "@anthropic-ai/sdk";
@@ -244,6 +247,9 @@ while (true) {
   const toolUseBlocks = message.content.filter(
     (b): b is Anthropic.ToolUseBlock => b.type === "tool_use",
   );
+  if ((message.stop_reason as string) === "schema_enforcement_failed") {
+    throw new Error("output never matched the schema");
+  }
   if (toolUseBlocks.length === 0) break; // other terminal stop
 
   // A tool input cut off at max_tokens usually parses as a valid partial
@@ -252,6 +258,8 @@ while (true) {
   if (message.stop_reason === "max_tokens") {
     throw new Error("tool input truncated (max_tokens); retry with a higher max_tokens");
   }
+  // Other early stops can cut a call off too.
+  if (message.stop_reason !== "tool_use") throw new Error(`stopped early: ${message.stop_reason}`);
 
   messages.push({ role: "assistant", content: message.content });
 
@@ -315,7 +323,7 @@ const response = await client.messages.create({
 });
 
 for (const block of response.content) {
-  if (block.type === "tool_use") {
+  if (block.type === "tool_use" && response.stop_reason === "tool_use") {
     const result = await executeTool(block.name, block.input);
 
     const followup = await client.messages.create({
@@ -341,7 +349,7 @@ for (const block of response.content) {
 
 ## Tool Choice
 
-`tool_choice` is `{ type: "auto" }` by default. Forcing a call (`{ type: "any" }` or `{ type: "tool", name: ... }`) returns a 400 on {{OPUS_NAME}}, {{SONNET_NAME}}, {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, and {{PREV_MYTHOS_NAME}}; {{PREV_OPUS_NAME}}, {{PREV_SONNET_NAME}}, and older models accept it. Steer with the prompt instead, and keep the schema guarantee with `strict: true`:
+`tool_choice` is `{ type: "auto" }` by default. Forcing a call (`{ type: "any" }` or `{ type: "tool", name: ... }`) returns a 400 on {{OPUS_NAME}}, {{SONNET_NAME}}, {{PREV_OPUS_NAME}}, {{PREV_SONNET_NAME}}, {{FABLE_NAME}}, {{MYTHOS_NAME}}, {{PREV_FABLE_NAME}}, and {{PREV_MYTHOS_NAME}}; Claude Opus 5, Claude Sonnet 5, and older models accept it. Steer with the prompt instead, and enforce the schema with `strict: true`:
 
 ```typescript
 const response = await client.messages.create({
@@ -350,7 +358,7 @@ const response = await client.messages.create({
   tools: tools.map((tool) => ({ ...tool, strict: true })), // schemas must set additionalProperties: false
   messages: [{ role: "user", content: "What's the weather in Paris? Use the get_weather tool." }],
 });
-// auto does not guarantee a call - check for a tool_use block and re-prompt if none came back
+// auto does not guarantee a call - run one only if stop_reason is "tool_use", and re-prompt if none came back
 ```
 
 ---
@@ -621,11 +629,14 @@ const response = await client.messages.parse({
   },
 });
 
-// parsed_output is null if parsing failed - assert or guard
+// parse() throws on cut-off JSON; an empty reply leaves parsed_output null
+if (response.stop_reason !== "end_turn") throw new Error(`no usable output: ${response.stop_reason}`);
 console.log(response.parsed_output!.name); // "Jane Doe"
 ```
 
 ### Strict Tool Use
+
+Run the calls only when `stop_reason` is `tool_use` (`shared/tool-use-concepts.md` -> When output doesn't match the schema).
 
 ```typescript
 const response = await client.messages.create({

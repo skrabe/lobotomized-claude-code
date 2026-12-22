@@ -4,7 +4,7 @@ description: >-
   Describes the PowerShell command execution tool with syntax guidance, timeout
   settings, and instructions to prefer specialized tools over PowerShell for
   file operations
-ccVersion: 2.1.348
+ccVersion: 2.1.355
 variables:
   - POWERSHELL_CWD_RESETS
   - RENDER_POWERSHELL_EDITION_GUIDANCE_FN
@@ -24,7 +24,7 @@ variables:
   - POWERSHELL_TOOL_NAME
   - SLEEP_AVOIDANCE_NOTE
 -->
-Executes a given PowerShell command with optional timeout. ${POWERSHELL_CWD_RESETS?"Every command starts in the start folder: a `cd` or `Set-Location` does not carry over, and neither does shell state (variables, functions).":"Working directory persists between commands; shell state (variables, functions) does not."}
+Executes a given PowerShell command with optional timeout. ${POWERSHELL_CWD_RESETS?"Every command starts in the start folder: a `cd` or `Set-Location` does not carry over, and neither does shell state (variables, functions).":"`cd` or `Set-Location` carries to the next call only in the main session, if the command ends inside the working directories. Outside them the shell returns to the start folder. Shell state (variables, functions) does not persist."}
 
 ${RENDER_POWERSHELL_EDITION_GUIDANCE_FN(POWERSHELL_EDITION)}
 ${DETECTED_DEVELOPER_TOOLS_NOTE}
@@ -91,7 +91,7 @@ ${BACKGROUND_EXECUTION_NOTE?BACKGROUND_EXECUTION_NOTE+`
     - If the commands depend on each other and must run sequentially, chain them in a single ${POWERSHELL_TOOL_NAME} call (see edition-specific chaining syntax above).
     - Use \`;\` only when you need to run commands sequentially but don't care if earlier commands fail.
     - DO NOT use newlines to separate commands (newlines are ok in quoted strings and here-strings)
-  - Do NOT prefix commands with \`cd\` or \`Set-Location\` -- the working directory is already set to the correct project directory automatically.${SLEEP_AVOIDANCE_NOTE?`
+  - Do NOT prefix commands with \`cd\` or \`Set-Location\` to the directory they already start in. For another directory, use absolute paths, or \`Set-Location\` in the same command if the program only works from there.${SLEEP_AVOIDANCE_NOTE?`
 `+SLEEP_AVOIDANCE_NOTE:""}
   - For git commands:
     - Prefer to create a new commit rather than amending an existing commit.

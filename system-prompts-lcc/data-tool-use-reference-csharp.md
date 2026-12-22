@@ -3,7 +3,7 @@ name: 'Data: Tool use reference — C#'
 description: >-
   claude-api skill reference file (Tool use reference — C#) inlined as <doc> or
   extracted for the model to Read when the skill's Reading Guide points to it.
-ccVersion: 2.1.353
+ccVersion: 2.1.355
 -->
 # Tool Use - C#
 
@@ -94,6 +94,8 @@ foreach (ContentBlock block in response.Content)
         });
         // Execute the tool; collect ONE result per tool_use block - the API
         // rejects the follow-up if any tool_use ID lacks a matching tool_result.
+        if (response.StopReason != "tool_use")
+            throw new InvalidOperationException($"Unfinished tool call: {response.StopReason?.Raw()}");
         string result = ExecuteYourTool(toolUse.Name, toolUse.Input);
         toolResults.Add(new ToolResultBlockParam
         {
@@ -134,7 +136,8 @@ var response = await client.Messages.Create<Contact>(new MessageCreateParams
 // A refused or cut-off reply may not parse.
 if (response.StopReason == "end_turn")
 {
-    Contact contact = response.Content.Select(b => b.Parsed()).OfType<Contact>().First();
+    // Read the last text block: an earlier one can hold unfinished JSON.
+    Contact contact = Enumerable.Reverse(response.Content).Select(b => b.Parsed()).OfType<Contact>().First();
     Console.WriteLine(contact.Name);
 }
 
@@ -162,7 +165,7 @@ OutputConfig = new OutputConfig {
 },
 ```
 
-`JsonOutputFormat.Type` is auto-set to `"json_schema"` by the constructor. `Schema` is `required`.
+`JsonOutputFormat.Type` is auto-set to `"json_schema"` by the constructor. `Schema` is `required`. Parse the last text block, and only when the stop reason is `end_turn` (`shared/tool-use-concepts.md` -> When output doesn't match the schema).
 
 ---
 

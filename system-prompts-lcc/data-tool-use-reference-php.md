@@ -3,7 +3,7 @@ name: 'Data: Tool use reference — PHP'
 description: >-
   claude-api skill reference file (Tool use reference — PHP) inlined as <doc> or
   extracted for the model to Read when the skill's Reading Guide points to it.
-ccVersion: 2.1.353
+ccVersion: 2.1.355
 -->
 # Tool Use - PHP
 
@@ -208,6 +208,10 @@ $message = $client->messages->create(
     outputConfig: ['format' => Person::class],
 );
 
+if ($message->stopReason !== 'end_turn') {
+    throw new RuntimeException("no usable output: {$message->stopReason}");
+}
+
 $person = $message->parsedOutput();  // Person instance
 echo $person->name;
 ```
@@ -238,8 +242,12 @@ $message = $client->messages->create(
     ],
 );
 
-// First text block contains valid JSON
-foreach ($message->content as $block) {
+if ($message->stopReason !== 'end_turn') {
+    throw new RuntimeException("no usable output: {$message->stopReason}");
+}
+
+// The last text block holds the JSON
+foreach (array_reverse($message->content) as $block) {
     if ($block->type === 'text') {
         $data = json_decode($block->text, true);
         break;
@@ -319,4 +327,3 @@ tools: [
 Declare `['type' => 'memory_20250818', 'name' => 'memory']`. Handle the `tool_use` by reading/writing files under a fixed `/memories` directory. **Validate every model-supplied path**: resolve to its canonical form and verify it remains within the memory directory; reject traversal (`..`, symlinks) - see `shared/tool-use-concepts.md` § Client-Side Tools.
 
 ---
-
