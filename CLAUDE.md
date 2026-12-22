@@ -29,6 +29,7 @@ The evidence is in `~/dev/anthropic-reference/`: read section 7 of `Opus-5.6-Car
 
 - Say it once, at normal volume, in full sentences.
 - State the goal and what counts as done. Leave the steps to the model unless only one order is safe.
+- **Leave the solution open.** A model told to always use one method, tool or pattern stops looking for a better one. Give the constraint and its reason, and write "always" or "never" about a method only when nothing else has been shown to work. Approval gates, limits and formats are constraints, not solutions, so they stay firm.
 - Opus 5.6 is too cautious and treats notes, other agents and its own old plans as orders. Say whose word counts, and name the few actions that need a yes.
 - It follows style rules literally, so don't write any ("be concise", word limits). Say who reads the text and what they need first.
 - Fable 5.2 stops early, so the finish-the-work text stays.
