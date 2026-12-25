@@ -1884,6 +1884,11 @@
     "ccVersion": "2.1.353",
     "reason": "conditional OpenTelemetry reference; concise exact code"
   },
+  "2c137d95cd6f4dc832b82ecc06c4d2c1d1bf3f9035c27b0325bdc4cc498e9681": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.358",
+    "reason": "shell snippet for the rm guard; executable code"
+  },
   "2c19d7950d6fcaea37957b3174cc656383572931baa561f9b067222923b76d89": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.348",
@@ -1933,6 +1938,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.350",
     "reason": "conditional runtime message/tool schema/internal telemetry text; functional, no bloat"
+  },
+  "2cb24abdbf9eb76017e89360f0d0d4396aa02c76e798c3f17b699323438ad77d": {
+    "observedContext": "wire-system",
+    "ccVersion": "2.1.358",
+    "reason": "already overridden by system-prompt-memory-instructions; differs only by the probe's temp path"
   },
   "2d03f67f1b558c69fd4f16d702e5fff4d94f51fb2087a86599085ff4d68eecd8": {
     "observedContext": "binary-only",
@@ -3753,6 +3763,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.345",
     "reason": "UI label or error message fragment"
+  },
+  "56f7d52e8e310deff344147a5592c0f5f09d72134764aab389163dacd03d2ef0": {
+    "observedContext": "wire-system",
+    "ccVersion": "2.1.358",
+    "reason": "billing header, runtime metadata"
   },
   "5720d8d89ec7f14ec7838e1a19dac415d0d206082c79d714bae9d550c9f3dcdd": {
     "observedContext": "binary-only",
@@ -5749,6 +5764,11 @@
     "ccVersion": "2.1.352",
     "reason": "Internal @internal schema doc string for desktop host contract; not model-facing prompt"
   },
+  "8470daf9dda6caad755c031314d0611bb49ebfae8406df6d49420019966e5334": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.358",
+    "reason": "conditional config conflict message shown to the user"
+  },
   "8495828700d2c253337d2bc494cfd906944f318a46c28419b85fa373cdd60030": {
     "observedContext": "binary-only",
     "ccVersion": "2.1.350",
@@ -6688,6 +6708,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.352",
     "reason": "@internal SDK type doc comment (schema declaration text); not model-facing"
+  },
+  "9ab78d94cc1a14d82e40c43604deac2c678ec01b2759e3d643bbd2ab7f0068e2": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.358",
+    "reason": "version-stamped exact report text for Claude Desktop sessions; conditional"
   },
   "9ac377eedcaf64c176f69260b425d794fb6445468b1eb611d147a4dd3cddbdb4": {
     "observedContext": "binary-only",
@@ -10768,6 +10793,11 @@
     "observedContext": "binary-only",
     "ccVersion": "2.1.350",
     "reason": "conditional runtime message/tool schema/internal telemetry text; functional, no bloat"
+  },
+  "f7b05b1ef5880c2a7f80a099df1685a65938b314c91e2604e92b2270bc01b5b8": {
+    "observedContext": "binary-only",
+    "ccVersion": "2.1.358",
+    "reason": "bundled rm stand-in shell script; executable code"
   },
   "f7b36e722bc8278f091ce3794765259793a9237aa40d7f71b28b57d01e6fe618": {
     "observedContext": "binary-only",
