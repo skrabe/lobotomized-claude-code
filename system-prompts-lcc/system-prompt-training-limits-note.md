@@ -2,5 +2,6 @@
 name: "System Prompt: Training limits note"
 description: "System Prompt: Training limits note"
 ccVersion: 2.1.355
+variables:
+  - MODEL_NAME
 -->
- left gaps around accelerator kernels and LLM pretraining. Look up documentation when working there.
